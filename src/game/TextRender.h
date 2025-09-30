@@ -1,0 +1,69 @@
+#ifndef GAME_TEXTRENDER_H
+#define GAME_TEXTRENDER_H
+
+#include "SpriteRender.h"
+
+class CTextRender
+{
+	CSpriteRender* pRender;
+	int field_4;
+	int nCount;
+	int nDefaultWidth;
+	int field_10;
+	int field_14;
+	int nX;
+	int nY;
+	int field_20;
+	int field_24;
+	BOOL bIsHiFont;
+	uint16_t** CharIdTable;
+	wchar_t nRow;
+	int16_t field_32;
+	int16_t field_34;
+	int16_t field_36;
+	int field_38;
+	int field_3C;
+	int16_t nTag;
+	int16_t field_42;
+	char* pBuffer;
+	BOOL bValid;
+	int* pBitset;
+	ARGB32 nColorOld;
+	BOOL bColorFlag;
+	int16_t field_58;
+	int16_t field_5A;
+	int bPaged;
+
+	CTextRender(
+		uint16_t** CharIdTable,
+		int nBlockSize,
+		int nBlcoks
+	);
+
+	int GetID(char);
+	int GetID(wchar_t);
+	int16_t GetX();
+	int16_t GetY();
+	int GetScaleCharWidth(char c);
+	int GetScaleCharWidth(wchar_t c);
+	int SetColor(ARGB32 color);
+	int SetOpacity(int opacity);
+
+	bool Load(
+		const char* lpFileName,
+		const char* aSymbolChars
+	);
+	int Bind(
+		CSpriteRender* render,
+		int CharStart,
+		int CharEnd,
+		int nCharWidth,
+		int a6,
+		BOOL bIsHiFont,
+		int a8
+	);
+
+	int16_t sub_4C95B2();
+};
+
+#endif // !GAME_TEXTRENDER_H

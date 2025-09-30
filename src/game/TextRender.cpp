@@ -1,0 +1,56 @@
+#include "TextRender.h"
+#include <common/patch.h>
+
+DEF_IMP(CTextRender::CTextRender(
+	uint16_t**,
+	int,
+	int
+), 0x004C9ACC)
+
+DEF_IMP(int CTextRender::GetID(
+	char
+), 0x004C96BD)
+
+DEF_IMP(int CTextRender::GetID(
+	wchar_t
+), 0x004C9417)
+
+DEF_IMP(int16_t CTextRender::GetX(
+), 0x004C95B7)
+
+DEF_IMP(int16_t CTextRender::GetY(
+), 0x004C95AD)
+
+DEF_IMP(int CTextRender::GetScaleCharWidth(
+	char
+), 0x004C994D)
+
+DEF_IMP(int CTextRender::GetScaleCharWidth(
+	wchar_t
+), 0x004C99D7)
+
+DEF_IMP(int CTextRender::SetColor(
+	ARGB32
+), 0x004C9433)
+
+DEF_IMP(int CTextRender::SetOpacity(
+	int
+), 0x004C9443)
+
+DEF_IMP(bool CTextRender::Load(
+	const char*,
+	const char*
+), 0x004C9A1C)
+
+DEF_IMP(int CTextRender::Bind(
+	CSpriteRender*,
+	int,
+	int,
+	int,
+	int,
+	BOOL,
+	int
+), 0x004C96CC)
+
+DEF_IMP(int16_t CTextRender::sub_4C95B2(
+), 0x004C95B2)
