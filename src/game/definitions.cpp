@@ -2,5 +2,20 @@
 #include "global.h"
 #include <common/patch.h>
 
-CVertex* g_pVertexStreamZeroData = make_global<CVertex*>(0x007254E8);
-uint16_t* g_IndexData = make_global<uint16_t*>(0x007254EC);
+CVertex*& g_pVertexStreamZeroData = make_global<CVertex*>(0x007254E8);
+uint16_t*& g_IndexData = make_global<uint16_t*>(0x007254EC);
+IDirect3D9*& g_d3d9 = make_global<IDirect3D9*>(0x007229E4);
+IDirect3DDevice9*& g_d3d9_dev = make_global<IDirect3DDevice9*>(0x007229E8);
+CTextureManager*& g_mgr_texture = make_global<CTextureManager*>(0x0072550C);
+
+DEF_IMP(char* __cdecl DoRequestAllocate(
+	int, int
+), 0x0052BB92)
+
+DEF_IMP(double __cdecl XtoU(
+	int
+), 0x004D6459)
+
+DEF_IMP(double __cdecl YtoV(
+	int
+), 0x004D647A)

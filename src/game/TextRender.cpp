@@ -7,6 +7,9 @@ DEF_IMP(CTextRender::CTextRender(
 	int
 ), 0x004C9ACC)
 
+DEF_IMP(CTextRender::~CTextRender(
+), 0x004C96AC)
+
 DEF_IMP(int CTextRender::GetID(
 	char
 ), 0x004C96BD)

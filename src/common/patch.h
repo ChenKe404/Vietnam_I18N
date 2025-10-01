@@ -8,7 +8,7 @@ enum OPCODE {
     OP_JMP = 0xE9,      // jmp
 };
 
-#pragma pack(1)     // 1×Ö½Ú¶ÔÆë
+#pragma pack(1)     // 1å­—èŠ‚å¯¹é½
 struct patch_cmd
 {
     uint8_t op = 0;
@@ -18,7 +18,7 @@ struct patch_cmd
 
 constexpr auto size_cmd = sizeof(patch_cmd);
 
-// ¶ÁÈ¡Ä¿±êµØÖ·µÄÖ¸Áî
+// è¯»å–ç›®æ ‡åœ°å€çš„æŒ‡ä»¤
 inline bool read_cmd(uintptr_t address, patch_cmd& out)
 {
     SIZE_T bytes;
@@ -26,7 +26,7 @@ inline bool read_cmd(uintptr_t address, patch_cmd& out)
     return bytes == size_cmd;
 }
 
-// ÏòÄ¿±êµØÖ·Ğ´ÈëÖ¸Áî
+// å‘ç›®æ ‡åœ°å€å†™å…¥æŒ‡ä»¤
 template<typename T>
 inline bool write_cmd(uintptr_t address, T new_address, OPCODE opcode)
 {

@@ -13,7 +13,7 @@ struct Fetch
 		//OutputDebugStringW(str);
 		//OutputDebugStringA("\n");
 		//return str;
-		return L"ÎÒHelloÄã";
+		return L"æˆ‘Helloä½ ";
 	}
 	DEF_HOOKMEM(0x0056BD30, &Fetch::patch_Fetch_Message, false, H_patch_Fetch_Message)
 };

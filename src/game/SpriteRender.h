@@ -2,12 +2,13 @@
 #define GAME_SPRITERENDER_H
 
 #include "types.h"
+#include "TexturePage.h"
 
-class CSpriteRender
+struct CSpriteRender
 {
-	CSpriteArray* arrSprite;
-	CSpriteInfo* arrSpriteInfo;
-	RectF* arrRect;
+	CSpriteInfo* pInfo;
+	CSprite* pSprites;
+	RectF* pRects;
 	CTexturePage** pPages;
 	int field_10;
 	float fOX;
@@ -28,6 +29,14 @@ class CSpriteRender
 	int field_50;
 	BOOL bLoaded;
 	CSpriteRender* pOld;
+
+	BOOL Read(
+		LPCSTR lpName,
+		int nFalg,
+		float a4, 
+		void* a5, 
+		int a6
+	);
 };
 
 #endif // !GAME_SPRITERENDER_H

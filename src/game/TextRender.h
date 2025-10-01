@@ -3,7 +3,7 @@
 
 #include "SpriteRender.h"
 
-class CTextRender
+struct CTextRender
 {
 	CSpriteRender* pRender;
 	int field_4;
@@ -39,6 +39,7 @@ class CTextRender
 		int nBlockSize,
 		int nBlcoks
 	);
+	~CTextRender();
 
 	int GetID(char);
 	int GetID(wchar_t);

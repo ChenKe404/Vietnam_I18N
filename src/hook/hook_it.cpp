@@ -1,4 +1,4 @@
-﻿#include "hook_it.h"
+#include "hook_it.h"
 #include <assert.h>
 #include <stdint.h>
 

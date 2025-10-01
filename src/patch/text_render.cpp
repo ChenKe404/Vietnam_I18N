@@ -1,12 +1,40 @@
 #include <hook/hook.h>
+#include <game/global.h>
+#include <game/TextRender.h>
 #include <game/SpriteRender.h>
+#include "font.h"
+#include "common/patch.h"
 
-struct Re_TextRender
+struct Re_TextRender : public CTextRender
 {
+	CFont* _fnt;
+	bool _loaded;
+
+	void* constructor(
+		uint16_t** CharIdTable,
+		int nBlockSize,
+		int nBlcoks
+	)
+	{
+		auto ret = H_constructor(this, CharIdTable, nBlockSize, nBlcoks);
+		_fnt = new CFont;
+		_loaded = false;
+		return ret;
+	}
+	DEF_HOOKMEM(0x004C9ACC, &Re_TextRender::constructor, false, H_constructor);
+
+	void destructor()
+	{
+		H_destructor(this);
+		delete _fnt;
+	}
+	DEF_HOOKMEM(0x004C96AC, &Re_TextRender::destructor, false, H_destructor);
+
 	int GetIDW(wchar_t c)
 	{
-		auto ret = H_GetIDW(this, c);
-		return ret;
+		return _fnt->id(c);
+		//return H_GetIDW(this, c);
+		//return ret;
 	}
 	DEF_HOOKMEM(0x004C9417, &Re_TextRender::GetIDW, false, H_GetIDW);
 
@@ -15,7 +43,31 @@ struct Re_TextRender
 		const char* aSymbolChars
 	)
 	{
-		auto ret = H_Load(this, lpFileName, aSymbolChars);
+		//auto ret = H_Load(this, lpFileName, aSymbolChars);
+		bool ret = false;
+
+		auto load = [this](const char* name) {
+			auto path = g_loc_dir + name;
+			return _fnt->load(path.c_str(), g_d3d9_dev);
+		};
+
+		if (equal(lpFileName, "font_m.krn"))
+			ret = load("font_m.ckf");
+		else if (equal(lpFileName, "font_m_hi.krn"))
+			ret = load("font_m_hi.ckf");
+
+		else if (equal(lpFileName, "font_s.krn"))
+			ret = load("font_s.ckf");
+		else if (equal(lpFileName, "font_s_hi.krn"))
+			ret = load("font_s_hi.ckf");
+
+		else if (equal(lpFileName, "font_l.krn"))
+			ret = load("font_l.ckf");
+		else if (equal(lpFileName, "font_l_hi.krn"))
+			ret = load("font_l_hi.ckf");
+		else
+			return  H_Load(this, lpFileName, aSymbolChars);
+
 		return ret;
 	}
 	DEF_HOOKMEM(0x004C9A1C, &Re_TextRender::Load, false, H_Load);
@@ -36,9 +88,23 @@ struct Re_TextRender
 	DEF_HOOKMEM(0x004C96CC, &Re_TextRender::Bind, false, H_Bind);
 };
 
+void* __cdecl patch_RequestAllocate01(int size, int a1)
+{
+	using Fx = void*(*)(int, int);
+	return Fx(0x0052BB5A)(sizeof(Re_TextRender), a1);
+}
+
 void patch_text_render()
 {
+	Re_TextRender::H_constructor.rehook();
+	Re_TextRender::H_destructor.rehook();
 	Re_TextRender::H_GetIDW.rehook();
 	Re_TextRender::H_Load.rehook();
 	Re_TextRender::H_Bind.rehook();
+
+	write_cmd(0x00429658, patch_RequestAllocate01, OP_CALL);
+
+	write_cmd(0x004309EB, patch_RequestAllocate01, OP_CALL);
+	write_cmd(0x00430AE3, patch_RequestAllocate01, OP_CALL);
+	write_cmd(0x00430BDC, patch_RequestAllocate01, OP_CALL);
 }

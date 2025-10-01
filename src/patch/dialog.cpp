@@ -17,7 +17,7 @@ WPARAM __stdcall patch_proc_settings(HWND hDlg, UINT msg, WPARAM wParam, HWND hC
 
 	switch (id)
 	{
-	case 1020:	// ·Ö±æÂÊÏÂÀ­¿ò
+	case 1020:	// åˆ†è¾¨çŽ‡ä¸‹æ‹‰æ¡†
 	{
 		auto i = SendMessageA(hCtrl, CB_GETCURSEL, 0, 0);
 		if (i >= 0 && i < g_resolutions.size())
@@ -63,7 +63,11 @@ struct StartWndClass
 	DEF_HOOKMEM(0x00419DBC, &StartWndClass::patch_on_resolution, false, H_patch_on_resolution)
 };
 
-// ÏÂÀ­¿òÌí¼Ó·Ö±æÂÊÊ±
+void __stdcall add_pair(int width, int height) {
+	g_resolutions.push_back(std::make_pair(width, height));
+}
+
+// ä¸‹æ‹‰æ¡†æ·»åŠ åˆ†è¾¨çŽ‡æ—¶
 __declspec(noinline) __declspec(naked)
 void patch_on_add_resolution()
 {
@@ -75,7 +79,7 @@ void patch_on_add_resolution()
 		mov w, ecx
 	}
 
-	g_resolutions.push_back(std::make_pair(w, h));
+	add_pair(w, h);
 
 	_asm {
 		push 0x143
@@ -85,11 +89,11 @@ void patch_on_add_resolution()
 	}
 }
 
-// ³õÊ¼·Ö±æÂÊ
+// åˆå§‹åˆ†è¾¨çŽ‡
 __declspec(noinline) __declspec(naked)
 void patch_on_sel_resolution()
 {
-	// µ±Ç°·Ö±æÂÊË÷Òý
+	// å½“å‰åˆ†è¾¨çŽ‡ç´¢å¼•
 	static int idx = 0;
 	for (int i = 0;i < g_resolutions.size();++i)
 	{
@@ -101,7 +105,7 @@ void patch_on_sel_resolution()
 		}
 	}
 
-	// ·Ö±æÂÊÏÂÀ­¿ò¾ä±ú
+	// åˆ†è¾¨çŽ‡ä¸‹æ‹‰æ¡†å¥æŸ„
 	static HWND wnd = 0;
 	_asm {
 		mov eax, idx

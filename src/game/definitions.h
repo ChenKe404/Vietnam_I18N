@@ -19,4 +19,13 @@ inline int snap_to_pixel_edge(double v)
 	return retv;
 }
 
+char* __cdecl DoRequestAllocate(int size, int a1);
+double __cdecl XtoU(int x);
+double __cdecl YtoV(int x);
+
+template<class T>
+T* RequestAllocate(int count, int a1) {
+	return (T*)DoRequestAllocate(sizeof(T) * count, a1);
+}
+
 #endif //!GAME_DEFINITION_H

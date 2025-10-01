@@ -1,4 +1,4 @@
-﻿#ifndef CK_HOOK_IT_H
+#ifndef CK_HOOK_IT_H
 #define CK_HOOK_IT_H
 
 #include <memory>

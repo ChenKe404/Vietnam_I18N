@@ -19,14 +19,14 @@ set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} /Zi")
 set(CMAKE_EXE_LINKER_FLAGS_RELEASE "${CMAKE_EXE_LINKER_FLAGS_RELEASE} /DEBUG /OPT:REF /OPT:ICF")
 set(CMAKE_SHARED_LINKER_FLAGS_RELEASE "${CMAKE_SHARED_LINKER_FLAGS_RELEASE} /DEBUG /OPT:REF /OPT:ICF")
 
-add_compile_options(/utf-8 /Od)
-
 add_subdirectory(3rd/ckfont)
 add_subdirectory(3rd/cktext)
 
 file(GLOB_RECURSE SOURCE
     src/*.h src/*.cpp
 )
+
+add_compile_options(/utf-8 /Od)
 
 add_definitions(-DOUTPUT_MANGLED_NAMES -DNOMINMAX)
 add_definitions(-DPROJECT_VERSION="${PROJECT_VERSION}")
@@ -43,8 +43,8 @@ target_compile_definitions(DLL PRIVATE
     -DWIN32
     # -D_DEBUG
     -D_WINDOWS
-    -D_UNICODE
-    -DUNICODE
+    #-D_UNICODE
+    #-DUNICODE
 )
 
 file(GLOB_RECURSE SOURCE

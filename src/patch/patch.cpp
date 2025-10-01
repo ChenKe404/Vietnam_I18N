@@ -3,7 +3,7 @@
 
 BOOL __cdecl patch_available_resolution(int width, int height)
 {
-	return true;	// Ô­Ê¼ÓÎÏ·Ö»Ö§³Ö640,800,1280¿í¶È·Ö±æÂÊ, ¾ÍÊÇÓÃÕâ¸öº¯Êı¹ıÂËµÄ, ÏÖÔÚÈÃËüÖ±½Ó·µ»Øtrue, ¼´²»¹ıÂË
+	return true;	// åŸå§‹æ¸¸æˆåªæ”¯æŒ640,800,1280å®½åº¦åˆ†è¾¨ç‡, å°±æ˜¯ç”¨è¿™ä¸ªå‡½æ•°è¿‡æ»¤çš„, ç°åœ¨è®©å®ƒç›´æ¥è¿”å›true, å³ä¸è¿‡æ»¤
 }
 DEF_HOOK(0x0041972D, patch_available_resolution, false, H_available_resolution);
 
@@ -11,6 +11,8 @@ extern void patch_resolution();
 extern void patch_dialog();
 extern void patch_test();
 extern void patch_text_render();
+extern void sprite_text_render();
+extern void patch_text();
 
 void patch()
 {
@@ -20,4 +22,6 @@ void patch()
 	patch_dialog();
 	patch_test();
 	patch_text_render();
+	sprite_text_render();
+	patch_text();
 }

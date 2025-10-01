@@ -6,15 +6,36 @@ class FTC : public ck::FontTextureCreator
 {
 	using super = ck::FontTextureCreator;
 public:
-	FTC(uint32_t width, IDirect3DDevice9* dev) 
-		: super(width,width,2), _dev(dev)
-	{}
+	FTC(uint32_t width, IDirect3DDevice9* dev)
+		: super(width, width, 2), _dev(dev),
+		_b32(true), _transparent(0)
+	{
+	}
+
+	bool start(
+		const ck::Font& fnt,  // 字体
+		ck::FontTexture& out
+	)
+	{
+		auto& hdr = fnt.header();
+		_b32 = hdr.flag & ck::Font::FL_BIT32;
+		_transparent = hdr.transparent;
+		return super::start(fnt, out);;
+	}
 
 	void* newTexture() override
 	{
 		IDirect3DTexture9* pTex = nullptr;
 		if (SUCCEEDED(_dev->CreateTexture(_width, _width, 1, 0, D3DFMT_A8R8G8B8, D3DPOOL_MANAGED, &pTex, 0)))
+		{
+			IDirect3DSurface9* pSur = nullptr;
+			if (SUCCEEDED(pTex->GetSurfaceLevel(0, &pSur)))
+			{
+				_dev->ColorFill(pSur, nullptr, D3DCOLOR_ARGB(0,0,0,0));	// 清空为透明
+				pSur->Release();
+			}
 			return pTex;
+		}
 		else
 			throw std::runtime_error("Failed to create font texture!");
 	}
@@ -34,7 +55,10 @@ public:
 				for (int x = 0; x < c.width; x++)
 				{
 					auto co = d.get(x, y);
-					pRow[x] = D3DCOLOR_ARGB(ca(co), cr(co), cg(co), cb(co));
+					if(!_b32 && co == _transparent)
+						pRow[x] = D3DCOLOR_ARGB(0,0,0,0);
+					else
+						pRow[x] = D3DCOLOR_ARGB(ca(co), cr(co), cg(co), cb(co));
 				}
 			}
 
@@ -43,6 +67,8 @@ public:
 	}
 private:
 	IDirect3DDevice9* _dev;
+	bool _b32;
+	ck::color _transparent;
 };
 
 bool CFont::load(const char* filename, IDirect3DDevice9* dev)
@@ -56,6 +82,7 @@ bool CFont::load(const char* filename, IDirect3DDevice9* dev)
 		size = 256;
 	else
 		size = FTC::estimate(_fnt, 2, 128, 2048);
+	_pageSize = size;
 
 	ck::FontTexture ft;
 	FTC ftc(size, dev);
@@ -71,19 +98,17 @@ bool CFont::load(const char* filename, IDirect3DDevice9* dev)
 	}
 
 	const double fsize = (double)size;
-	Char chr;
-	_chrs.reserve(ft.chrs().size());
-	for (auto& it : ft.chrs())
+	_chrs = ft.chrs();
+
+	for (auto& it : _chrs)
 	{
-		chr = it;
-		chr.page == it.page;
-		chr.u0 = it.x / fsize;
-		chr.v0 = it.y / fsize;
-		chr.u1 = (it.x + it.width) / fsize;
-		chr.v1 = (it.y + it.height) / fsize;
-		_chrs.push_back(chr);
-		_map[it.code] = &_chrs.back();
+		_map[it.code] = &it;
 	}
+}
+
+const ck::Font::Header& CFont::header() const
+{
+	return _fnt.header();
 }
 
 void CFont::clear()
@@ -95,6 +120,32 @@ void CFont::clear()
 		it->Release();
 	}
 	_pages.clear();
+}
+
+uint32_t CFont::pageSize() const
+{
+	return _pageSize;
+}
+
+const CFont::CharList& CFont::chrs() const
+{
+	return _chrs;
+}
+
+const std::vector<IDirect3DTexture9*>& CFont::pages() const
+{
+	return _pages;
+}
+
+int CFont::id(char32_t c) const
+{
+	auto it = std::lower_bound(_chrs.begin(), _chrs.end(), c, [](auto& chr, char32_t c) {
+		return chr.code > c;
+	});
+	if (it != _chrs.end() && it->code == c) {
+		return it - _chrs.begin();
+	}
+	return 0;
 }
 
 static constexpr CFont::Char LT{ '\t' };
