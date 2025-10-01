@@ -1,6 +1,6 @@
 #include <vector>
-#include "common/patch.h"
-#include "hook/hook.h"
+#include <hack/patch.h>
+#include <hack/hook.h>
 #include <game/Reg.h>
 
 static std::vector <std::pair<int, int>> g_resolutions;
@@ -125,6 +125,8 @@ void patch_on_sel_resolution()
 
 void patch_dialog()
 {
+	using namespace ck;
+
 	CReg reg;
 	if (reg.open(HKEY_LOCAL_MACHINE, REG_SETTINGS))
 	{
@@ -137,9 +139,9 @@ void patch_dialog()
 		}
 	}
 
-	write_cmd(0x00419E9A, patch_on_add_resolution, OP_JMP);
-	write_cmd(0x00419F2D, patch_on_sel_resolution, OP_JMP);
+	write_op(0x00419E9A, patch_on_add_resolution, OP_JMP);
+	write_op(0x00419F2D, patch_on_sel_resolution, OP_JMP);
 
-	H_patch_proc_settings.rehook();
-	StartWndClass::H_patch_on_resolution.rehook();
+	H_patch_proc_settings.hook();
+	StartWndClass::H_patch_on_resolution.hook();
 }

@@ -1,5 +1,5 @@
 #include "SpriteRender.h"
-#include <common/patch.h>
+#include <hack/patch.h>
 
 DEF_IMP(BOOL CSpriteRender::Read(
 	LPCSTR,

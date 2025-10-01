@@ -21,6 +21,7 @@ set(CMAKE_SHARED_LINKER_FLAGS_RELEASE "${CMAKE_SHARED_LINKER_FLAGS_RELEASE} /DEB
 
 add_subdirectory(3rd/ckfont)
 add_subdirectory(3rd/cktext)
+add_subdirectory(3rd/hack)
 
 file(GLOB_RECURSE SOURCE
     src/*.h src/*.cpp
@@ -35,7 +36,7 @@ add_library(DLL SHARED ${SOURCE}
     #src/res/res.rc
 )
 target_include_directories(DLL PRIVATE src 3rd 3rd/include)
-target_link_libraries(DLL PRIVATE ckfont cktext)
+target_link_libraries(DLL PRIVATE ckfont cktext hack)
 target_link_libraries(DLL PRIVATE d3d9)
 target_precompile_headers(DLL PRIVATE src/pch.h)
 set_target_properties(DLL PROPERTIES OUTPUT_NAME "Vietnam")

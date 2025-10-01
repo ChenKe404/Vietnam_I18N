@@ -1,5 +1,5 @@
-#include "common/patch.h"
-#include "hook/hook.h"
+#include <hack/patch.h>
+#include <hack/hook.h>
 
 BOOL __cdecl patch_available_resolution(int width, int height)
 {
@@ -16,7 +16,7 @@ extern void patch_text();
 
 void patch()
 {
-	H_available_resolution.rehook();
+	H_available_resolution.hook();
 
 	patch_resolution();
 	patch_dialog();

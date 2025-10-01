@@ -4,3 +4,6 @@
 [submodule "3rd/cktext"]
 	path = 3rd/cktext
 	url = https://github.com/ChenKe404/cktext.git
+[submodule "3rd/hack"]
+	path = 3rd/hack
+	url = https://github.com/ChenKe404/hack.git

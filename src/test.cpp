@@ -1,8 +1,8 @@
-#include "common/patch.h"
-#include "hook/hook.h"
 #include <string>
 #include <fstream>
 #include <vector>
+#include <hack/patch.h>
+#include <hack/hook.h>
 #include "game/TextRender.h"
 
 struct Fetch

@@ -1,5 +1,5 @@
-#include "common/patch.h"
-#include "hook/hook.h"
+#include <hack/patch.h>
+#include <hack/hook.h>
 
 struct Fetch
 {
@@ -22,5 +22,5 @@ struct Fetch
 
 void patch_text()
 {
-	Fetch::H_patch_Fetch_Message.rehook();
+	Fetch::H_patch_Fetch_Message.hook();
 }

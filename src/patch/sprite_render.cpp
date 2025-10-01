@@ -1,7 +1,7 @@
 #include <game/SpriteRender.h>
 #include <game/global.h>
 #include <game/definitions.h>
-#include <hook/hook.h>
+#include <hack/hook.h>
 #include "font.h"
 
 inline double normalize(int x,int width)
@@ -112,5 +112,5 @@ struct Re_CSpriteRender : public CSpriteRender
 void sprite_text_render()
 {
 	//Re_CTexturePage::H_CreateTexture.rehook();
-	Re_CSpriteRender::H_Read.rehook();
+	Re_CSpriteRender::H_Read.hook();
 }

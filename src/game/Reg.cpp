@@ -1,5 +1,5 @@
 #include "Reg.h"
-#include <common/patch.h>
+#include <hack/patch.h>
 
 DEF_IMP(CReg::CReg(
 ), 0x0052E1FE)

@@ -1,5 +1,5 @@
 #include "TextureManager.h"
-#include <common/patch.h>
+#include <hack/patch.h>
 
 DEF_IMP(CTexturePage* CTextureManager::AddTexture(
 	const char*, int

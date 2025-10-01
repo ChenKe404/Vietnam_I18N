@@ -1,9 +1,9 @@
-#include <hook/hook.h>
 #include <game/global.h>
 #include <game/TextRender.h>
 #include <game/SpriteRender.h>
+#include <hack/patch.h>
+#include <hack/hook.h>
 #include "font.h"
-#include "common/patch.h"
 
 struct Re_TextRender : public CTextRender
 {
@@ -96,15 +96,16 @@ void* __cdecl patch_RequestAllocate01(int size, int a1)
 
 void patch_text_render()
 {
-	Re_TextRender::H_constructor.rehook();
-	Re_TextRender::H_destructor.rehook();
-	Re_TextRender::H_GetIDW.rehook();
-	Re_TextRender::H_Load.rehook();
-	Re_TextRender::H_Bind.rehook();
+	using namespace ck;
+	Re_TextRender::H_constructor.hook();
+	Re_TextRender::H_destructor.hook();
+	Re_TextRender::H_GetIDW.hook();
+	Re_TextRender::H_Load.hook();
+	Re_TextRender::H_Bind.hook();
 
-	write_cmd(0x00429658, patch_RequestAllocate01, OP_CALL);
+	write_op(0x00429658, patch_RequestAllocate01, OP_CALL);
 
-	write_cmd(0x004309EB, patch_RequestAllocate01, OP_CALL);
-	write_cmd(0x00430AE3, patch_RequestAllocate01, OP_CALL);
-	write_cmd(0x00430BDC, patch_RequestAllocate01, OP_CALL);
+	write_op(0x004309EB, patch_RequestAllocate01, OP_CALL);
+	write_op(0x00430AE3, patch_RequestAllocate01, OP_CALL);
+	write_op(0x00430BDC, patch_RequestAllocate01, OP_CALL);
 }

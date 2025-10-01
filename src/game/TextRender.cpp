@@ -1,5 +1,5 @@
 #include "TextRender.h"
-#include <common/patch.h>
+#include <hack/patch.h>
 
 DEF_IMP(CTextRender::CTextRender(
 	uint16_t**,

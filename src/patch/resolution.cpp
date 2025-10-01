@@ -1,6 +1,6 @@
 #include <d3d9.h>
-#include "common/patch.h"
-#include "hook/hook.h"
+#include <hack/patch.h>
+#include <hack/hook.h>
 
 ck::HookItPtr H_Direct3DCreate9;
 ck::HookItPtr H_CreateDevice;
@@ -58,5 +58,5 @@ void patch_resolution()
 	H_Direct3DCreate9 = ck::make_hook("d3d9.dll", "Direct3DCreate9", New_Direct3DCreate9);
 	H_Direct3DCreate9->hook();
 
-	H_patch_set_rect.rehook();
+	H_patch_set_rect.hook();
 }
