@@ -11,8 +11,11 @@ extern void patch_resolution();
 extern void patch_dialog();
 extern void patch_test();
 extern void patch_text_render();
-extern void sprite_text_render();
+extern void patch_sprite_render();
 extern void patch_text();
+extern void patch_bink();
+extern void patch_audio();
+extern void patch_render();
 
 void patch()
 {
@@ -22,6 +25,9 @@ void patch()
 	patch_dialog();
 	patch_test();
 	patch_text_render();
-	sprite_text_render();
+	patch_sprite_render();
 	patch_text();
+	patch_bink();
+	patch_audio();
+	patch_render();
 }

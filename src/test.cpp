@@ -3,7 +3,7 @@
 #include <vector>
 #include <hack/patch.h>
 #include <hack/hook.h>
-#include "game/TextRender.h"
+#include "game/render/TextRender.h"
 
 struct Fetch
 {
@@ -187,10 +187,25 @@ void patch_load_font()
 	}
 }
 
+unsigned int __cdecl sub_52D32F(const char* a1, int a2);
+DEF_HOOK(0x0052D32F, sub_52D32F, false, H_sub_52D32F);
+unsigned int __cdecl sub_52D32F(const char* a1, int a2)
+{
+	char tmp[512]{ 0 };
+	memcpy(tmp, a1, a2);
+	auto ret = H_sub_52D32F(a1, a2);
+	sprintf(tmp, "ResID: %d, %s\n", ret, a1);
+	OutputDebugStringA(tmp);
+
+	return ret;
+}
+
+
 void patch_test()
 {
 	//Fetch::H_patch_Fetch_Message.rehook();
 
 	//write_cmd(0x005313DB, patch_load_file, OP_JMP);
 	//write_cmd(0x004C9A51, patch_load_font, OP_JMP);
+	//H_sub_52D32F.hook();
 }

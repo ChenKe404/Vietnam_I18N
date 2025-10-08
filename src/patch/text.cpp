@@ -19,7 +19,6 @@ struct Fetch
 	DEF_HOOKMEM(0x0056BD30, &Fetch::patch_Fetch_Message, false, H_patch_Fetch_Message)
 };
 
-
 void patch_text()
 {
 	Fetch::H_patch_Fetch_Message.hook();

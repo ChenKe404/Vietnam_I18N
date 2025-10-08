@@ -19,12 +19,17 @@ set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} /Zi")
 set(CMAKE_EXE_LINKER_FLAGS_RELEASE "${CMAKE_EXE_LINKER_FLAGS_RELEASE} /DEBUG /OPT:REF /OPT:ICF")
 set(CMAKE_SHARED_LINKER_FLAGS_RELEASE "${CMAKE_SHARED_LINKER_FLAGS_RELEASE} /DEBUG /OPT:REF /OPT:ICF")
 
+# set(BINK_DIR "to bink sdk's include directory")
+if("${BINK_DIR}" STREQUAL "")
+    message(FATAL_ERROR ">> Please set \"BINK_DIR\" as bink sdk(1.9.x)'s include directory! <<")
+endif()
+
 add_subdirectory(3rd/ckfont)
 add_subdirectory(3rd/cktext)
 add_subdirectory(3rd/hack)
 
 file(GLOB_RECURSE SOURCE
-    src/*.h src/*.cpp
+    src/*.h src/*.hpp src/*.cpp
 )
 
 add_compile_options(/utf-8 /Od)
@@ -35,7 +40,7 @@ add_library(DLL SHARED ${SOURCE}
     #src/res/resource.h
     #src/res/res.rc
 )
-target_include_directories(DLL PRIVATE src 3rd 3rd/include)
+target_include_directories(DLL PRIVATE src 3rd 3rd/include ${BINK_DIR})
 target_link_libraries(DLL PRIVATE ckfont cktext hack)
 target_link_libraries(DLL PRIVATE d3d9)
 target_precompile_headers(DLL PRIVATE src/pch.h)

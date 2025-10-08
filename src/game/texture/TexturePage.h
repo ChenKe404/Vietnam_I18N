@@ -2,7 +2,7 @@
 #define GAME_TEXTURE_PAGE_H
 
 #include <d3d9.h>
-#include "definitions.h"
+#include "../definitions.h"
 
 struct CTexturePage
 {

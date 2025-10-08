@@ -1,0 +1,115 @@
+#ifndef GAME_SOUND_PLAYER_H
+#define GAME_SOUND_PLAYER_H
+
+#include <mmeapi.h>
+#include <dsound.h>
+
+#include "SoundPlayerSub.h"
+#include "SoundPlayerSub1.h"
+#include "SoundPlayerSub2.h"
+#include "SoundPlayerSub4.h"
+#include "../datasource/WaveDecodeContex.h"
+
+struct CAudioListener;
+struct CSoundPlayer
+{
+	float flt_4;
+	float flt_8;
+	float field_C;
+	int nState;
+	int nLastState;
+	int field_18;
+	int field_1C;
+	int field_20;
+	int field_24;
+	int field_28;
+	int field_2C;
+	CAudioListener* pListener;
+	int field_34;
+	float flt_38;
+	float flt_3C;
+	float flt_40;
+	float flt_44;
+	int field_48;
+	CSoundPlayerSub2 sub2;
+	int field_88;
+	int field_8C;
+	int field_90;
+	int field_94;
+	int field_98;
+	int field_9C;
+	int field_A0;
+	int field_A4;
+	int field_A8;
+	int field_AC[8];
+	int field_CC[8];
+	int field_EC[8];
+	int field_10C[8];
+	int field_12C[8];
+	int field_14C[8];
+	int field_16C[8];
+	int field_18C[8];
+	int field_1AC[8];
+	int field_1CC[8];
+	int field_1EC[8];
+	int field_20C[8];
+	int field_22C[8];
+	int field_24C[8];
+	int field_26C[8];
+	int field_28C[8];
+	int field_2AC[8];
+	int field_2CC[8];
+	int field_2EC[8];
+	int field_30C;
+	int field_310;
+	int field_314;
+	int field_318;
+	CSoundPlayerSub sub;
+	float flt_380;
+	int field_384;
+	float flt_388;
+	CSoundPlayerSub1 sub1;
+	char field_3AC;
+	char field_3AD;
+	char field_3AE;
+	char field_3AF;
+	IDirectSound3DBuffer* pDSB3D;
+	IDirectSoundBuffer* pDSB;
+	CWaveDecodeContext ctx;
+	int nBlockAlign;
+	int iBlock;
+	int nEndCur;
+	int nLastCur;
+	int nTimestamp;
+	int field_3EC;
+	int field_3F0;
+	int nTimestep;
+	CSoundPlayerSub4 field_3F8;
+	int field_420;
+	IKsPropertySet* pKPS;
+	int* pPropertyData;
+	int field_42C;
+	int field_430;
+	int field_434;
+	int field_438;
+	float field_43C;
+	int field_440;
+	int field_444;
+	int field_448;
+	float field_44C;
+	int field_450;
+	float field_454;
+	int field_458;
+	float field_45C;
+	float field_460;
+	float field_464;
+	float field_468;
+	int field_46C;
+	int field_470;
+	int field_474;
+	int field_478;
+
+	virtual ~CSoundPlayer();
+};
+
+#endif //!GAME_SOUND_PLAYER_H

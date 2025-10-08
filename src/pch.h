@@ -11,6 +11,8 @@
 #include <vector>
 #include <map>
 #include <unordered_map>
+#include <mutex>
+#include "font.h"
 
 extern std::string g_module_dir;    // 麦模块目录
 extern std::string g_res_dir;       // 资源目录
@@ -18,6 +20,9 @@ extern std::string g_loc_dir;       // 本地语言资源目录
 extern bool g_windowed;
 extern int g_width;
 extern int g_height;
+extern CFont g_font_s;
+extern CFont g_font_m;
+extern CFont g_font_l;
 
 constexpr auto REG_SETTINGS = "SOFTWARE\\Sci Games\\Conflict Vietnam\\Device Settings";
 

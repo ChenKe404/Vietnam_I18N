@@ -1,14 +1,16 @@
 #include <game/global.h>
-#include <game/TextRender.h>
-#include <game/SpriteRender.h>
+#include <game/render/TextRender.h>
 #include <hack/patch.h>
-#include <hack/hook.h>
 #include "font.h"
+#include "sprite_render.h"
+
+extern Re_CSpriteRender* g_srdr_font_s;
+extern Re_CSpriteRender* g_srdr_font_m;
+extern Re_CSpriteRender* g_srdr_font_l;
 
 struct Re_TextRender : public CTextRender
 {
 	CFont* _fnt;
-	bool _loaded;
 
 	void* constructor(
 		uint16_t** CharIdTable,
@@ -17,24 +19,16 @@ struct Re_TextRender : public CTextRender
 	)
 	{
 		auto ret = H_constructor(this, CharIdTable, nBlockSize, nBlcoks);
-		_fnt = new CFont;
-		_loaded = false;
+		_fnt = nullptr;
 		return ret;
 	}
 	DEF_HOOKMEM(0x004C9ACC, &Re_TextRender::constructor, false, H_constructor);
 
-	void destructor()
-	{
-		H_destructor(this);
-		delete _fnt;
-	}
-	DEF_HOOKMEM(0x004C96AC, &Re_TextRender::destructor, false, H_destructor);
-
 	int GetIDW(wchar_t c)
 	{
-		return _fnt->id(c);
-		//return H_GetIDW(this, c);
-		//return ret;
+		if(_fnt)
+			return _fnt->id(c);
+		return H_GetIDW(this, c);
 	}
 	DEF_HOOKMEM(0x004C9417, &Re_TextRender::GetIDW, false, H_GetIDW);
 
@@ -43,32 +37,10 @@ struct Re_TextRender : public CTextRender
 		const char* aSymbolChars
 	)
 	{
-		//auto ret = H_Load(this, lpFileName, aSymbolChars);
-		bool ret = false;
-
-		auto load = [this](const char* name) {
-			auto path = g_loc_dir + name;
-			return _fnt->load(path.c_str(), g_d3d9_dev);
-		};
-
-		if (equal(lpFileName, "font_m.krn"))
-			ret = load("font_m.ckf");
-		else if (equal(lpFileName, "font_m_hi.krn"))
-			ret = load("font_m_hi.ckf");
-
-		else if (equal(lpFileName, "font_s.krn"))
-			ret = load("font_s.ckf");
-		else if (equal(lpFileName, "font_s_hi.krn"))
-			ret = load("font_s_hi.ckf");
-
-		else if (equal(lpFileName, "font_l.krn"))
-			ret = load("font_l.ckf");
-		else if (equal(lpFileName, "font_l_hi.krn"))
-			ret = load("font_l_hi.ckf");
-		else
-			return  H_Load(this, lpFileName, aSymbolChars);
-
-		return ret;
+		// 禁用load, 否则游戏会使用原始字体字符水平偏移(xoffset)
+		// 导致字符布局不正确
+		//H_Load(this, lpFileName, aSymbolChars);
+		return false;
 	}
 	DEF_HOOKMEM(0x004C9A1C, &Re_TextRender::Load, false, H_Load);
 
@@ -82,8 +54,17 @@ struct Re_TextRender : public CTextRender
 		int a8
 	)
 	{
-		auto ret = H_Bind(this, render, CharStart, CharEnd, nCharWidth, a6, bIsHiFont, a8);
-		return ret;
+		_fnt = nullptr;
+		if (render == g_srdr_font_s)
+			_fnt = g_srdr_font_s->_fnt;
+
+		else if (render == g_srdr_font_m)
+			_fnt = g_srdr_font_m->_fnt;
+
+		else if (render == g_srdr_font_l)
+			_fnt = g_srdr_font_l->_fnt;
+
+		return H_Bind(this, render, CharStart, CharEnd, nCharWidth, a6, bIsHiFont, a8);
 	}
 	DEF_HOOKMEM(0x004C96CC, &Re_TextRender::Bind, false, H_Bind);
 };
@@ -98,7 +79,6 @@ void patch_text_render()
 {
 	using namespace ck;
 	Re_TextRender::H_constructor.hook();
-	Re_TextRender::H_destructor.hook();
 	Re_TextRender::H_GetIDW.hook();
 	Re_TextRender::H_Load.hook();
 	Re_TextRender::H_Bind.hook();

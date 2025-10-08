@@ -44,3 +44,4 @@
 build
 out
 *.user
+*.json

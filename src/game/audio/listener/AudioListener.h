@@ -1,0 +1,165 @@
+#ifndef GAME_SOUND_AUDIO_LISTENER_H
+#define GAME_SOUND_AUDIO_LISTENER_H
+
+#include <mmeapi.h>
+#include <dsound.h>
+
+#include "../datasource/WaveDataSource.h"
+#include "../sound/SoundPlayer2.h"
+#include "../sound/SoundBank.h"
+#include "../file/FileSCH.h"
+#include "AudioListenerSub.h"
+#include "AudioListenerSub1.h"
+
+struct CAudioListener
+{
+	IDirectSound3DBuffer* pDSB;
+	IDirectSound3DListener* pDS3DL;
+	int field_8;
+	int field_C;
+	int field_10;
+	int field_14;
+	int field_18;
+	int field_1C;
+	CAudioListenerSub* subs;
+	float field_24;
+	float field_28;
+	int field_2C;
+	int field_30;
+	int field_34;
+	int field_38;
+	int field_3C;
+	int field_40;
+	int field_44;
+	int field_48;
+	int field_4C;
+	int field_50;
+	int field_54;
+	int field_58;
+	int field_5C;
+	int field_60;
+	int field_64;
+	int field_68;
+	int field_6C;
+	int field_70;
+	int field_74;
+	int field_78;
+	int field_7C;
+	int field_80;
+	int field_84;
+	int field_88;
+	int field_8C;
+	int field_90;
+	int field_94;
+	int field_98;
+	int field_9C;
+	int field_A0;
+	int field_A4;
+	int field_A8;
+	int field_AC;
+	int field_B0;
+	int field_B4;
+	int field_B8;
+	int field_BC;
+	int field_C0;
+	int field_C4;
+	int field_C8;
+	int field_CC;
+	int field_D0;
+	int field_D4;
+	int field_D8;
+	int field_DC;
+	int field_E0;
+	int field_E4;
+	int field_E8;
+	int field_EC;
+	int field_F0;
+	int field_F4;
+	int field_F8;
+	int field_FC;
+	int field_100;
+	int field_104;
+	int field_108;
+	int field_10C;
+	int field_110[4];
+	int field_120[4];
+	int field_130[4];
+	int field_140[4];
+	int field_150[4];
+	int field_160[4];
+	int field_170[4];
+	int field_180[4];
+	int field_190[4];
+	int field_1A0[4];
+	int field_1B0[4];
+	int field_1C0[4];
+	int field_1D0[4];
+	int field_1E0[4];
+	int field_1F0[4];
+	int field_200[4];
+	int field_210[4];
+	int field_220;
+	int field_224;
+	int field_228;
+	int field_22C;
+	int field_230;
+	int field_234;
+	int field_238;
+	int field_23C;
+	CSoundPlayer2** pPlayers;
+	int n3DBufCount;
+	int field_248;
+	int field_24C;
+	int field_250[4];
+	float field_260;
+	int field_264;
+	int field_268;
+	int field_26C;
+	int field_270[4];
+	int field_280[4];
+	BOOL bFlag;
+	float field_294;
+	float field_298;
+	float field_29C;
+	char field_2A0;
+	char field_2A1;
+	char field_2A2;
+	char field_2A3;
+	int field_2A4;
+	int field_2A8;
+	int field_2AC;
+	int field_2B0[4];
+	int field_2C0[4];
+	int field_2D0[4];
+	int field_2E0;
+	IDirectSound8* pDS;
+	BOOL field_2E8;
+	int field_2EC;
+	BOOL field_2F0;
+	BOOL field_2F4;
+	int field_2F8;
+	int field_2FC;
+	int field_300[4];
+	CAudioListenerSub1 sub1;
+	int field_F40[4];
+	CSoundBank* pBank;
+	CWaveDataSource* pRootSource;
+	CFileSCH file;
+	int field_F68;
+	int field_F6C;
+	int field_F70;
+	int nFlag;
+	int field_F78;
+	int field_F7C;
+	int field_F80;
+	int field_F84;
+	int field_F88;
+	int field_F8C;
+	int field_F90;
+	int field_F94;
+	int field_F98;
+	int field_F9C;
+};
+
+
+#endif //!GAME_SOUND_AUDIO_LISTENER_H

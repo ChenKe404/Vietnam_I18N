@@ -1,8 +1,8 @@
 #ifndef GAME_SPRITERENDER_H
 #define GAME_SPRITERENDER_H
 
-#include "types.h"
-#include "TexturePage.h"
+#include "../types.h"
+#include "../texture/TexturePage.h"
 
 struct CSpriteRender
 {

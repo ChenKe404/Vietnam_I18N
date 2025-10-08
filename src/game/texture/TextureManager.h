@@ -2,7 +2,7 @@
 #define GAME_TEXTURE_MANAGER_H
 
 #include "TexturePage.h"
-#include "ListNode.h"
+#include "../ListNode.h"
 
 struct CTextureManager
 {

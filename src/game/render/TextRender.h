@@ -23,9 +23,9 @@ struct CTextRender
 	int16_t field_36;
 	int field_38;
 	int field_3C;
-	int16_t nTag;
+	int16_t nCharCount;
 	int16_t field_42;
-	char* pBuffer;
+	char* pKrnData;
 	BOOL bValid;
 	int* pBitset;
 	ARGB32 nColorOld;
