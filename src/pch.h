@@ -13,6 +13,7 @@
 #include <unordered_map>
 #include <mutex>
 #include "font.h"
+#include <cktext/text.h>
 
 extern std::string g_module_dir;    // 麦模块目录
 extern std::string g_res_dir;       // 资源目录
@@ -23,6 +24,7 @@ extern int g_height;
 extern CFont g_font_s;
 extern CFont g_font_m;
 extern CFont g_font_l;
+extern ck::Text g_text;
 
 constexpr auto REG_SETTINGS = "SOFTWARE\\Sci Games\\Conflict Vietnam\\Device Settings";
 
@@ -37,5 +39,9 @@ inline bool equal(const wchar_t* a, const wchar_t* b) {
 inline bool equalnc(const char* a, const char* b) {
     return _stricmp(a, b) == 0;
 }
+
+int u8_to_wide(const char* u8str, std::wstring& out);
+
+int wide_to_u8(const wchar_t* wide, std::string& out);
 
 #endif //!PCH_H

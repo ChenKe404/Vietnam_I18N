@@ -85,6 +85,8 @@ extern "C" BOOL WINAPI DllMain(
     {
         hInstance = hinstDLL;
         get_module_dir();
+        auto path = g_loc_dir + "text.ckt";
+        g_text.open(path.c_str());
 
         SetUnhandledExceptionFilter(_UnhandledExceptionFilter_);
         patch();
