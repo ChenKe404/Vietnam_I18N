@@ -37,9 +37,8 @@ struct Re_TextRender : public CTextRender
 		const char* aSymbolChars
 	)
 	{
-		// 禁用load, 否则游戏会使用原始字体字符水平偏移(xoffset)
+		// 禁用load, 否则游戏会使用从.krn读取到的原始字体字符水平偏移(kerning)
 		// 导致字符布局不正确
-		//H_Load(this, lpFileName, aSymbolChars);
 		return false;
 	}
 	DEF_HOOKMEM(0x004C9A1C, &Re_TextRender::Load, false, H_Load);
@@ -49,7 +48,7 @@ struct Re_TextRender : public CTextRender
 		int CharStart,
 		int CharEnd,
 		int nCharWidth,
-		int a6,
+		int nSpacing,
 		BOOL bIsHiFont,
 		int a8
 	)
@@ -64,9 +63,30 @@ struct Re_TextRender : public CTextRender
 		else if (render == g_srdr_font_l)
 			_fnt = g_srdr_font_l->_fnt;
 
-		return H_Bind(this, render, CharStart, CharEnd, nCharWidth, a6, bIsHiFont, a8);
+		if (_fnt)
+			nSpacing = _fnt->header().spacingX;
+
+		return H_Bind(this, render, CharStart, CharEnd, nCharWidth, nSpacing, bIsHiFont, a8);
 	}
 	DEF_HOOKMEM(0x004C96CC, &Re_TextRender::Bind, false, H_Bind);
+
+	int GetCharWidthA(char c)
+	{
+		if (!_fnt)
+			return H_GetCharWidthA(this, c);
+		auto& ch = _fnt->c(c);
+		return snap_to_pixel_edge(ch.xadvance * pRender->fScaleH);
+	}
+	DEF_HOOKMEM(0x004C994D, &Re_TextRender::GetCharWidthA, false, H_GetCharWidthA);
+
+	double GetCharWidthW(wchar_t c)
+	{
+		if (!_fnt)
+			return H_GetCharWidthW(this, c);
+		auto& ch = _fnt->c(c);
+		return ch.xadvance * pRender->fScaleH + nSpacing;
+	}
+	DEF_HOOKMEM(0x004C99D7, &Re_TextRender::GetCharWidthW, false, H_GetCharWidthW);
 };
 
 void* __cdecl patch_RequestAllocate01(int size, int a1)
@@ -82,6 +102,8 @@ void patch_text_render()
 	Re_TextRender::H_GetIDW.hook();
 	Re_TextRender::H_Load.hook();
 	Re_TextRender::H_Bind.hook();
+	Re_TextRender::H_GetCharWidthA.hook();
+	Re_TextRender::H_GetCharWidthW.hook();
 
 	write_op(0x00429658, patch_RequestAllocate01, OP_CALL);
 

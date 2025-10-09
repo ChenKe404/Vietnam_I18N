@@ -14,6 +14,8 @@ struct Fetch
 			return L"是";
 		if (equal(str, L"NO"))
 			return L"否";
+		if (equal(str, L"When in game press %s to check your current objectives."))
+			return L"在游戏中按 %s 来查看你当前的目标.";
 		return str;
 	}
 	DEF_HOOKMEM(0x0056BD30, &Fetch::patch_Fetch_Message, false, H_patch_Fetch_Message)

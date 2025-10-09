@@ -14,8 +14,8 @@ struct CTextRender
 	int nX;
 	int nY;
 	int field_20;
-	int field_24;
-	BOOL bIsHiFont;
+	int nSpacing;
+	int bHiFont;
 	uint16_t** CharIdTable;
 	wchar_t nRow;
 	int16_t field_32;
@@ -25,8 +25,8 @@ struct CTextRender
 	int field_3C;
 	int16_t nCharCount;
 	int16_t field_42;
-	char* pKrnData;
-	BOOL bValid;
+	char* pKrnData;	// 字符水平偏移量数据, kerning
+	BOOL bValid;	// 决定字符水平偏移是否有效
 	int* pBitset;
 	ARGB32 nColorOld;
 	BOOL bColorFlag;
