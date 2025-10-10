@@ -24,7 +24,10 @@ extern int g_height;
 extern CFont g_font_s;
 extern CFont g_font_m;
 extern CFont g_font_l;
+extern CFontDrawer g_font_dwr;
 extern ck::Text g_text;
+
+using Box = ck::FontDrawer::Box;
 
 constexpr auto REG_SETTINGS = "SOFTWARE\\Sci Games\\Conflict Vietnam\\Device Settings";
 

@@ -2,8 +2,9 @@
 #define PATCH_TYPES_H
 
 #include <game/audio/sound/SoundPlayerSub1.h>
+#include "subtitle.h"
 
-struct AudioFrame
+struct AudioState
 {
 	uint32_t id = 0;
 	float fProgress = 0;
@@ -13,10 +14,12 @@ struct AudioFrame
 	uint32_t nBufferBytes = 1;	// »º³åÇø×Ö½ÚÊý
 	bool bLooping = 0;
 
-	inline bool operator <(const AudioFrame& o) {
+	CSubtitle sub;
+
+	inline bool operator <(const AudioState& o) {
 		return id < o.id;
 	}
-	inline bool operator ==(const AudioFrame& o) {
+	inline bool operator ==(const AudioState& o) {
 		return id == o.id;
 	}
 };

@@ -5,13 +5,15 @@
 #include <hack/patch.h>
 #include <hack/hook.h>
 #include <fstream>
-#include "types.h"
 #include <game/audio/datasource/WaveDataSourcePsf.h>
 #include <game/audio/datasource/WaveDataSourceIMus.h>
+#include "types.h"
+#include "global.h"
 
 std::mutex g_mtx_audio;
-std::map<uint32_t, AudioFrame> g_audio_frames;
+std::map<uint32_t, AudioState> g_audio_states;
 
+/*
 struct test : public CWaveDataSource
 {
 	BOOL ReadFromSoundCachePsf(CFileSCH* hf)
@@ -35,6 +37,7 @@ struct test : public CWaveDataSource
 	}
 	DEF_HOOKMEM(0x0052A4C5, &test::ReadFromSoundCachePsfStream, false, H_ReadFromSoundCachePsfStream)
 };
+*/
 
 struct Re_CSoundPlayer : public CSoundPlayer
 {
@@ -44,24 +47,32 @@ struct Re_CSoundPlayer : public CSoundPlayer
 		auto ret = H_Bind(this, a1, a2, a4);
 		if (!ret || nState != 2)
 			return ret;
+		
+		static char tmp[256];
+		snprintf(tmp, 256, "%d", pDS->nID);
+		auto it = g_files_sub.find(tmp);
+		if (it == g_files_sub.end())
+			return ret;
+		const auto& path = it->second;
 
-		AudioFrame frm;
+		AudioState st;
 		g_mtx_audio.lock();
-		frm.id = pDS->nID;
-		frm.bLooping = sub2.nFlag & 1;
+		st.id = pDS->nID;
+		st.bLooping = sub2.nFlag & 1;
+		st.sub.load(path);
 
 		if (nEndCur > 0)	// PSF小文件
-			frm.nEndCur = nEndCur;
+			st.nEndCur = nEndCur;
 		else  // PSF流文件: 获取估算的PSF流解码后的字节数
-			frm.nEndCur = pDS->GetOriginRemain(&ctx);
+			st.nEndCur = pDS->GetOriginRemain(&ctx);
 
 		DSBCAPS caps;
 		memset(&caps, 9, sizeof(caps));
 		caps.dwSize = sizeof(DSBCAPS);
 		pDSB->GetCaps(&caps);
-		frm.nBufferBytes = caps.dwBufferBytes;
+		st.nBufferBytes = caps.dwBufferBytes;
 
-		g_audio_frames.insert(std::make_pair(pDS->nID, frm));
+		g_audio_states.insert(std::make_pair(pDS->nID, st));
 		g_mtx_audio.unlock();
 
 		return ret;
@@ -77,26 +88,26 @@ struct Re_CSoundPlayer : public CSoundPlayer
 		if (!pDS) return ret;
 		
 		g_mtx_audio.lock();
-		auto it = g_audio_frames.find(pDS->nID);
-		if (it != g_audio_frames.end())
+		auto it = g_audio_states.find(pDS->nID);
+		if (it != g_audio_states.end())
 		{
-			auto& frm = it->second;
+			auto& st = it->second;
 			if (nEndCur > 0)	// 单文件可以直接全部放入缓冲区
-				frm.nCur += nLastCur - nLastCurOld;
+				st.nCur += nLastCur - nLastCurOld;
 			else
 			{
 				DWORD playCur = 0;
 				pDSB->GetCurrentPosition(&playCur, 0);
-				if (playCur < frm.nLstCur)	// 光标从尾部回到开头 - 说明循环了一次
-					frm.nCur += frm.nBufferBytes - frm.nLstCur + playCur;
+				if (playCur < st.nLstCur)	// 光标从尾部回到开头 - 说明循环了一次
+					st.nCur += st.nBufferBytes - st.nLstCur + playCur;
 				else
-					frm.nCur += playCur - frm.nLstCur;
-				frm.nLstCur = playCur;
+					st.nCur += playCur - st.nLstCur;
+				st.nLstCur = playCur;
 			}
-			if (frm.bLooping && frm.nCur > frm.nEndCur)
-				frm.nCur = 0;
-			frm.fProgress = (float)frm.nCur / frm.nEndCur * 100.f;
-			frm.fProgress = std::min(frm.fProgress, 100.f);
+			if (st.bLooping && st.nCur > st.nEndCur)
+				st.nCur = 0;
+			st.fProgress = (float)st.nCur / st.nEndCur * 100.f;
+			st.fProgress = std::min(st.fProgress, 100.f);
 		}
 		g_mtx_audio.unlock();
 
@@ -108,9 +119,9 @@ struct Re_CSoundPlayer : public CSoundPlayer
 	{
 		const auto pDS = this->sub2.pDS;
 		g_mtx_audio.lock();
-		auto it = g_audio_frames.find(pDS->nID);
-		if (it != g_audio_frames.end())
-			g_audio_frames.erase(it);
+		auto it = g_audio_states.find(pDS->nID);
+		if (it != g_audio_states.end())
+			g_audio_states.erase(it);
 		g_mtx_audio.unlock();
 		return H_Stop(this, a2);
 	}
@@ -119,8 +130,8 @@ struct Re_CSoundPlayer : public CSoundPlayer
 
 void patch_audio()
 {
-	test::H_ReadFromSoundCachePsf.hook();
-	test::H_ReadFromSoundCachePsfStream.hook();
+	//test::H_ReadFromSoundCachePsf.hook();
+	//test::H_ReadFromSoundCachePsfStream.hook();
 	Re_CSoundPlayer::H_Bind.hook();
 	Re_CSoundPlayer::H_Frame.hook();
 	Re_CSoundPlayer::H_Stop.hook();

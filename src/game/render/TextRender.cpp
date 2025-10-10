@@ -57,3 +57,12 @@ DEF_IMP(int CTextRender::Bind(
 
 DEF_IMP(int16_t CTextRender::sub_4C95B2(
 ), 0x004C95B2)
+
+
+DEF_IMP(double CTextRender::DrawTextW(
+	wchar_t* lpWstr,
+	RECT* rc, int nAlign,
+	int a5, int a6,
+	int a7, RECT* rcText,
+	char* a9, int bDraw, int a11
+), 0x004CA6E6);

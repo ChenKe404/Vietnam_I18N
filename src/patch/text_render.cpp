@@ -58,7 +58,11 @@ struct Re_TextRender : public CTextRender
 			_fnt = g_srdr_font_s->_fnt;
 
 		else if (render == g_srdr_font_m)
+		{
 			_fnt = g_srdr_font_m->_fnt;
+			g_font_dwr.initialize(g_d3d9_dev);
+			g_font_dwr.setFont(_fnt);
+		}
 
 		else if (render == g_srdr_font_l)
 			_fnt = g_srdr_font_l->_fnt;
@@ -87,6 +91,18 @@ struct Re_TextRender : public CTextRender
 		return ch.xadvance * pRender->fScaleH + nSpacing;
 	}
 	DEF_HOOKMEM(0x004C99D7, &Re_TextRender::GetCharWidthW, false, H_GetCharWidthW);
+
+	double DrawTextW_2(
+		wchar_t* lpWstr,
+		RECT* rc, int nAlign,
+		int a5, int a6,
+		int a7, RECT* rcText,
+		char* a9, int bDraw, int a11
+	)
+	{
+		return H_DrawTextW_2(this, lpWstr, rc, nAlign, a5, a6, a7, rcText, a9, bDraw, a11);
+	}
+	DEF_HOOKMEM(0x004CA6E6, &Re_TextRender::DrawTextW_2, false, H_DrawTextW_2);
 };
 
 void* __cdecl patch_RequestAllocate01(int size, int a1)
@@ -104,6 +120,7 @@ void patch_text_render()
 	Re_TextRender::H_Bind.hook();
 	Re_TextRender::H_GetCharWidthA.hook();
 	Re_TextRender::H_GetCharWidthW.hook();
+	Re_TextRender::H_DrawTextW_2.hook();
 
 	write_op(0x00429658, patch_RequestAllocate01, OP_CALL);
 

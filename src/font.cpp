@@ -1,6 +1,33 @@
 #include "font.h"
 #include <stdexcept>
+#include <d3dx9core.h>
 #include <bit>
+
+static inline D3DCOLOR to_d3dcolor(ck::color clr) {
+	return D3DCOLOR_ARGB(
+		ck::ca(clr), ck::cr(clr),
+		ck::cg(clr), ck::cb(clr)
+	);
+}
+
+static inline void fill_texture(
+	IDirect3DTexture9* tex,
+	D3DCOLOR clr
+)
+{
+	D3DSURFACE_DESC desc;
+	tex->GetLevelDesc(0, &desc);
+	D3DLOCKED_RECT r;
+	tex->LockRect(0, &r, NULL, 0);
+	auto p = (DWORD*)r.pBits;
+	for (int y = 0; y < desc.Height; ++y)
+	{
+		auto row = (DWORD*)((BYTE*)p + y * r.Pitch);
+		for (int x = 0; x < desc.Width; ++x)
+			row[x] = clr;
+	}
+	tex->UnlockRect(0);
+}
 
 class FTC : public ck::FontTextureCreator
 {
@@ -27,15 +54,7 @@ public:
 	{
 		IDirect3DTexture9* pTex = nullptr;
 		if (SUCCEEDED(_dev->CreateTexture(_width, _width, 1, 0, D3DFMT_A8R8G8B8, D3DPOOL_MANAGED, &pTex, 0)))
-		{
-			IDirect3DSurface9* pSur = nullptr;
-			if (SUCCEEDED(pTex->GetSurfaceLevel(0, &pSur)))
-			{
-				_dev->ColorFill(pSur, nullptr, D3DCOLOR_ARGB(0,0,0,0));	// 清空为透明
-				pSur->Release();
-			}
 			return pTex;
-		}
 		else
 			throw std::runtime_error("Failed to create font texture!");
 	}
@@ -70,6 +89,11 @@ private:
 	bool _b32;
 	ck::color _transparent;
 };
+
+ck::Font& CFont::get()
+{
+	return _fnt;
+}
 
 bool CFont::load(const char* filename, IDirect3DDevice9* dev)
 {
@@ -180,15 +204,104 @@ inline CFont::CharPtrList __cs(const CFont& f, const C* str)
 	return ret;
 }
 
-CFont::CharPtrList& CFont::cs(const char32_t* cstr) const
+CFont::CharPtrList CFont::cs(const char32_t* cstr) const
 {
 	return __cs<char32_t>(*this,cstr);
 }
 
-void CFontDrawer::setFont(CFont* fnt) {
+bool CFontDrawer::ready() const
+{
+	return _fnt && _spt && _dev;
+}
+
+bool CFontDrawer::initialize(IDirect3DDevice9* device)
+{
+	_dev = device;
+	if (SUCCEEDED(_dev->CreateTexture(32, 32, 1, 0, D3DFMT_A8R8G8B8, D3DPOOL_MANAGED, &_tex_bkg, 0)))
+		fill_texture(_tex_bkg, D3DCOLOR_ARGB(0xFF, 0xFF, 0xFF, 0xFF));
+	return SUCCEEDED(D3DXCreateSprite(_dev, &_spt));
+}
+
+void CFontDrawer::setFont(CFont* fnt)
+{
 	_fnt = fnt;
+	super::setFont(&_fnt->get());
+}
+
+void CFontDrawer::setColor(ck::color color)
+{
+	_color = to_d3dcolor(color);
+}
+
+bool CFontDrawer::beginDraw()
+{
+	DWORD state = 0;
+	_dev->GetRenderState(D3DRS_ZENABLE, &state);
+	_state.zEnable = state;
+	_dev->GetRenderState(D3DRS_ZWRITEENABLE, &state);
+	_state.zWriteeable = state;
+	return SUCCEEDED(_spt->Begin(
+		D3DXSPRITE_ALPHABLEND | 
+		D3DXSPRITE_SORT_DEPTH_FRONTTOBACK
+	));
+}
+
+void CFontDrawer::endDraw()
+{
+	_spt->End();
+	_dev->SetRenderState(D3DRS_ZENABLE, _state.zEnable);
+	_dev->SetRenderState(D3DRS_ZWRITEENABLE, _state.zWriteeable);
+}
+
+ck::FontDrawer::Box CFontDrawer::draw(
+	const wchar_t* text, bool measure,
+	int x, int y, int w, int h,
+	const Options& opts
+) const
+{
+	std::u32string u32;
+	ck::Text::u16to32(text, u32);
+	ck::Font::CharPtrList chrs;
+	for (auto& it : _fnt->cs(u32))
+	{
+		chrs.push_back(it);
+	}
+	if (!measure)
+		return super::draw(chrs, x, y, w, h, opts);
+	else
+	{
+		auto box = super::measure(chrs, w, h, opts);
+		box.x += x; box.y += y;
+		return box;
+	}
+}
+
+void CFontDrawer::drawBackground(
+	const Box& box,
+	ck::color color
+)
+{
+	if (!_tex_bkg)
+		return;
+	D3DXVECTOR3 pos(box.x, box.y, 0);
+	D3DXVECTOR2 center{ pos.x,pos.y }, scale(box.w / 32.0f, box.h / 32.0f);
+	D3DXMATRIX mat;
+	D3DXMatrixTransformation2D(&mat, &center, 0.0f, &scale, NULL, 0, NULL );
+
+	RECT rc = { 0,0,32,32 };
+	_spt->SetTransform(&mat);
+	_spt->Draw(_tex_bkg, &rc, nullptr, &pos, color);
+	D3DXMatrixIdentity(&mat);
+	_spt->SetTransform(&mat);
 }
 
 void CFontDrawer::perchar(int x, int y, const CFont::Char* chr, IDirect3DTexture9* tex) const
 {
+	auto& c = *chr;
+	RECT rc = { 
+		c.x, c.y, 
+		c.x + c.width, c.y + c.height
+	};
+	D3DXVECTOR3 pos(x, y, 0);
+	_spt->Draw(tex, &rc, nullptr, &pos, _color);
 }

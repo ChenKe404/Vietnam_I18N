@@ -65,6 +65,14 @@ struct CTextRender
 	);
 
 	int16_t sub_4C95B2();
+
+	double DrawTextW(
+		wchar_t* lpWstr,
+		RECT* rc, int nAlign,
+		int a5, int a6,
+		int a7, RECT* rcText,
+		char* a9, int bDraw, int a11
+	);
 };
 
 #endif // !GAME_TEXTRENDER_H
