@@ -14,7 +14,7 @@ struct CAudioListener;
 struct CSoundPlayer
 {
 	float flt_4;
-	float flt_8;
+	float fMaxVolmue;
 	float field_C;
 	int nState;
 	int nLastState;
@@ -84,7 +84,7 @@ struct CSoundPlayer
 	int field_3EC;
 	int field_3F0;
 	int nTimestep;
-	CSoundPlayerSub4 field_3F8;
+	CSoundPlayerSub4 sub4;
 	int field_420;
 	IKsPropertySet* pKPS;
 	int* pPropertyData;

@@ -1,7 +1,8 @@
 #include <hack/patch.h>
 #include <hack/hook.h>
 
-std::map<std::string, std::string> g_files_sub;
+std::map<std::string, std::string> g_subs_audio;	// 用于语音字幕存在判断
+std::map<std::string, std::string> g_subs_bink;	// 用于过场电影字幕存在判断
 
 BOOL __cdecl patch_available_resolution(int width, int height)
 {
@@ -9,6 +10,7 @@ BOOL __cdecl patch_available_resolution(int width, int height)
 }
 DEF_HOOK(0x0041972D, patch_available_resolution, false, H_available_resolution);
 
+extern void patch_file();
 extern void patch_resolution();
 extern void patch_dialog();
 extern void patch_test();
@@ -21,11 +23,25 @@ extern void patch_render();
 
 void patch()
 {
-	//205630945  205630947  121689425
-	g_files_sub["121689425"] = "I:/Vietnam_I18N/out/debug/i18n/zh-cn/121689425.cksub";
+	std::vector<std::string> ls;
+	g_zip_loc.enumerate("subs_audio", ls);
+	for (auto& it : ls)
+	{
+		auto name = it.substr(0, it.rfind('.'));
+		g_subs_audio[name] = "subs_audio/" + it;
+	}
+
+	g_zip_loc.enumerate("subs_bink", ls);
+	for (auto& it : ls)
+	{
+		auto name = it.substr(0, it.rfind('.'));
+		std::transform(name.begin(), name.end(), name.begin(), ::tolower);
+		g_subs_bink[name] = "subs_bink/" + it;
+	}
 
 	H_available_resolution.hook();
 
+	patch_file();
 	patch_resolution();
 	patch_dialog();
 	patch_test();

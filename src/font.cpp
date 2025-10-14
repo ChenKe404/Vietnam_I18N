@@ -95,39 +95,18 @@ ck::Font& CFont::get()
 	return _fnt;
 }
 
-bool CFont::load(const char* filename, IDirect3DDevice9* dev)
+bool CFont::open(const char* filename, IDirect3DDevice9* dev)
 {
-	if (!_fnt.load(filename))
+	if (!_fnt.open(filename))
 		return false;
-	auto size = FTC::estimate(_fnt, 2);
-	if (size < 128)
-		size = 128;
-	else if (size < 256)
-		size = 256;
-	else
-		size = FTC::estimate(_fnt, 2, 128, 2048);
-	_pageSize = size;
+	return load(dev);
+}
 
-	ck::FontTexture ft;
-	FTC ftc(size, dev);
-	if (!ftc.start(_fnt, ft))
+bool CFont::load(const uint8_t* buf, size_t size, IDirect3DDevice9* dev)
+{
+	if (!_fnt.load(buf, size))
 		return false;
-
-	clear();
-
-	_pages.reserve(ft.pages().size());
-	for (auto& it : ft.pages())
-	{
-		_pages.push_back((IDirect3DTexture9*)it);
-	}
-
-	const double fsize = (double)size;
-	_chrs = ft.chrs();
-
-	for (auto& it : _chrs)
-	{
-		_map[it.code] = &it;
-	}
+	return load(dev);
 }
 
 const ck::Font::Header& CFont::header() const
@@ -209,6 +188,40 @@ CFont::CharPtrList CFont::cs(const char32_t* cstr) const
 	return __cs<char32_t>(*this,cstr);
 }
 
+bool CFont::load(IDirect3DDevice9* dev)
+{
+	auto size = FTC::estimate(_fnt, 2);
+	if (size < 128)
+		size = 128;
+	else if (size < 256)
+		size = 256;
+	else
+		size = FTC::estimate(_fnt, 2, 128, 2048);
+	_pageSize = size;
+
+	ck::FontTexture ft;
+	FTC ftc(size, dev);
+	if (!ftc.start(_fnt, ft))
+		return false;
+
+	clear();
+
+	_pages.reserve(ft.pages().size());
+	for (auto& it : ft.pages())
+	{
+		_pages.push_back((IDirect3DTexture9*)it);
+	}
+
+	const double fsize = (double)size;
+	_chrs = ft.chrs();
+
+	for (auto& it : _chrs)
+	{
+		_map[it.code] = &it;
+	}
+	return true;
+}
+
 bool CFontDrawer::ready() const
 {
 	return _fnt && _spt && _dev;
@@ -226,6 +239,10 @@ void CFontDrawer::setFont(CFont* fnt)
 {
 	_fnt = fnt;
 	super::setFont(&_fnt->get());
+}
+
+CFont* CFontDrawer::font() const {
+	return _fnt;
 }
 
 void CFontDrawer::setColor(ck::color color)
@@ -253,19 +270,20 @@ void CFontDrawer::endDraw()
 	_dev->SetRenderState(D3DRS_ZWRITEENABLE, _state.zWriteeable);
 }
 
+ck::FontDrawer::CharPtrList CFontDrawer::cs(const wchar_t* text)
+{
+	std::u32string u32;
+	ck::Text::u16to32(text, u32);
+	auto chrs = _fnt->cs(u32.c_str());
+	return { chrs.begin(),chrs.end() };
+}
+
 ck::FontDrawer::Box CFontDrawer::draw(
-	const wchar_t* text, bool measure,
+	const CharPtrList& chrs, bool measure,
 	int x, int y, int w, int h,
 	const Options& opts
 ) const
 {
-	std::u32string u32;
-	ck::Text::u16to32(text, u32);
-	ck::Font::CharPtrList chrs;
-	for (auto& it : _fnt->cs(u32))
-	{
-		chrs.push_back(it);
-	}
 	if (!measure)
 		return super::draw(chrs, x, y, w, h, opts);
 	else

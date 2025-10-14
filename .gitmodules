@@ -7,3 +7,6 @@
 [submodule "3rd/hack"]
 	path = 3rd/hack
 	url = https://github.com/ChenKe404/hack.git
+[submodule "3rd/zlib"]
+	path = 3rd/zlib
+	url = https://github.com/madler/zlib.git

@@ -16,7 +16,8 @@ public:
 public:
 	ck::Font& get();
 
-	bool load(const char* filename,IDirect3DDevice9*dev);
+	bool open(const char* filename,IDirect3DDevice9*dev);
+	bool load(const uint8_t* buf,size_t size,IDirect3DDevice9*dev);
 	const ck::Font::Header& header() const;
 	void clear();
 	uint32_t pageSize() const;
@@ -30,6 +31,8 @@ public:
 	CharPtrList cs(const std::u32string& s) const {
 		return cs(s.c_str());
 	}
+private:
+	bool load(IDirect3DDevice9* dev);
 private:
 	ck::Font _fnt;
 
@@ -47,11 +50,13 @@ public:
 	bool ready() const;
 	bool initialize(IDirect3DDevice9* device);
 	void setFont(CFont* fnt);
+	CFont* font() const;
 	void setColor(ck::color color);
 	bool beginDraw();
 	void endDraw();
+	CharPtrList cs(const wchar_t* text);
 	Box draw(
-		const wchar_t* text, bool measure,
+		const CharPtrList& chrs, bool measure,
 		int x, int y, int w = -1, int h = -1,
 		const Options& opts = {}
 	) const;

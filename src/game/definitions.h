@@ -22,6 +22,8 @@ inline int snap_to_pixel_edge(double v)
 char* __cdecl DoRequestAllocate(int size, int a1);
 double __cdecl XtoU(int x);
 double __cdecl YtoV(int x);
+int __cdecl StrHash(const char* str);
+FILE* __cdecl fopen_h(const char* lpFileName, const char* mode);
 
 template<class T>
 T* RequestAllocate(int count, int a1) {

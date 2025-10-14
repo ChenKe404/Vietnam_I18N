@@ -25,6 +25,11 @@
                     "name": "DX9_DIR",
                     "value": "D:\\Develop\\Microsoft DirectX SDK (June 2010)",
                     "type": "PATH"
+                },
+                {
+                    "name": "ZLIB_BUILD_EXAMPLES",
+                    "value": "OFF",
+                    "type": "BOOL"
                 }
             ]
         },
@@ -53,6 +58,11 @@
                     "name": "DX9_DIR",
                     "value": "D:\\Develop\\Microsoft DirectX SDK (June 2010)",
                     "type": "PATH"
+                },
+                {
+                    "name": "ZLIB_BUILD_EXAMPLES",
+                    "value": "OFF",
+                    "type": "BOOL"
                 }
             ]
         }

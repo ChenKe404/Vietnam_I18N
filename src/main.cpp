@@ -13,6 +13,8 @@ std::string g_loc_dir;
 bool g_windowed = true;
 int g_width = 800;
 int g_height = 600;
+ck::zipo g_zip;
+ck::zipo g_zip_loc;
 
 static LONG WINAPI _UnhandledExceptionFilter_(PEXCEPTION_POINTERS pExceptionInfo)
 {
@@ -70,7 +72,7 @@ void get_module_dir()
     if (g_module_dir.back() != '/')
         g_module_dir.push_back('/');
 
-    g_res_dir = g_module_dir + "i18n/res/";
+    g_res_dir = g_module_dir + "i18n/";
     g_loc_dir = g_module_dir + "i18n/zh-cn/";
 }
 
@@ -85,8 +87,15 @@ extern "C" BOOL WINAPI DllMain(
     {
         hInstance = hinstDLL;
         get_module_dir();
-        auto path = g_loc_dir + "text.ckt";
-        g_text.open(path.c_str());
+
+        auto path = g_loc_dir + "loc.zip";
+        g_zip_loc = ck::zip_open(path.c_str());
+        if (!g_zip_loc.is_open())
+            return FALSE;
+
+        auto dat = g_zip_loc.read("text.ckt");
+        if (!dat) return FALSE;
+        g_text.load(dat.get(), dat.size());
 
         SetUnhandledExceptionFilter(_UnhandledExceptionFilter_);
         patch();

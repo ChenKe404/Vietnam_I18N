@@ -27,3 +27,11 @@ DEF_IMP(double __cdecl XtoU(
 DEF_IMP(double __cdecl YtoV(
 	int
 ), 0x004D647A)
+
+DEF_IMP(int __cdecl StrHash(
+	const char*
+), 0x0052D1F7)
+
+DEF_IMP(FILE* __cdecl fopen_h(
+	const char*, const char* mode
+), 0x005A08B9)

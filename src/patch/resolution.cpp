@@ -5,6 +5,15 @@
 ck::HookItPtr H_Direct3DCreate9;
 ck::HookItPtr H_CreateDevice;
 
+// 游戏固定按4/3比例布局ui, 在宽屏下会导致垂直方向布局出问题
+// 游戏通过获取当前游戏屏幕宽度除以640计算缩放比例, 垂直方向也是用的这个比例;
+// 这里为了保持垂直方向的ui布局, 所以在宽屏时返回游戏屏幕的高度
+int patch_ScreenWidth()
+{
+	return g_height;
+}
+DEF_HOOK(0x0040EBD7, patch_ScreenWidth, false, H_ScreenWidth);
+
 HRESULT
 WINAPI
 New_CreateDevice(LPDIRECT3D9 pDx9,
@@ -16,6 +25,9 @@ New_CreateDevice(LPDIRECT3D9 pDx9,
 	IDirect3DDevice9** pPresentturnedDeviceInterface
 )
 {
+	if(is_wide_screen())
+		H_ScreenWidth.hook();
+
 	pPresentsentationParameters->Windowed = g_windowed;
 	H_CreateDevice->unhook();
 	return pDx9->CreateDevice(Adapter, DeviceType, hFocusWindow, BehaviorFlags, pPresentsentationParameters, pPresentturnedDeviceInterface);
@@ -51,7 +63,6 @@ void patch_set_rect()
 	}
 }
 DEF_HOOK(0x0042F7D0, patch_set_rect, false, H_patch_set_rect)
-
 
 void patch_resolution()
 {

@@ -11,7 +11,7 @@ struct CSoundPlayerSub4
 	int field_14;
 	int field_18;
 	int field_1C;
-	float field_20;
+	float fVolume;
 	int field_24;
 };
 

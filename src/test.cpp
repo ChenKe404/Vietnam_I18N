@@ -200,9 +200,12 @@ unsigned int __cdecl sub_52D32F(const char* a1, int a2)
 	return ret;
 }
 
-
 void patch_test()
 {
+	using namespace ck;
+	//write_op(0x0042A9F9, patch_0, OP_JMP);
+	//write_op(0x0042AA20, patch_1, OP_JMP);
+
 	//Fetch::H_patch_Fetch_Message.rehook();
 
 	//write_cmd(0x005313DB, patch_load_file, OP_JMP);

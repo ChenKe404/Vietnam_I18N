@@ -25,9 +25,13 @@ BOOL Re_CSpriteRender::Read(
 )
 {
 	auto load = [this](const char* name) {
-		auto path = g_loc_dir + name + ".ckf";
+		auto path = std::string(name) + ".ckf";
 		if (_fnt->chrs().empty())
-			return _fnt->load(path.c_str(), g_d3d9_dev);
+		{
+			auto dat = g_zip_loc.read(path.c_str());
+			if (!dat) return false;
+			return _fnt->load(dat.get(), dat.size(), g_d3d9_dev);
+		}
 		return true;
 	};
 

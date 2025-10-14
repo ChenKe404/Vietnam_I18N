@@ -1,0 +1,874 @@
+<!--
+type: 0->标签 1->文本
+align: (垂直居中)0->靠左 1->居中 2->靠右 (垂直不居中) 3->靠左 4->居中 5->靠右
+\n 换行  动作文本开头标记"!"防止被强制双层文本靠左
+文本类型只能靠左对齐
+游戏源文本标识变量方式 如：Press %s to do something. ->Press^%s|to do something.
+-->
+<Trans_0>
+	<Text type="0" align="0" value="ENTER:SELECT" size="1">回车:选择</Text>
+	<Text type="0" align="0" value="ENTER:CONTINUE" size="1">回车:继续</Text>
+	<Text type="0" align="0" value="ENTER:MOREINFO" size="1">回车:详情</Text>
+	<Text type="0" align="0" value="ENTER:OBJECTIVES" size="1">回车:目标</Text>
+	<Text type="0" align="0" value="ESC:QUITLOBBY" size="1">ESC:退出大厅</Text>
+	<Text type="0" align="0" value="ESC:CANCEL" size="1">ESC:取消</Text>
+	<Text type="0" align="0" value="ESC:CONTINUE" size="1">ESC:继续</Text>
+	<Text type="0" align="0" value="<>CHANGESKILL" size="1">&lt; &gt;:调整技能</Text>
+	<Text type="0" align="2" value="ESC/MOUSE2:BACK" size="1">ESC/鼠标右键:后退</Text>
+	<Text type="0" align="2" value="ESC:RETURNTOMISSION" size="1">ESC:返回任务</Text>
+	<Text type="0" align="2" value="LEFT/RIGHT:SELECT" size="1">左/右:选择</Text>
+	<Text type="0" align="0" value="LEFT/RIGHT:SELECTCHARACTER" size="1">左/右:选择角色</Text>
+	<Text type="0" align="0" value="F2:OBJECTIVES" size="1">F2:目标</Text>
+	<Text type="0" align="0" value="F2:LEGEND" size="1">F2:图例</Text>
+	<Text type="0" align="0" value="F2:MEDAL" size="1">F2:勋章</Text>
+	<Text type="0" align="0" value="F3:AUTOASSIGN" size="1">F3:自动分配</Text>
+	<Text type="0" align="2" value="F1:CHARACTERSTATS" size="1">F1:角色统计</Text>
+	<Text type="0" align="2" value="F1:MISSIONSTATS" size="1">F1:任务统计</Text>
+	<Text type="0" align="2" value="F1:SKILLUPGRADE" size="1">F1:升级技能</Text>
+
+	<Text type="0" align="1" value="RESTOREDEFAULTS" size="0">还原为默认</Text>
+	<Text type="0" align="1" value="CLEARALL" size="0">全部清除</Text>
+	<Text type="0" align="1" value="MOVEMENT" size="0">行动</Text>
+	<Text type="0" align="1" value="COMBAT" size="0">战斗</Text>
+	<Text type="0" align="1" value="SQUAD" size="0">小队</Text>
+	<Text type="0" align="1" value="INVENTORY" size="0">物品</Text>
+	<Text type="0" align="0" value="MOVEFORWARD" size="0">前进</Text>
+	<Text type="0" align="0" value="MOVEBACKWARD" size="0">后退</Text>
+	<Text type="0" align="0" value="ROTATELEFT" size="0">左转</Text>
+	<Text type="0" align="0" value="ROTATERIGHT" size="0">右转</Text>
+	<Text type="0" align="0" value="STRAFELEFT" size="0">左移动</Text>
+	<Text type="0" align="0" value="STRAFERIGHT" size="0">右移动</Text>
+	<Text type="0" align="0" value="LEANLEFT" size="0">左倾斜</Text>
+	<Text type="0" align="0" value="LEANRIGHT" size="0">右倾斜</Text>
+	<Text type="0" align="0" value="TOGGLEWALK" size="0">静走</Text>
+	<Text type="0" align="0" value="STAND/KNEEL/PRONE" size="0">站立/蹲下/趴下</Text>
+	<Text type="0" align="0" value="TOGGLESTAND/PRONE" size="0">切换 站立/趴下</Text>
+	<Text type="0" align="0" value="TOGGLESTAND/KNEEL" size="0">切换 站立/蹲下</Text>
+	<Text type="0" align="0" value="FIREWEAPON" size="0">武器开火</Text>
+	<Text type="0" align="0" value="ACTION" size="0">动作</Text>
+	<Text type="0" align="0" value="RELOADWEAPON" size="0">重新装填武器</Text>
+	<Text type="0" align="0" value="HEADCAMTOGGLE" size="0">切换 瞄准</Text>
+	<Text type="0" align="0" value="AIMTOGGLEMODE" size="0">切换 缩放</Text>
+	<Text type="0" align="0" value="SELECTKNIFE" size="0">选择 匕首</Text>
+	<Text type="0" align="0" value="SELECTPISTOL" size="0">选择 手枪</Text>
+	<Text type="0" align="0" value="SELECTRIFLE" size="0">选择 步枪</Text>
+	<Text type="0" align="0" value="SELECTHEAVYWEAPON" size="0">选择 重型武器</Text>
+	<Text type="0" align="0" value="SELECTFRAGGRENADE" size="0">选择 破片手雷</Text>
+	<Text type="0" align="0" value="SELECTSMOKEGRENADE" size="0">选择 烟雾弹</Text>
+	<Text type="0" align="0" value="SELECTWPGRENADE" size="0">选择 白磷手雷</Text>
+	<Text type="0" align="0" value="SELECTFIELDDRESSING" size="0">选择 战地医疗包</Text>
+	<Text type="0" align="0" value="SELECTITEM" size="0">选择 其他物品</Text>
+
+	<Text type="0" align="0" value="SWITCHWEAPONMODE" size="0">切换武器模式</Text>
+	<Text type="0" align="0" value="THROWGRENADE" size="0">投掷手雷</Text>
+	<Text type="0" align="0" value="SELECTSOLDIER1" size="0">选择 瑞格曼</Text>
+	<Text type="0" align="0" value="SELECTSOLDIER2" size="0">选择 朱尼尔</Text>
+	<Text type="0" align="0" value="SELECTSOLDIER3" size="0">选择 霍斯</Text>
+	<Text type="0" align="0" value="SELECTSOLDIER4" size="0">选择 查瑞</Text>
+	<Text type="0" align="0" value="PREVIOUSSOLDIER" size="0">上一个士兵</Text>
+	<Text type="0" align="0" value="NEXTSOLDIER" size="0">下一个士兵</Text>
+	<Text type="0" align="0" value="SOLDIER1FOLLOW/HALT" size="0">瑞格曼 跟随/停止</Text>
+	<Text type="0" align="0" value="SOLDIER2FOLLOW/HALT" size="0">朱尼尔 跟随/停止</Text>
+	<Text type="0" align="0" value="SOLDIER3FOLLOW/HALT" size="0">霍斯 跟随/停止</Text>
+	<Text type="0" align="0" value="SOLDIER4FOLLOW/HALT" size="0">查瑞 跟随/停止</Text>
+	<Text type="0" align="0" value="GROUPFOLLOW/HALT" size="0">小队 跟随/停止</Text>
+	<Text type="0" align="0" value="GROUPPRONE/GETUP" size="0">小队 趴下/起立</Text>
+	<Text type="0" align="0" value="GOLOUD" size="0">随意/潜行</Text>
+	<Text type="0" align="0" value="ORDERMENU" size="0">命令</Text>
+	<Text type="0" align="0" value="ADVANCE" size="0">前进</Text>
+	<Text type="0" align="0" value="GROUPHITTHEDIRT/STANDUP" size="0">小队 卧倒/起立</Text>
+	<Text type="0" align="0" value="USEINVENTORYITEM" size="0">使用物品</Text>
+	<Text type="0" align="0" value="TRANSFERWEAPON+AMMO" size="0">给出武器和弹药</Text>
+	<Text type="0" align="0" value="TRANSFERAMMO/TRANSFERITEM" size="0">给出弹药/其他物品</Text>
+	<Text type="0" align="0" value="NEXTINVENTORYITEM" size="0">下一个物品</Text>
+	<Text type="0" align="0" value="PREVIOUSINVENTORYITEM" size="0">上一个物品</Text>
+	<Text type="0" align="0" value="OBJECTIVES" size="0">查看目标</Text>
+
+	<Text type="0" align="0" value="GHOSTTOWN~" size="0">鬼镇(~)</Text>
+	<Text type="0" align="0" value="GHOSTTOWN~1" size="0">鬼镇(~) 1</Text>
+	<Text type="0" align="0" value="GHOSTTOWN~11" size="0">鬼镇(~) 1 1</Text>
+	<Text type="0" align="0" value="GHOSTTOWN~12" size="0">鬼镇(~) 1 2</Text>
+	<Text type="0" align="0" value="GHOSTTOWN~2" size="0">鬼镇(~) 2</Text>
+	<Text type="0" align="0" value="GHOSTTOWN~21" size="0">鬼镇(~) 2 1</Text>
+	<Text type="0" align="0" value="GHOSTTOWN~22" size="0">鬼镇(~) 2 2</Text>
+	<Text type="0" align="0" value="RUMBLEINTHEJUNGLE~" size="0">丛林枪声(~)</Text>
+	<Text type="0" align="0" value="RUMBLEINTHEJUNGLE~1" size="0">丛林枪声(~) 1</Text>
+	<Text type="0" align="0" value="RUMBLEINTHEJUNGLE~11" size="0">丛林枪声(~) 1 1</Text>
+	<Text type="0" align="0" value="RUMBLEINTHEJUNGLE~12" size="0">丛林枪声(~) 1 2</Text>
+	<Text type="0" align="0" value="RUMBLEINTHEJUNGLE~2" size="0">丛林枪声(~) 2</Text>
+	<Text type="0" align="0" value="RUMBLEINTHEJUNGLE~21" size="0">丛林枪声(~) 2 1</Text>
+	<Text type="0" align="0" value="RUMBLEINTHEJUNGLE~22" size="0">丛林枪声(~) 2 2</Text>
+	<Text type="0" align="0" value="TETOFFENSIVE~" size="0">新年攻势(~)</Text>
+	<Text type="0" align="0" value="TETOFFENSIVE~1" size="0">新年攻势(~) 1</Text>
+	<Text type="0" align="0" value="TETOFFENSIVE~11" size="0">新年攻势(~) 1 1</Text>
+	<Text type="0" align="0" value="TETOFFENSIVE~12" size="0">新年攻势(~) 1 2</Text>
+	<Text type="0" align="0" value="TETOFFENSIVE~2" size="0">新年攻势(~) 2</Text>
+	<Text type="0" align="0" value="TETOFFENSIVE~21" size="0">新年攻势(~) 2 1</Text>
+	<Text type="0" align="0" value="TETOFFENSIVE~22" size="0">新年攻势(~) 2 2</Text>
+	<Text type="0" align="0" value="BADMOON~" size="0">残月(~)</Text>
+	<Text type="0" align="0" value="BADMOON~1" size="0">残月(~) 1</Text>
+	<Text type="0" align="0" value="BADMOON~11" size="0">残月(~) 1 1</Text>
+	<Text type="0" align="0" value="BADMOON~12" size="0">残月(~) 1 2</Text>
+	<Text type="0" align="0" value="BADMOON~2" size="0">残月(~) 2</Text>
+	<Text type="0" align="0" value="BADMOON~21" size="0">残月(~) 2 1</Text>
+	<Text type="0" align="0" value="BADMOON~22" size="0">残月(~) 2 2</Text>
+	<Text type="0" align="0" value="HILL-933~" size="0">933高地(~)</Text>
+	<Text type="0" align="0" value="HILL-933~1" size="0">933高地(~) 1</Text>
+	<Text type="0" align="0" value="HILL-933~11" size="0">933高地(~) 1 1</Text>
+	<Text type="0" align="0" value="HILL-933~12" size="0">933高地(~) 1 2</Text>
+	<Text type="0" align="0" value="HILL-933~2" size="0">933高地(~) 2</Text>
+	<Text type="0" align="0" value="HILL-933~21" size="0">933高地(~) 2 1</Text>
+	<Text type="0" align="0" value="HILL-933~22" size="0">933高地(~) 2 2</Text>
+	<Text type="0" align="0" value="INTOTHEFIRE~" size="0">向着烈火(~)</Text>
+	<Text type="0" align="0" value="INTOTHEFIRE~1" size="0">向着烈火(~) 1</Text>
+	<Text type="0" align="0" value="INTOTHEFIRE~11" size="0">向着烈火(~) 1 1</Text>
+	<Text type="0" align="0" value="INTOTHEFIRE~12" size="0">向着烈火(~) 1 2</Text>
+	<Text type="0" align="0" value="INTOTHEFIRE~2" size="0">向着烈火(~) 2</Text>
+	<Text type="0" align="0" value="INTOTHEFIRE~21" size="0">向着烈火(~) 2 1</Text>
+	<Text type="0" align="0" value="INTOTHEFIRE~22" size="0">向着烈火(~) 2 2</Text>
+	<Text type="0" align="0" value="CHARLIE&apos;SPOINT~" size="0">顺流而下(~)</Text>
+	<Text type="0" align="0" value="CHARLIE&apos;SPOINT~1" size="0">顺流而下(~) 1</Text>
+	<Text type="0" align="0" value="CHARLIE&apos;SPOINT~11" size="0">顺流而下(~) 1 1</Text>
+	<Text type="0" align="0" value="CHARLIE&apos;SPOINT~12" size="0">顺流而下(~) 1 2</Text>
+	<Text type="0" align="0" value="CHARLIE&apos;SPOINT~2" size="0">顺流而下(~) 2</Text>
+	<Text type="0" align="0" value="CHARLIE&apos;SPOINT~21" size="0">顺流而下(~) 2 1</Text>
+	<Text type="0" align="0" value="CHARLIE&apos;SPOINT~22" size="0">顺流而下(~) 2 2</Text>
+	<Text type="0" align="0" value="THESACREDSTATUE~" size="0">神圣雕像(~)</Text>
+	<Text type="0" align="0" value="THESACREDSTATUE~1" size="0">神圣雕像(~) 1</Text>
+	<Text type="0" align="0" value="THESACREDSTATUE~11" size="0">神圣雕像(~) 1 1</Text>
+	<Text type="0" align="0" value="THESACREDSTATUE~12" size="0">神圣雕像(~) 1 2</Text>
+	<Text type="0" align="0" value="THESACREDSTATUE~2" size="0">神圣雕像(~) 2</Text>
+	<Text type="0" align="0" value="THESACREDSTATUE~21" size="0">神圣雕像(~) 2 1</Text>
+	<Text type="0" align="0" value="THESACREDSTATUE~22" size="0">神圣雕像(~) 2 2</Text>
+	<Text type="0" align="0" value="1stAIRCAV~" size="0">空骑一师(~)</Text>
+	<Text type="0" align="0" value="1stAIRCAV~1" size="0">空骑一师(~) 1</Text>
+	<Text type="0" align="0" value="1stAIRCAV~11" size="0">空骑一师(~) 1 1</Text>
+	<Text type="0" align="0" value="1stAIRCAV~12" size="0">空骑一师(~) 1 2</Text>
+	<Text type="0" align="0" value="1stAIRCAV~2" size="0">空骑一师(~) 2</Text>
+	<Text type="0" align="0" value="1stAIRCAV~21" size="0">空骑一师(~) 2 1</Text>
+	<Text type="0" align="0" value="1stAIRCAV~22" size="0">空骑一师(~) 2 2</Text>
+	<Text type="0" align="0" value="RUSSIANROULETTE~" size="0">俄罗斯轮盘(~)</Text>
+	<Text type="0" align="0" value="RUSSIANROULETTE~1" size="0">俄罗斯轮盘(~) 1</Text>
+	<Text type="0" align="0" value="RUSSIANROULETTE~11" size="0">俄罗斯轮盘(~) 1 1</Text>
+	<Text type="0" align="0" value="RUSSIANROULETTE~12" size="0">俄罗斯轮盘(~) 1 2</Text>
+	<Text type="0" align="0" value="RUSSIANROULETTE~2" size="0">俄罗斯轮盘(~) 2</Text>
+	<Text type="0" align="0" value="RUSSIANROULETTE~21" size="0">俄罗斯轮盘(~) 2 1</Text>
+	<Text type="0" align="0" value="RUSSIANROULETTE~22" size="0">俄罗斯轮盘(~) 2 2</Text>
+	<Text type="0" align="0" value="TUNNELRATS~" size="0">老鼠隧道(~)</Text>
+	<Text type="0" align="0" value="TUNNELRATS~1" size="0">老鼠隧道(~) 1</Text>
+	<Text type="0" align="0" value="TUNNELRATS~11" size="0">老鼠隧道(~) 1 1</Text>
+	<Text type="0" align="0" value="TUNNELRATS~12" size="0">老鼠隧道(~) 1 2</Text>
+	<Text type="0" align="0" value="TUNNELRATS~2" size="0">老鼠隧道(~) 2</Text>
+	<Text type="0" align="0" value="TUNNELRATS~21" size="0">老鼠隧道(~) 2 1</Text>
+	<Text type="0" align="0" value="TUNNELRATS~22" size="0">老鼠隧道(~) 2 2</Text>
+	<Text type="0" align="0" value="BLOODYHUE~" size="0">血红顺化城(~)</Text>
+	<Text type="0" align="0" value="BLOODYHUE~1" size="0">血红顺化城(~) 1</Text>
+	<Text type="0" align="0" value="BLOODYHUE~11" size="0">血红顺化城(~) 1 1</Text>
+	<Text type="0" align="0" value="BLOODYHUE~12" size="0">血红顺化城(~) 1 2</Text>
+	<Text type="0" align="0" value="BLOODYHUE~2" size="0">血红顺化城(~) 2</Text>
+	<Text type="0" align="0" value="BLOODYHUE~21" size="0">血红顺化城(~) 2 1</Text>
+	<Text type="0" align="0" value="BLOODYHUE~22" size="0">血红顺化城(~) 2 2</Text>
+	<Text type="0" align="0" value="AIRMOBILE~" size="0">空中行动(~)</Text>
+	<Text type="0" align="0" value="AIRMOBILE~1" size="0">空中行动(~) 1</Text>
+	<Text type="0" align="0" value="AIRMOBILE~11" size="0">空中行动(~) 1 1</Text>
+	<Text type="0" align="0" value="AIRMOBILE~12" size="0">空中行动(~) 1 2</Text>
+	<Text type="0" align="0" value="AIRMOBILE~2" size="0">空中行动(~) 2</Text>
+	<Text type="0" align="0" value="AIRMOBILE~21" size="0">空中行动(~) 2 1</Text>
+	<Text type="0" align="0" value="AIRMOBILE~22" size="0">空中行动(~) 2 2</Text>
+	<Text type="0" align="0" value="THECITADEL~" size="0">红瓦古堡(~)</Text>
+	<Text type="0" align="0" value="THECITADEL~1" size="0">红瓦古堡(~) 1</Text>
+	<Text type="0" align="0" value="THECITADEL~11" size="0">红瓦古堡(~) 1 1</Text>
+	<Text type="0" align="0" value="THECITADEL~12" size="0">红瓦古堡(~) 1 2</Text>
+	<Text type="0" align="0" value="THECITADEL~2" size="0">红瓦古堡(~) 2</Text>
+	<Text type="0" align="0" value="THECITADEL~21" size="0">红瓦古堡(~) 2 1</Text>
+	<Text type="0" align="0" value="THECITADEL~22" size="0">红瓦古堡(~) 2 2</Text>
+	<!--武器-->
+	<Text type="0" align="0" value="BottleofWhiskey" size="0">一瓶威士忌</Text>
+	<Text type="0" align="0" value="M1911SilencedPistol-SingleShot" size="0">M1911消音手枪</Text>
+	<Text type="0" align="0" value="M1911Pistol-SingleShot" size="0">M1911手枪</Text>
+	<Text type="0" align="0" value="M1911PistolAmmo" size="0">M1911手枪弹药</Text>
+	<Text type="0" align="0" value="MakarovPistol-SingleShot" size="0">马卡洛夫手枪</Text>
+	<Text type="0" align="0" value="MakarovPistolAmmo" size="0">马卡洛夫手枪弹药</Text>
+	<Text type="0" align="0" value="Crossbow-SingleShot" size="0">弩</Text>
+	<Text type="0" align="0" value="CrossbowAmmo" size="0">弩箭</Text>
+	<Text type="0" align="0" value="S&WRevolver-SingleShot" size="0">左轮手枪</Text>
+	<Text type="0" align="0" value="S&WRevolverAmmo" size="0">左轮手枪弹药</Text>
+	<Text type="0" align="0" value="TokarevPistol-SingleShot" size="0">托卡列夫手枪</Text>
+	<Text type="0" align="0" value="TokarevPistolAmmo" size="0">托卡列夫手枪弹药</Text>
+	<Text type="0" align="0" value="M16A1AssaultRifle-SingleShot" size="0">M16A1突击步枪 - 单发</Text>
+	<Text type="0" align="0" value="M16A1AssaultRifle-BurstFire" size="0">M16A1突击步枪 - 点射</Text>
+	<Text type="0" align="0" value="M16A1AssaultRifleAmmo" size="0">M16A1突击步枪弹药</Text>
+	<Text type="0" align="0" value="Type-56AssaultRifle-SingleShot" size="0">56式自动步枪 - 单发</Text>
+	<Text type="0" align="0" value="Type-56AssaultRifle-FullyAutomatic" size="0">56式自动步枪 - 全自动</Text>
+	<Text type="0" align="0" value="Type-56AssaultRifleAmmo" size="0">56式自动步枪弹药</Text>
+	<Text type="0" align="0" value="M3A1&quot;GreaseGun&quot;SMG-SingleShot" size="0">M3A1冲锋枪 - 单发</Text>
+	<Text type="0" align="0" value="M3A1&quot;GreaseGun&quot;SMG-FullyAutomatic" size="0">M3A1冲锋枪 - 全自动</Text>
+	<Text type="0" align="0" value="M3A1&quot;GreaseGun&quot;SMGAmmo" size="0">M3A1冲锋枪弹药</Text>
+	<Text type="0" align="0" value="MAT-49SMG-SingleShot" size="0">MAT-49冲锋枪 - 单发</Text>
+	<Text type="0" align="0" value="MAT-49SMG-FullyAutomatic" size="0">MAT-49冲锋枪 - 全自动</Text>
+	<Text type="0" align="0" value="MAT-49SMGAmmo" size="0">MAT-49冲锋枪弹药</Text>
+	<Text type="0" align="0" value="CAR-15SMG-SingleShot" size="0">CAR-15冲锋枪 - 单发</Text>
+	<Text type="0" align="0" value="CAR-15SMG-FullyAutomatic" size="0">CAR-15冲锋枪 - 全自动</Text>
+	<Text type="0" align="0" value="CAR-15SMGAmmo" size="0">CAR-15冲锋枪弹药</Text>
+	<Text type="0" align="0" value="PPSh-41SMG-SingleShot" size="0">PPSh-41冲锋枪 - 单发</Text>
+	<Text type="0" align="0" value="PPSh-41SMG-FullyAutomatic" size="0">PPSh-41冲锋枪 - 全自动</Text>
+	<Text type="0" align="0" value="PPSh-41SMGAmmo" size="0">PPSh-41冲锋枪弹药</Text>
+	<Text type="0" align="0" value="AK-47AssaultRifle-SingleShot" size="0">AK-47突击步枪 - 单发</Text>
+	<Text type="0" align="0" value="AK-47AssaultRifle-FullyAutomatic" size="0">AK-47突击步枪 - 全自动</Text>
+	<Text type="0" align="0" value="AK-47AssaultRifleAmmo" size="0">AK-47突击步枪弹药</Text>
+	<Text type="0" align="0" value=".30CalMachineGun" size="0">.30口径重机枪</Text>
+	<Text type="0" align="0" value=".30CalMachineGun-SingleShot" size="0">.30口径重机枪 - 单发</Text>
+	<Text type="0" align="0" value=".30CalMachineGun-FullyAutomatic" size="0">.30口径重机枪 - 全自动</Text>
+	<Text type="0" align="0" value="106mmRecoillessRifle" size="0">106毫米无后坐力炮 x6</Text>
+	<Text type="0" align="0" value=".50CalHeavyMachineGun" size="0">.50口径重机枪</Text>
+	<Text type="0" align="0" value=".50CalHeavyMachineGun-SingleShot" size="0">.50口径重机枪 - 单发</Text>
+	<Text type="0" align="0" value=".50CalHeavyMachineGun-FullyAutomatic" size="0">.50口径重机枪 - 全自动</Text>
+	<Text type="0" align="0" value="DShk12.7mmMachineGun" size="0">DShk 12.7毫米重机枪</Text>
+	<Text type="0" align="0" value="DShk12.7mmMachineGun-SingleShot" size="0">DShk 12.7毫米重机枪 - 单发</Text>
+	<Text type="0" align="0" value="DShk12.7mmMachineGun-FullyAutomatic" size="0">DShk 12.7毫米重机枪 - 全自动</Text>
+	<Text type="0" align="0" value="Maxim1910MachineGun-SingleShot" size="0">马克沁1910重机枪 - 单发</Text>
+	<Text type="0" align="0" value="Maxim1910MachineGun-FullyAutomatic" size="0">马克沁1910重机枪 - 全自动</Text>
+	<Text type="0" align="0" value="Twin.50calMachineGun-SingleShot" size="0">双管.50口径重机枪 - 单发</Text>
+	<Text type="0" align="0" value="Twin.50calMachineGun-FullyAutomatic" size="0">双管.50口径重机枪 - 全自动</Text>
+	<Text type="0" align="0" value="M60MachineGun-SingleShot" size="0">M60固定机枪 - 单发</Text>
+	<Text type="0" align="0" value="M60MachineGun-FullyAutomatic" size="0">M60固定机枪 - 全自动</Text>
+	<Text type="0" align="0" value=".50CalMachineGun" size="0">.50口径固定机枪</Text>
+	<Text type="0" align="0" value=".50CalMachineGun-SingleShot" size="0">.50口径固定机枪 - 单发</Text>
+	<Text type="0" align="0" value=".50CalMachineGun-FullyAutomatic" size="0">.50口径固定机枪 - 全自动</Text>
+	<Text type="0" align="0" value="USM2981mmMortar" size="0">美国M29式81毫米迫击炮 - 瞄准</Text>
+	<Text type="0" align="0" value="USM2981mmMortar-SingleShot" size="0">美国M29式81毫米迫击炮 - 炮手</Text>
+	<Text type="0" align="0" value="82mmMortar" size="0">82毫米迫击炮 - 瞄准</Text>
+	<Text type="0" align="0" value="82mmMortar-SingleShot" size="0">82毫米迫击炮 - 炮手</Text>
+	
+	<Text type="0" align="0" value="M-72LAW" size="0">M-72轻型反坦克武器</Text>
+	<Text type="0" align="0" value="RPG-2RocketLauncher" size="0">RPG-2火箭发射器</Text>
+	<Text type="0" align="0" value="RPG-7vRocketLauncher" size="0">RPG-7v火箭发射器</Text>
+	<Text type="0" align="0" value="M79GrenadeLauncher-Grenade" size="0">M79榴弹发射器</Text>
+	<Text type="0" align="0" value="M79GrenadeLauncherAmmo" size="0">M79榴弹发射器弹药</Text>
+	<Text type="0" align="0" value="12-gaugeShotgun-SingleShot" size="0">12口径霰弹枪</Text>
+	<Text type="0" align="0" value="12-gaugeShotgunAmmo" size="0">12口径霰弹枪弹药</Text>
+	<Text type="0" align="0" value="M14SniperRifle-SingleShot" size="0">M14狙击步枪</Text>
+	<Text type="0" align="0" value="M14SniperRifleAmmo" size="0">M14狙击步枪弹药</Text>
+	<Text type="0" align="0" value="M40A1SniperRifle-SingleShot" size="0">M40A1狙击步枪</Text>
+	<Text type="0" align="0" value="M40A1SniperRifleAmmo" size="0">M40A1狙击步枪弹药</Text>
+	<Text type="0" align="0" value="SVDDragunovSniperRifle-SingleShot" size="0">德拉贡诺夫SVD狙击步枪</Text>
+	<Text type="0" align="0" value="SVDDragunovSniperRifleAmmo" size="0">德拉贡诺夫SVD狙击步枪弹药</Text>
+	<Text type="0" align="0" value="M60LMG-SingleShot" size="0">M60轻机枪 - 单发</Text>
+	<Text type="0" align="0" value="M60LMG-FullyAutomatic" size="0">M60轻机枪 - 全自动</Text>
+	<Text type="0" align="0" value="M60LMGAmmo" size="0">M60轻机枪弹药</Text>
+	<Text type="0" align="0" value="Mosin-NagantRifle-SingleShot" size="0">莫辛纳甘步枪</Text>
+	<Text type="0" align="0" value="Mosin-NagantRifleAmmo" size="0">莫辛纳甘步枪弹药</Text>
+	<Text type="0" align="0" value="SimonovSKSSelfLoadingRifle-SingleShot" size="0">西蒙诺夫SKS半自动步枪</Text>
+	<Text type="0" align="0" value="SimonovSKSSelfLoadingRifleAmmo" size="0">西蒙诺夫SKS半自动步枪弹药</Text>
+	<Text type="0" align="0" value="DegtyarevRPDLMG-SingleShot" size="0">捷格加廖夫RPD轻机枪 - 单发</Text>
+	<Text type="0" align="0" value="DegtyarevRPDLMG-FullyAutomatic" size="0">捷格加廖夫RPD轻机枪 - 全自动</Text>
+	<Text type="0" align="0" value="DegtyarevRPDLMGAmmo" size="0">捷格加廖夫RPD轻机枪弹药</Text>
+
+	<Text type="0" align="0" value="K-BarKnife" size="0">匕首</Text>
+	<Text type="0" align="0" value="M6BayonetKnife" size="0">M6刺刀</Text>
+	<Text type="0" align="0" value="Spanner" size="0">维修扳手</Text>
+	<Text type="0" align="0" value="NVAIntel" size="0">北越军情报文件</Text>
+	<Text type="0" align="0" value="M118C4DemolitionCharge-Remote" size="0">M118 C4爆破炸药 - 遥控</Text>
+	<Text type="0" align="0" value="M18ClaymoreDetonator" size="0">M18阔刀地雷遥控器</Text>
+	<Text type="0" align="0" value="M18ClaymoreMine-Proximity" size="0">M18阔刀地雷 - 触发</Text>
+	<Text type="0" align="0" value="M18ClaymoreMine-Remote" size="0">M18阔刀地雷 - 遥控</Text>
+	<Text type="0" align="0" value="Mk18RedSmokeGrenade" size="0">Mk18红色烟雾弹</Text>
+	<Text type="0" align="0" value="Mk18YellowSmokeGrenade" size="0">Mk18黄色烟雾弹</Text>
+	<Text type="0" align="0" value="Mk18GreenSmokeGrenade" size="0">Mk18绿色烟雾弹</Text>
+	<Text type="0" align="0" value="RussianSmokeGrenade" size="0">俄国烟雾弹</Text>
+	<Text type="0" align="0" value="Mk94&apos;WilliePete&apos;Grenade" size="0">Mk94白磷手雷</Text>
+	<Text type="0" align="0" value="Mk26FragGrenade" size="0">Mk26破片手雷</Text>
+	<Text type="0" align="0" value="StickGrenade" size="0">木柄手榴弹</Text>
+	<Text type="0" align="0" value="Anti-TankMine-Proximity" size="0">反装甲地雷</Text>
+	<Text type="0" align="0" value="MedicalFieldDressing" size="0">战地医疗包</Text>
+	<Text type="0" align="0" value="Binoculars" size="0">望远镜</Text>
+	<Text type="0" align="0" value="SacredStatue" size="0">神圣雕像</Text>
+	<Text type="0" align="0" value="VCCageKey" size="0">牢房钥匙</Text>
+	<Text type="0" align="0" value="SecondVCCageKey" size="0">第二把牢房钥匙</Text>
+	<Text type="0" align="0" value="Driver" size="0">司机</Text>
+	<Text type="0" align="0" value="Passenger" size="0">乘客</Text>
+	<Text type="0" align="0" value="90mmRifledCannon" size="0">90毫米膛线炮</Text>
+</Trans_0>
+
+<Trans_1>
+	<Text type="0" align="0" value="FUNCTION" size="1">脚本</Text>
+	<Text type="0" align="2" value="PRIMARY" size="1">主要</Text>
+	<Text type="0" align="2" value="SECONDARY" size="1">次要</Text>
+	<Text type="0" align="0" value="HORIZONTALSENSITIVITY" size="1">水平灵敏度</Text>
+	<Text type="0" align="0" value="VERTICALSENSITIVITY" size="1">垂直灵敏度</Text>
+	<Text type="0" align="0" value="INVERTAXIS" size="1">垂直反转</Text>
+	<Text type="0" align="0" value="ACCELERATION" size="1">加速度</Text>
+	<Text type="0" align="1" value="YES" size="1">是</Text>
+	<Text type="0" align="1" value="NO" size="1">否</Text>
+	<Text type="0" align="1" value="OK" size="1">确定</Text>
+	<Text type="0" align="1" value="ON" size="1">开</Text>
+	<Text type="0" align="1" value="OFF" size="1">关</Text>
+	<Text type="0" align="0" value="Objective" size="0">目标</Text>
+	<Text type="0" align="0" value="PlayerandDirection" size="0">玩家角色</Text>
+	<Text type="0" align="0" value="MIA" size="0">倒地</Text>
+	<Text type="0" align="0" value="Allied" size="0">友军</Text>
+	<Text type="0" align="0" value="Enemy" size="0">敌人</Text>
+	<Text type="0" align="0" value="BoobyTrap" size="0">陷阱</Text>
+	<Text type="0" align="1" value="MISSION" size="1">此任务</Text>
+	<Text type="0" align="1" value="TOTAL" size="1">总计</Text>
+
+	<Text type="0" align="0" value="ShotsFired:" size="1">开火次数:</Text>
+	<Text type="0" align="0" value="TotalHits:" size="1">命中次数:</Text>
+	<Text type="0" align="0" value="HeadHits:" size="1">命中头部次数:</Text>
+	<Text type="0" align="0" value="TorsoHits:" size="1">命中身体次数:</Text>
+	<Text type="0" align="0" value="LimbHits:" size="1">命中肢体次数:</Text>
+	<Text type="0" align="0" value="Accuracy:" size="1">精准度:</Text>
+	<Text type="0" align="0" value="InfantryKilled:" size="1">步兵击杀数量:</Text>
+	<Text type="0" align="0" value="VehiclesDestroyed:" size="1">车辆摧毁数量:</Text>
+	<Text type="0" align="0" value="TanksDestroyed:" size="1">坦克摧毁数量:</Text>
+	<Text type="0" align="0" value="StealthKills:" size="1">暗杀次数:</Text>
+	<Text type="0" align="0" value="FriendliesKilled:" size="1">误杀友军数量:</Text>
+	<Text type="0" align="0" value="TimesHit:" size="1">被击中次数:</Text>
+	<Text type="0" align="0" value="TimesMIA:" size="1">倒地次数:</Text>
+	<Text type="0" align="0" value="MissionTime:" size="1">任务时间:</Text>
+	<Text type="0" align="0" value="Primary" size="0">主要</Text>
+	<Text type="0" align="0" value="Bonus" size="0">奖励</Text>
+	<Text type="0" align="0" value="Secondary" size="0">次要</Text>
+	<Text type="0" align="0" value="InfantryKilled" size="0">步兵击杀</Text>
+	<Text type="0" align="0" value="VehiclesDestroyed" size="0">车辆摧毁</Text>
+	<Text type="0" align="0" value="TanksDestroyed" size="0">坦克摧毁</Text>
+	<Text type="0" align="0" value="StealthKills" size="0">暗杀</Text>
+	<Text type="0" align="0" value="FriendliesKilled" size="0">误杀友军</Text>
+	<Text type="0" align="1" value="Score" size="0">分数</Text>
+
+	<Text type="0" align="0" value="Objectives" size="1">目标</Text>
+	<Text type="0" align="0" value="Combat" size="1">作战</Text>
+	<Text type="0" align="0" value="MTime" size="1">任务时间</Text>
+	<Text type="0" align="0" value="MedalAwarded!" size="1">获得了奖章!</Text>
+	<Text type="0" align="0" value="MedalsAwarded!" size="1">获得了多枚奖章!</Text>
+	<Text type="0" align="0" value="VietnamServiceMedalAwarded!" size="1">已获得 越南服役勋章!</Text>
+	<Text type="0" align="0" value="ArmyCommendationMedalAwarded!" size="1">已获得 陆军嘉奖勋章!</Text>
+	<Text type="0" align="0" value="BronzeStarAwarded!" size="1">已获得 铜星勋章!</Text>
+	<Text type="0" align="0" value="POWMedalAwarded!" size="1">已获得 战俘勋章!</Text>
+	<Text type="0" align="0" value="PurpleHeartAwarded!" size="1">已获得 紫心勋章!</Text>
+	<Text type="0" align="0" value="MedalofHonorAwarded!" size="1">已获得 陆军个人荣誉勋章!</Text>
+	<Text type="0" align="0" value="DistinguishedServiceCrossAwarded!" size="1">已获得 杰出服役十字勋章!</Text>
+	<Text type="0" align="0" value="DistinguishedServiceMedalAwarded!" size="1">已获得 陆军杰出服役勋章!</Text>
+	<Text type="0" align="0" value="SilverStarAwarded!" size="1">已获得 银星勋章!</Text>
+
+	<Text type="0" align="1" value="1SaveRemaining" size="1">当前任务还有 1 次存档机会</Text>
+	<Text type="0" align="1" value="2SaveRemaining" size="1">当前任务还有 2 次存档机会</Text>
+	<Text type="0" align="1" value="3SaveRemaining" size="1">当前任务还有 3 次存档机会</Text>
+	<Text type="0" align="1" value="4SaveRemaining" size="1">当前任务还有 4 次存档机会</Text>
+	<Text type="0" align="1" value="InputNewProfileName" size="1">输入新档案名称</Text>
+	<Text type="0" align="0" value="LOADING..." size="1">载入中...</Text>
+	<Text type="0" align="1" value="PLEASEPRESSANYKEYTOBEGIN" size="1">请按任意键开始</Text>
+
+	<!--角色名字-->
+	<Text type="0" align="0" value="RAGMAN" size="1">瑞格曼</Text>
+	<Text type="0" align="0" value="JUNIOR" size="1">朱尼尔</Text>
+	<Text type="0" align="0" value="HOSS" size="1">霍斯</Text>
+	<Text type="0" align="0" value="CHERRY" size="1">查瑞</Text>
+	<Text type="0" align="0" value="DOC" size="1">查瑞</Text>
+	<!--技能-->
+	<Text type="0" align="1" value="SkillPoints" size="1">技能点</Text>
+	<Text type="0" align="1" value="SkillCost" size="1">技能要求</Text>
+	<Text type="0" align="0" value="Pistol" size="1">手枪</Text>
+	<Text type="0" align="0" value="AssaultRifle" size="1">突击步枪</Text>
+	<Text type="0" align="0" value="SniperRifle" size="1">狙击步枪</Text>
+	<Text type="0" align="0" value="MachineGun" size="1">轻机枪</Text>
+	<Text type="0" align="0" value="Grenade" size="1">手雷</Text>
+	<Text type="0" align="0" value="Shotgun" size="1">霰弹枪</Text>
+	<Text type="0" align="0" value="Medic" size="1">医疗包</Text>
+	<Text type="0" align="0" value="RocketLauncher" size="1">火箭发射器</Text>
+	<Text type="0" align="0" value="BoobyTraps" size="1">陷阱</Text>
+	<!--动作-->
+	<Text type="0" align="0" value="ADVANCE" size="1">前进</Text>
+	<Text type="0" align="0" value="HEALRAGMAN" size="1">治疗瑞格曼</Text>
+	<Text type="0" align="0" value="HEALJUNIOR" size="1">治疗朱尼尔</Text>
+	<Text type="0" align="0" value="HEALHOSS" size="1">治疗霍斯</Text>
+	<Text type="0" align="0" value="HEALCHERRY" size="1">治疗查瑞</Text>
+	<Text type="0" align="0" value="HEALDOC" size="1">治疗查瑞</Text>
+	<Text type="0" align="0" value="SHIELDRAGMAN" size="1">掩护瑞格曼</Text>
+	<Text type="0" align="0" value="SHIELDJUNIOR" size="1">掩护朱尼尔</Text>
+	<Text type="0" align="0" value="SHIELDHOSS" size="1">掩护霍斯</Text>
+	<Text type="0" align="0" value="SHIELDCHERRY" size="1">掩护查瑞</Text>
+	<Text type="0" align="0" value="SHIELDDOC" size="1">掩护查瑞</Text>
+	<Text type="0" align="0" value="SHIELD" size="1">掩护</Text>
+	<Text type="0" align="0" value="DISARM" size="1">拆除</Text>
+
+	<Text type="0" align="2" value="LOCKED!" size="1">!已上锁!</Text>
+	<Text type="0" align="2" value="UNLOCK" size="1">!开锁</Text>
+	<Text type="0" align="2" value="USE" size="1">!使用</Text>
+	<Text type="0" align="2" value="HEAL" size="1">!治疗</Text>
+	<Text type="0" align="2" value="TALK" size="1">!交谈</Text>
+	<Text type="0" align="2" value="OPEN" size="1">!打开</Text>
+	<Text type="0" align="2" value="PICKUP" size="1">!捡起</Text>
+	<Text type="0" align="2" value="PICKUPAMMO" size="1">!捡起弹药</Text>
+	<Text type="0" align="2" value="EMBARK" size="1">!上车</Text>
+	<Text type="0" align="2" value="DISEMBARK" size="1">!下车</Text>
+	<Text type="0" align="2" value="MOUNT" size="1">!操作</Text>
+	<Text type="0" align="2" value="DISMOUNT" size="1">!离开</Text>
+	<Text type="0" align="2" value="RELOAD" size="1">!重装弹药</Text>
+	<Text type="0" align="2" value="SWAP" size="1">!交换</Text>
+	<Text type="0" align="2" value="DISARMTRAP" size="1">!拆除陷阱</Text>
+	<Text type="0" align="2" value="CANCEL" size="1">!取消</Text>
+	<Text type="0" align="2" value="GIVETORAGMAN" size="1">!交给瑞格曼</Text>
+	<Text type="0" align="2" value="GIVETOJUNIOR" size="1">!交给朱尼尔</Text>
+	<Text type="0" align="2" value="GIVETOHOSS" size="1">!交给霍斯</Text>
+	<Text type="0" align="2" value="GIVETOCHERRY" size="1">!交给查瑞</Text>
+	<Text type="0" align="2" value="GIVETODOC" size="1">!交给查瑞</Text>
+	<Text type="0" align="2" value="TAKEFROMRAGMAN" size="1">!从瑞格曼那拿取</Text>
+	<Text type="0" align="2" value="TAKEFROMJUNIOR" size="1">从朱尼尔那拿取</Text>
+	<Text type="0" align="2" value="TAKEFROMHOSS" size="1">!从霍斯那拿取</Text>
+	<Text type="0" align="2" value="TAKEFROMCHERRY" size="1">!从查瑞那拿取</Text>
+	<Text type="0" align="2" value="TAKEFROMDOC" size="1">!从查瑞那拿取</Text>
+	<!--目标详情-->
+	<Text type="1" align="0" value="GototheStoresonthesouthernedgeoftheInnerCompoundandtalktoQuartermasterNash.Hewillsupplyyouwithyourequipment." size="1">前往内环营地南部边缘的军需处,和军需官纳什谈谈.他会给你提供装备.</Text>
+	<Text type="1" align="0" value="TakethebottleofwhiskeytoSergeantArnoldatthefiringrange." size="1">把这瓶威士忌拿给靶场的阿诺德中士.</Text>
+	<Text type="1" align="0" value="GototheAidStationonthewesternedgeoftheInnerCompoundtocollectmedicalsuppliesforthecombatpatrol." size="1">前往内环营地西部边缘的救护站,为巡逻任务收集医疗用品.</Text>
+	<Text type="1" align="0" value="ReporttoSergeantArnoldatthefiringrangeforweaponsevaluation.ThefiringrangeisintheSouth-EastCompound." size="1">向靶场的阿诺德中士报告武器评估.\n靶场在营地东南方向.</Text>
+	<Text type="1" align="0" value="ReporttoMaster-SergeantWartonforsquadtraining.Allnewsoldiersarerequiredtoundergoacclimatizationtrainingwiththeirnewsquad." size="1">向沃顿军士长报到并接受班组训练.所有新兵都必须同新班组一起接受适应性训练.</Text>
+	<Text type="1" align="0" value="HelpPorkchopdefendthebunker." size="1">帮助士兵防御地堡.</Text>
+	<Text type="1" align="0" value="TheVCareassaultinganunoccupiedbunker.GetyoursquadintothebunkeranddefeattheVCassault." size="1">越共正在袭击一个无人值守的地堡.带领你的小队进入地堡并击退他们.</Text>
+	<Text type="1" align="0" value="TherestofBravoCompanyaremusteringfortoday'scombatpatrolattheWestGate." size="1">其他B连士兵正在为今天的巡逻任务在西门集结,现在就差你们了.</Text>
+	<Text type="1" align="0" value="HeadnorththroughthejungletotheVillage.Oncethere,searchtheVillageforVietCongactivity." size="1">向北穿过丛林到达村子.一旦到了那里,立即搜索这个村子寻找越共的踪迹.</Text>
+	<Text type="1" align="0" value="TheLZissituatednexttoanancienttemple.ClearouttheLZandtemplebeforecallingforpick-up." size="1">着陆点临近一座古庙,呼叫接应前先消灭着陆点和古庙的敌人.</Text>
+	<Text type="1" align="0" value="MakesurethatRagman,Hoss,JuniorandCherrysurvivethemission." size="1">确保瑞格曼,霍斯,朱尼尔和查瑞在任务中幸存下来.</Text>
+	<Text type="1" align="0" value="Towintheheartsandmindsofthelocalpopulationyoumustshowthemthatyouarewillingtoriskyourlifeforthem.MakesurethatallthevillagerssurvivetheVCattack." size="1">想要取得民心,你必须向他们表明你愿意为他们冒生命危险.\n确保所有村民都能在越共的袭击中幸存下来.</Text>
+	<Text type="1" align="0" value="SearchthevillageforanyhiddenVietCongweaponcaches.Ifacacheisfound,destroyit." size="1">搜索村子,寻找所有被越共藏匿的武器.\n如果找到武器就将其销毁掉.</Text>
+	<Text type="1" align="0" value="TheFirebaseisbeingattackedbyalargeforceofVietcongSappers.Defendtheouterperimeteruntilacounterattackcanbemounted." size="1">火力基地正在受到大批越共的攻击,在可以发动反击之前保护外围防线.</Text>
+	<Text type="1" align="0" value="TheVietcongareusinganoldT-34battletanktoattacktheFirebase.Youdonothavethefirepowertotakethetankon.FallbacktotheColonel&apos;spositionwithintheInnerCompound.FollowtheburningbarrelstoguideyoutowardstheInnerCompound." size="1">越共正在使用一辆旧的T-34坦克攻击火力基地,你目前没有足够的火力对付坦克,撤退到内环营地上校所在的位置.\n顺着燃烧的木桶前往内环营地.</Text>
+	<Text type="1" align="0" value="MakesureRagman,Hoss,JuniorandCherrysurvivetheattackontheFirebase." size="1">确保瑞格曼,霍斯,朱尼尔和查瑞在越共对火力基地的攻击中幸存下来.</Text>
+	<Text type="1" align="0" value="Thereareseveralparatroopersfightingintheoutercompoundareas.AssisttheminfightingofftheVC." size="1">有几个空降兵在外围营地战斗.\n协助他们击退越共.</Text>
+	<Text type="1" align="0" value="CobraGunship&quot;Super-six-one&quot;isonstationtohelpwiththedefenseofthefirebase.Marktargetswithyellowsmoke." size="1">眼镜蛇武装直升机"超级6 - 1 "已经就位,它将帮助你们防御火力基地.\n用黄色烟雾弹标记目标区域进行空袭.</Text>
+	<Text type="1" align="0" value="TheT-34tankhasreachedtheinnerperimeter.UsetheM72LAWsonthetank&apos;sreararmor." size="1">T-34坦克已经到达内部防线.\n使用M72轻型反坦克武器攻击坦克尾部装甲能更容易地摧毁它.</Text>
+	<Text type="1" align="0" value="TheVietCongareclosingontheLZ.YoumustgetyourteamawayfromtheLZotherwiseyouwillbeoverrun." size="1">越共正在接近着陆区.你必须带着你的小队离开着陆区,否则你们将会被越共抓住.</Text>
+	<Text type="1" align="0" value="YouaretoconductSearch&Destroyoperationsinthisarea.Locateanddefeattheenemy." size="1">你们要在这个区域搜索敌人并击溃他们,同时捣毁他们的设施.</Text>
+	<Text type="1" align="0" value="LieutenantJeffersonandtherestofBravoPlatoonhavebeenambushedbyalargeforceofVietCongnorthoftheLZ.LocatetheLieutenantandrelievehisposition." size="1">杰弗逊中尉和其他B连成员在着陆区北部遭到了大批越共的伏击.\n寻找并解救杰弗逊中尉.</Text>
+	<Text type="1" align="0" value="MakesureRagman,Hoss,JuniorandCherrysurvivetheambush." size="1">确保瑞格曼,霍斯,朱尼尔和查瑞在越共的伏击中幸存下来.</Text>
+	<Text type="1" align="0" value="LocatetheothercrashedHueyandsearchforsurvivors." size="1">找到另一架坠毁的"休伊"直升机并搜寻幸存者.</Text>
+	<Text type="1" align="0" value="CollectallofthedogtagsfromthedeadsoldiersofBravoCompany." size="1">收集所有B连阵亡士兵的狗牌(身份识别牌).</Text>
+	<Text type="1" align="0" value="ThissectorishotwithVCactivity.Youhavetoescapethissector." size="1">越共在这个地区有非常频繁的行动.\n你们必须尽快离开这个区域.</Text>
+	<Text type="1" align="0" value="MakesureRagman,Hoss,JuniorandCherrysurvivetofightanotherday." size="1">确保瑞格曼,霍斯,朱尼尔和查瑞在行动中幸存.</Text>
+	<Text type="1" align="0" value="ThereareseveralVietCongpositionsonthishill.ToreachLZMikeonthepeakofthehill,youmustsomehowgetpasttheVCpositions." size="1">这座山上有几个越共据点,要到达山顶上的着陆区,你们必须设法穿过越共的阵地.</Text>
+	<Text type="1" align="0" value="LZMikeistothenorthoftheVietCongcamp.FindawaythroughthecamptoprogressnorthtotheLZ.TacticalHint:Ifaperimeterguardspotsoneofyourboys,hewilltrytoraisethealarmandalertthecamp." size="1">着陆区在越共营地的北面.想办法穿过营地并向北到达着陆区.</Text>
+	<Text type="1" align="0" value="TheMedEvacHueyhasbeenshotdownbyVietCongAApositions.Assemblethesquadatthecrashsiteandcheckforsurvivors." size="1">救援直升机被越共防空阵地击落.\n在坠机地点集合小队并检查幸存者.</Text>
+	<Text type="1" align="0" value="TheVietConghavetwoRussian-madeZSU-4AAgunsdeployedwithinthecamp.DestroythemtostopCharliefromshootingdownanymoreUSaircraft." size="1">越共在营地内部署了两门俄制ZSU-4防空机炮.摧毁它们以阻止越共击落更多美国飞机.</Text>
+	<Text type="1" align="0" value="SearchthecampforanyVietCongintelligencepapers." size="1">搜查营地,寻找越共的情报文件.\n科普:美国在无线电通讯时有一套特殊的词语用来表示英文字母和数字,主要回避清辅音以免混淆,字母如:A,B,C就用Alpha,Bravo,Charlie表示."越共"英文缩写是VC,即Victor Charlie,美国大兵为了方便就直接叫越共Charlie(查理).</Text>
+	<Text type="1" align="0" value="Thiscampwillhaveanarmoryandstore.Finditandacquiresomebadlyneededweaponsandsupplies." size="1">这个营地可能有军械库或仓库,找到它可获得一些急需的武器和补给.</Text>
+	<Text type="1" align="0" value="EscapethecampbeforetheF4-PhantomstrikewinghitsthecampwithNapalm." size="1">在F4"鬼怪"攻击机使用用凝固汽油弹空袭营地之前逃离营地.</Text>
+	<Text type="1" align="0" value="MakesureRagman,Hoss,JuniorandCherrysurvivetofightagain." size="1">确保瑞格曼,霍斯,朱尼尔和查瑞在行动中幸存.</Text>
+	<Text type="1" align="0" value="TheVietConghaveminedthebridge.Defusetheminesandcontinuenorth." size="1">越共在桥上埋了地雷.拆除地雷并继续往北走.</Text>
+	<Text type="1" align="0" value="YouronlychanceofescapingtheVietCongistoreachtheriverandattempttoflagdownthepassingPBRRiverBoat.FindawaydowntotheriverandsignalthePBRRiverBoat." size="1">你们逃离越共的唯一机会是到河边拦下经过的PBR巡逻艇.找条路到河边并给巡逻艇发信号.</Text>
+	<Text type="1" align="0" value="AnyVietCongpapersyouencountermaycontainvaluableintelligence,sograbthem!" size="1">你们找到的任何越共文件都可能包含有价值的情报!</Text>
+	<Text type="1" align="0" value="MakesurethesquadandtheChiefsurvivethetripdownriver." size="1">确保小队和船长的存活.</Text>
+	<Text type="1" align="0" value="BecarefulnottokillanyVietnamesecivilians." size="1">小心,不要杀死任何越南平民.</Text>
+	<Text type="1" align="0" value="ThePBRenginehasfailed.CovertheChiefwhileheattemptstofixtheengine." size="1">巡逻艇引擎出故障了,在船长修理引擎的时候掩护他.</Text>
+	<Text type="1" align="0" value="TheVietConghaveseveralConvoysinthearea.Destroythem." size="1">越共在该地区有几个车队路过,趁机摧毁他们.</Text>
+	<Text type="1" align="0" value="ThereareseveralVietCongarmscachesontheriverbankreadyfortransportation.Destroythem." size="1">在河岸上有几个越共的武器箱正准备运走,摧毁它们.</Text>
+	<Text type="1" align="0" value="BreakthroughthecanalgateandpasttheVietCongdefenses." size="1">突破运河大门并穿过越共的防线.</Text>
+	<Text type="1" align="0" value="TheHeadman&apos;sdaughter,H&apos;Dione,willguideyouthroughthejungle,tothetemple.Goandtalktoher." size="1">村长的女儿H'Dione将带领你们穿过丛林到达神庙.\n去和她谈谈.</Text>
+	<Text type="1" align="0" value="Thesacredstatueislocatedsomewhereinthetemple.Findit." size="1">那尊神圣雕像应该就在神庙里的某个地方.\n找到它.</Text>
+	<Text type="1" align="0" value="H&apos;Dione,theHeadman&apos;sdaughter,willleadyoutothetempleentrance.Protectheratallcosts." size="1">村长的女儿H'Dione会带你们到神庙的入口.\n要不惜一切代价保护她.</Text>
+	<Text type="1" align="0" value="Takethestatuebacktotheheadmaninthevillage.InreturnhewillgiveyouthePRC-25radiopack." size="1">把雕像带回村长那里.作为回报,他会把PRC-25无线电送给你们.</Text>
+	<Text type="1" align="0" value="MakesureRagman,Hoss,JuniorandDocsurvivetofightagain." size="1">确保瑞格曼,霍斯,朱尼尔和查瑞在行动中幸存.</Text>
+	<Text type="1" align="0" value="TheVCareusingthisareaasastagingposttoattackfurtherdownintoSouthVietnam.Disrupttheseattacksbydestroyinganyammodumpsyoufind." size="1">越共将这一地区作为进攻南越的中转站.通过摧毁你找到的任何弹药存放点来阻碍越共的步伐.</Text>
+	<Text type="1" align="0" value="TheHeadmanmentionedthattheVCtookfiveprisonerswiththem.Ifyoufindthemwithinthetemple,liberatethem." size="1">村长说越共从村里抓走了五个村民作俘虏.如果你在神庙里找到他们请立即施以援手.</Text>
+	<Text type="1" align="0" value="Musterthesquadatthesouthernperimeter,thenfindthecommandingofficerofthefirebase,MajorWallace." size="1">带领小队在南部防线集合,然后找到防线的指挥官华莱士少校.</Text>
+	<Text type="1" align="0" value="Defendthesouthernperimeter.Iftheenemybreachestheperimeter,thefirebasewillbeoverrun." size="1">防御南部防线.\n如果敌人突破防线,火力基地就会被攻陷.</Text>
+	<Text type="1" align="0" value="TheNVAareattackingthenorthernperimeter.FollowtheMajoranddefendtheperimeterbeforeitisoverrun.YoumustprotecttheMajor." size="1">北越军正在攻击北部防线,跟随少校并建立防御以保护火力基地.</Text>
+	<Text type="1" align="0" value="MakesureRagman,Hoss,JuniorandDocsurvivetheNVAassault." size="1">确保瑞格曼,霍斯,朱尼尔和查瑞在北越军的进攻中幸存.</Text>
+	<Text type="1" align="0" value="The5thNVABattalionareabouttoattack.Killtheofficerstosowdiscordamongsttherankandfile." size="1">北越军第五营准备进攻了.杀死他们的军官以打乱他们的阵脚.</Text>
+	<Text type="1" align="0" value="HossandJuniorarebeingheldsomewhereinthecamp.Findthemandfreethem." size="1">霍斯和朱尼尔被关在营地的其他地方,找到并解救他们.</Text>
+	<Text type="1" align="0" value="ThisareaisaVietCongstronghold.Findawaytogetoutoftheenemy-heldterritoryasfastaspossible." size="1">这里是越共掌握的据点,想办法尽快逃出敌人的地盘.</Text>
+	<Text type="1" align="0" value="MakesureRagman,Hoss,JuniorandDocescapetheVietCongPOWcampandsurvivetofightagain." size="1">确保瑞格曼,霍斯,朱尼尔和查瑞安全地从越共战俘营逃出.</Text>
+	<Text type="1" align="0" value="AlocalvillagerhasbeenimprisonedbytheVC.Freehim." size="1">一名当地村民被越共关进了水牢.\n放了他.</Text>
+	<Text type="1" align="0" value="TheVChaveanumberoftrucksfromtheirlogisticsnetworkinthisarea.Destroythetruckstohindertheirsupplyoperations." size="1">越共在这一地区有大量的卡车维持他们的后勤网络.摧毁卡车以阻碍他们的补给行动.</Text>
+	<Text type="1" align="0" value="HoldofftheVCassaultandprotecttheAustralianSAS-theyareessentialtoyourescape!" size="1">击退越共的进攻,保护澳大利亚空降兵.\n他们是你们逃离的关键!</Text>
+
+	<Text type="1" align="0" value="SergeantStoneandhisteamhavegonenorthtooutflanktheVCforceslocatedwestofthetunnels.Theywilllinkupwithyouafteryouhavecompletedyourmission.Proceednorth-eastthroughtheswampandfindawayintothetunnelsystem." size="1">斯通中士的小队去包抄隧道西边的越共部队了.他们会在你们完成任务后前来接应,向东北方向前进并穿过沼泽找到一条进入越共隧道的路.</Text>
+	<Text type="1" align="0" value="Locatethearmory.TherearelikelytobeanumberofstolenUSweaponswithinthearmorythatcanbeusedtodestroythekeylocationsofthetunnelsystem." size="1">找到军械库,在军械库中可能有一些被偷来的美国武器可以用来摧毁这个隧道系统.</Text>
+	<Text type="1" align="0" value="TodestroythetunnelsyouneedtoplantaC4chargeatthreekeylocations.Findtheselocationsandplantachargeateachone." size="1">要摧毁隧道,你需要在三个关键地点放置C4炸药.找到这些地方并在每个地方装上炸药.</Text>
+	<Text type="1" align="0" value="Allthechargesaresetandreadytoblow.RendezvouswithSergeantStoneatthefarsideofthebamboobridgetothenorthofthetunnelsystem." size="1">所有的炸药都安放好了,随时可以引爆.在隧道北边的竹桥对面与斯通中士会合.</Text>
+	<Text type="1" align="0" value="MakesurethatRagman,Hoss,JuniorandDocsurvivethemission." size="1">确保瑞格曼,霍斯,朱尼尔和查瑞在任务中幸存.</Text>
+	<Text type="1" align="0" value="Keepaneyeoutforanyimportantenemydocumentswithinthemaincentralbunker." size="1">留意中央掩体内任何重要的敌方文件.</Text>
+	<Text type="1" align="0" value="ASASIntelligencesuggeststhatthisbaseisthemainre-supplypointforthewholeprovince.Ifbothstoreroomareasaredestroyed,thenthelocalVietCongwillnotbere-suppliedformanymonthstocome.PlantaC4chargeinsidebothstorerooms." size="1">根据SAS的情报显示,这个基地是越共在整个省的主要补给点.如果两个储藏室都被摧毁,那么当地的越共将在数月内无法重新获得补给.\n在两个储藏室都安放C4炸药.</Text>
+	<Text type="1" align="0" value="ThereisaUSMCCommandPostsomewherenorthofhere.Someonetheremightknowthelocationofthe101st." size="1">美国海军陆战队指挥部就在这里的北部某处,那里也许有人知道101空降师的位置.</Text>
+	<Text type="1" align="0" value="Thehelipadissomewheretothesouth-east.Togetthereyouwillhavetotravelthroughanareadefendedbyenemymainbattletanks.UsetheM48Pattontanktobreakthroughtothehelipad.AssemblethesquadthereandhitcharideacrosstherivertotheCitadel." size="1">停机坪在东南边某处,你只有穿过遍布敌人坦克的顺化城才能到那里.驾驶M48巴顿坦克突破防守前往停机坪,最后在那里乘坐直升机过河去城堡.</Text>
+	<Text type="1" align="0" value="MakesureRagman,Hoss,JuniorandDocsurvivetheBattleforHue." size="1">确保瑞格曼,霍斯,朱尼尔和查瑞在任务中幸存.</Text>
+	<Text type="1" align="0" value="Wherepossible,recoverNVAintelligencepapers." size="1">在可能的情况下,获取北越军的情报文件.</Text>
+	<Text type="1" align="0" value="TheNVAareusingtankstocontrolthestreetsofHue.DestroyingthesevehicleswillhelptobreakthebackoftheNVAresistance." size="1">北越军使用坦克控制了城市的街道.摧毁这些坦克以打通通往指挥部的路.</Text>
+	<Text type="1" align="0" value="TheUSMCCommandPostissomewheretothenorthoftheenemyT-34tank.DestroythetanktogetpasttotheCommandPost." size="1">美国海军陆战队指挥部在敌人的T-34坦克封锁线的北部.\n突破这条坦克封锁线.</Text>
+	<Text type="1" align="0" value="TheNVAhavecapturedfiveofourHAWKsurface-to-airmissilesbatteries.TargettheMissileLaunchCradles.Thiswillrendereachbatteryinoperable." size="1">北越军夺取了我们好几座霍克防空导弹,摧毁这些导弹以避免北越军将其用来对付我们的战机.</Text>
+	<Text type="1" align="0" value="TakeoutthecapturedHAWKbatteryRadartrailerstodenytheirusetotheNVA." size="1">毁掉被夺取的霍克防空系统雷达,以防止被北越军用来对付我们.</Text>
+	<Text type="1" align="0" value="DestroytheNVAsupplyconvoythatiscarryingequipmentandsuppliestoreinforcetheiroffensiveinthisarea." size="1">摧毁正在运送设备和补给品的北越军补给车队,防止他们加强对该地区的攻势.</Text>
+	<Text type="1" align="0" value="FindyourwaytotheCitadel.BreachtheCitadelgroundsthroughthemaingate." size="1">找到去古堡的路并从正门进入古堡.</Text>
+	<Text type="1" align="0" value="TheGeneralforthe4thNVARegimentisusingtheCitadelashisCommandPost.IftheGeneralandhisstaffaretakenoutoftheequation,thechainofcommandfortheNorthVietnameseArmyinHuewillbreakdown,makingUSvictorycertain." size="1">北越军第四团的将军正在使用古堡作为他的指挥所.如果将军和他的幕僚们被消灭,北越军队在顺化的指挥系统将会崩溃,美国无疑将会获得胜利.</Text>
+	<Text type="1" align="0" value="MakesureRagman,Hoss,JuniorandDocsurvivethebattlefortheCitadel." size="1">确保瑞格曼,霍斯,朱尼尔和查瑞在任务中幸存.</Text>
+	<Text type="1" align="0" value="ThecitadelcontainsanimportantNVAcommunicationscentre.ByfindinganddestroyingthissiteyouwillinflictacripplingblowtotheinfrastructureoftheNVAunitsoperatinginthisarea." size="1">古堡里有一个重要的北越军通讯中心.找到并摧毁这个地点,你们将对北越军在这个地区的行动造成严重打击/</Text>
+	<Text type="1" align="0" value="ThislocationwillcontainasignificantnumberofsensitiveNVAdocuments.AnyyoucanrecoverwillbeinvaluabletoUSArmyIntelligence." size="1">该区域存在大量敏感的北越军文件.你们找到的任何文件都将有利于美军的情报工作.</Text>
+	<Text type="1" align="0" value="ThelossoftheNVAtanksguardingthiscomplexwillweakentheirarmoredformationsinthisareaofoperations.DestroyalltheNVAtanksyouencounter." size="1">摧毁你遇到的所有坦克,这将大大削弱北越军在此地的装甲力量.</Text>
+	<!--任务提示-->
+	<Text type="0" align="1" value="Ragman:StealthKillBonus" size="1">瑞格曼:暗杀奖励</Text>
+	<Text type="0" align="1" value="Junior:StealthKillBonus" size="1">朱尼尔:暗杀奖励</Text>
+	<Text type="0" align="1" value="Hoss:StealthKillBonus" size="1">霍斯:暗杀奖励</Text>
+	<Text type="0" align="1" value="Cherry:StealthKillBonus" size="1">查瑞:暗杀奖励</Text>
+	<Text type="0" align="1" value="Doc:StealthKillBonus" size="1">查瑞:暗杀奖励</Text>
+	<Text type="0" align="1" value="RagmanKilled!MissionFailure" size="1">瑞格曼阵亡!任务失败!</Text>
+	<Text type="0" align="1" value="JuniorKilled!MissionFailure" size="1">朱尼尔阵亡!任务失败!</Text>
+	<Text type="0" align="1" value="HossKilled!MissionFailure" size="1">霍斯阵亡!任务失败!</Text>
+	<Text type="0" align="1" value="CherryKilled!MissionFailure" size="1">查瑞阵亡!任务失败!</Text>
+	<Text type="0" align="1" value="DocKilled!MissionFailure" size="1">查瑞阵亡!任务失败!</Text>
+
+	<Text type="0" align="1" value="MISSIONSUCCESSFUL" size="1">任务完成</Text>
+	<Text type="0" align="1" value="MISSIONFAILED" size="1">任务失败</Text>
+	<Text type="0" align="1" value="FriendlyKilled!" size="1">误杀友军!</Text>
+	<Text type="0" align="1" value="CivilianKilled!" size="1">平民被杀!</Text>
+	<Text type="0" align="1" value="NewPrimaryObjective" size="1">新主要目标</Text>
+	<Text type="0" align="1" value="PrimaryObjectiveCompleted" size="1">主要目标完成</Text>
+	<Text type="0" align="1" value="NewBonusObjective" size="1">新奖励目标</Text>
+	<Text type="0" align="1" value="BonusObjectiveCompleted" size="1">奖励目标完成</Text>
+	<Text type="0" align="1" value="BonusObjectiveFailed" size="1">奖励目标失败</Text>
+	<Text type="0" align="1" value="ReporttothePX" size="1">去军需处报到</Text>
+	<Text type="0" align="1" value="ReporttotheAidStation" size="1">去救护站报到</Text>
+	<Text type="0" align="1" value="ReporttotheFiringRange" size="1">去靶场报到</Text>
+	<Text type="0" align="1" value="ItemReceived" size="1">物品被接受</Text>
+	<Text type="0" align="1" value="Wheningamepress~tocheckyourcurrentobjectives." size="1">在游戏中按下"~"以查看当前目标</Text>
+	<Text type="1" align="1" value="TonavigatearoundtheFirebaseusethecompassatthetoprightofthescreen.Followthearrowtoyournextobjective.Press~tocontinue." size="1">使用屏幕右上角的指南针作导航并跟着箭头去往下一个目标点.按"~"继续</Text>
+	<Text type="0" align="1" value="Press~totalktoanothercharacter." size="1">按下"~"与其他角色交谈</Text>
+	<Text type="1" align="1" value="BonusObjectivediscovered.Theseobjectivesarenotrequiredtocompleteamission,butadditionalexperienceandequipmentisgainedforthem." size="1">已发现奖励目标.完成任务并不需要完成这些目标,但你可以从中获得额外的经验和装备</Text>
+	<Text type="1" align="1" value="Tohealthewoundedsoldier,standnexttohimandpressAction~." size="1">站在受伤的士兵附近按下动作键"~"进行治疗</Text>
+	<Text type="0" align="1" value="Press~toequipthepistol." size="1">按下"~"装备手枪</Text>
+	<Text type="0" align="1" value="Press~togoprone." size="1">按下"~"卧倒</Text>
+	<Text type="0" align="1" value="Press~tokneel." size="1">按下"~"蹲下</Text>
+	<Text type="0" align="1" value="Press~toenteraim-mode." size="1">按下"~"进入瞄准模式</Text>
+	<Text type="0" align="1" value="Press~tofireaweapon." size="1">按下"~"开火</Text>
+	<Text type="0" align="1" value="Press~toequiptheassaultrifle." size="1">按下"~"装备突击步枪</Text>
+	<Text type="0" align="1" value="Press~tozoomin." size="1">按下"~"拉近视角</Text>
+	<Text type="0" align="1" value="Press~tochangetheweapon'sfiremode." size="1">按下"~"切换武器开火模式</Text>
+	<Text type="0" align="1" value="Press~toexitaim-mode" size="1">按下"~"退出瞄准模式</Text>
+	<Text type="0" align="1" value="Press~toembarkthevehicle." size="1">按下"~"驾驶车辆</Text>
+	<Text type="0" align="1" value="ReportforSquadTraining" size="1">去训练场接受班组训练</Text>
+	<Text type="0" align="1" value="ReporttoWestGate" size="1">去西门集合</Text>
+	<Text type="0" align="1" value="Press~tomakethesquadjoinonyourposition." size="1">按下"~"让小队进入你的位置</Text>
+	<Text type="0" align="1" value="Press~tomakethesquadholdtheirposition." size="1">按下"~"让小队待在原地</Text>
+	<Text type="0" align="1" value="Press~tofirethemortar." size="1">按下"~"发射迫击炮</Text>
+	<Text type="1" align="1" value="Toorderasoldiertoadvance,pressandhold~,thenselectthesoldierusing~to~" size="1">要命令某个士兵前进,先按住"~",然后按"~" - "~"选择士兵</Text>
+	<Text type="1" align="1" value="Positionthecrosshairovertheredflag.Press~toissuetheorder." size="1">把命令准星对准红色旗帜,按"~"发出命令</Text>
+	<Text type="1" align="1" value="Toissueanordertoasoldier,pressandhold~,thenselectthesoldiertoreceivetheorderusing~to~" size="1">要向某个士兵发出命令,先按住"~",然后按"~" - "~"选择士兵</Text>
+	<Text type="1" align="1" value="ToorderasoldiertopickuptheMedicalFieldDressingpositionthecrosshairovertheMedicalFieldDressingandpress~toissuetheorder." size="1">要命令某个士兵拿起医疗包,先将命令准星指向医疗包,然后按"~"发出命令</Text>
+	<Text type="1" align="1" value="Toorderasoldiertohealanothersoldier,pressandhold~,thenselectthesoldierusing~to~" size="1">要命令一名士兵治疗另一名士兵,先按住"~",然后按"~" - "~"选择士兵</Text>
+
+	<Text type="1" align="1" value="Positionthecrosshairoverthewoundedsoldierandpress~toissuetheorder." size="1">将命令准星对准受伤的士兵,按"~"发出命令</Text>
+	<Text type="0" align="1" value="Press~toorderyourtroopstoopenfire." size="1">按"~"命令你的小队开火</Text>
+	<Text type="0" align="1" value="Press~or~toselectanothersoldier." size="1">按"~"或"~"切换到另一个士兵</Text>
+	<Text type="1" align="1" value="Tocrewafixedweapon,stepuptoitandpressAction~." size="1">上前靠近固定武器按下动作键"~"进行操作</Text>
+	<Text type="0" align="1" value="PressAction~todismountafixedweapon." size="1">按下动作键"~"离开固定武器</Text>
+	<Text type="0" align="1" value="Getyoursquadintothebunker" size="1">带领小队进入地堡</Text>
+	<Text type="0" align="1" value="PressandholdAction~toswapweapons" size="1">按住动作键"~"交换武器</Text>
+	<Text type="0" align="1" value="Press~tofirethemachinegun." size="1">按"~"机枪开火</Text>
+	<Text type="0" align="1" value="4CachesRemaining" size="1">剩余 4 个藏匿点</Text>
+	<Text type="0" align="1" value="3CachesRemaining" size="1">剩余 3 个藏匿点</Text>
+	<Text type="0" align="1" value="2CachesRemaining" size="1">剩余 2 个藏匿点</Text>
+	<Text type="0" align="1" value="1CacheRemaining" size="1">剩余 1 个藏匿点</Text>
+	<Text type="0" align="1" value="4cachesremaining" size="1">剩余 4 个存放点</Text>
+	<Text type="0" align="1" value="3cachesremaining" size="1">剩余 3 个存放点</Text>
+	<Text type="0" align="1" value="2cachesremaining" size="1">剩余 2 个存放点</Text>
+	<Text type="0" align="1" value="1cacheremaining" size="1">剩余 1 个存放点</Text>
+	<Text type="0" align="1" value="ThreeTargetsRemaining" size="1">剩余 3 个目标</Text>
+	<Text type="0" align="1" value="TwoTargetsRemaining" size="1">剩余 2 个目标</Text>、
+	<Text type="0" align="1" value="OneTargetRemaining" size="1">剩余 1 个目标</Text>
+	<Text type="0" align="1" value="Assembleyoursquadattheredsmoke." size="1">在红色烟雾附近集合你的小队</Text>
+	<Text type="0" align="1" value="Youhavebeenre-supplied" size="1">你们已重新获得补给</Text>
+	<Text type="0" align="1" value="FallbacktotheColonel&apos;spositionwithintheinnercompound." size="1">撤退到内环营地上校所在的位置</Text>
+	<Text type="0" align="1" value="Useyellowsmokegrenadestotargetareasforairstrikes." size="1">使用黄色烟雾弹指示目标区域进行空袭</Text>
+	<Text type="0" align="1" value="Youhaveattackedthefriendlyvillagers!Youhavefailedthemission." size="1">你攻击了友好的村民!你的任务失败了</Text>
+	<Text type="0" align="1" value="AssembleyoursquadwithH&apos;Dione,beforeshewillleadyoutothetemple." size="1">带领你的小队跟着H'Dione,她会带你们去神庙</Text>
+	<Text type="0" align="1" value="H&apos;Dionehasbeenkilled.Withoutheryoucannotcompletethemission." size="1">H'Dione被杀害了!没有她你将无法完成任务</Text>
+	<Text type="0" align="1" value="GatherthesquadatthesouthernperimeterandtalktoMajorWallace." size="1">带领小队到南部防线并和华莱士少校谈谈</Text>
+	<Text type="0" align="1" value="HelpMajorWallacedefendthenorthernperimeter." size="1">帮助华莱士少校守住北部防线</Text>
+	<Text type="0" align="1" value="PlaceC4Here" size="1">在此安放C4</Text>
+	
+	<!--武器-->
+	<Text type="0" align="1" value="MAT-49SMG" size="1">MAT-49冲锋枪</Text>
+	<Text type="0" align="1" value="MAT-49SMGAmmo" size="1">MAT-49冲锋枪弹药</Text>
+	<Text type="0" align="1" value="M3A1&quot;GreaseGun&quot;SMG" size="1">M3A1冲锋枪</Text>
+	<Text type="0" align="1" value="M3A1&quot;GreaseGun&quot;SMGAmmo" size="1">M3A1冲锋枪弹药</Text>
+	<Text type="0" align="1" value="M16A1AssaultRifle" size="1">M16A1突击步枪</Text>
+	<Text type="0" align="1" value="M16A1AssaultRifleAmmo" size="1">M16A1突击步枪弹药</Text>
+	<Text type="0" align="1" value="CAR-15SMG" size="1">CAR-15冲锋枪</Text>
+	<Text type="0" align="1" value="CAR-15SMGAmmo" size="1">CAR-15冲锋枪弹药</Text>
+	<Text type="0" align="1" value="Type-56AssaultRifle" size="1">56式自动步枪</Text>
+	<Text type="0" align="1" value="Type-56AssaultRifleAmmo" size="1">56式自动步枪弹药</Text>
+	<Text type="0" align="1" value="PPSh-41SMG" size="1">PPSh-41冲锋枪</Text>
+	<Text type="0" align="1" value="PPSh-41SMGAmmo" size="1">PPSh-41冲锋枪弹药</Text>
+	<Text type="0" align="1" value="AK-47AssaultRifle" size="1">AK-47突击步枪</Text>
+	<Text type="0" align="1" value="AK-47AssaultRifleAmmo" size="1">AK-47突击步枪弹药</Text>
+	<Text type="0" align="1" value="12-gaugeShotgun" size="1">12口径霰弹枪</Text>
+	<Text type="0" align="1" value="12-gaugeShotgunAmmo" size="1">12口径霰弹枪弹药</Text>
+	<Text type="0" align="1" value="M-72LAW" size="1">M-72轻型反坦克武器</Text>
+	<Text type="0" align="1" value="M-72LAWAmmo" size="1">M-72轻型反坦克武器弹药</Text>
+	<Text type="0" align="1" value="RPG-2RocketLauncher" size="1">RPG-2火箭发射器</Text>
+	<Text type="0" align="1" value="RPG-2RocketLauncherAmmo" size="1">RPG-2火箭发射器弹药</Text>
+	<Text type="0" align="1" value="RPG-7vRocketLauncher" size="1">RPG-7v火箭发射器</Text>
+	<Text type="0" align="1" value="RPG-7vRocketLauncherAmmo" size="1">RPG-7v火箭发射器弹药</Text>
+	<Text type="0" align="1" value="M79GrenadeLauncher" size="1">M79榴弹发射器</Text>
+	<Text type="0" align="1" value="M79GrenadeLauncherAmmo" size="1">M79榴弹发射器弹药</Text>
+	<Text type="0" align="1" value="M14SniperRifle" size="1">M14狙击步枪</Text>
+	<Text type="0" align="1" value="M14SniperRifleAmmo" size="1">M14狙击步枪弹药</Text>
+	<Text type="0" align="1" value="M40A1SniperRifle" size="1">M40A1狙击步枪</Text>
+	<Text type="0" align="1" value="M40A1SniperRifleAmmo" size="1">M40A1狙击步枪弹药</Text>
+	<Text type="0" align="1" value="Mosin-NagantRifle" size="1">莫辛纳甘步枪</Text>
+	<Text type="0" align="1" value="Mosin-NagantRifleAmmo" size="1">莫辛纳甘步枪弹药</Text>
+	<Text type="0" align="1" value="SimonovSKSSelfLoadingRifle" size="1">西蒙诺夫SKS半自动步枪</Text>
+	<Text type="0" align="1" value="SimonovSKSSelfLoadingRifleAmmo" size="1">西蒙诺夫SKS半自动步枪弹药</Text>
+	<Text type="0" align="1" value="SVDDragunovSniperRifle" size="1">德拉贡诺夫SVD狙击步枪</Text>
+	<Text type="0" align="1" value="SVDDragunovSniperRifleAmmo" size="1">德拉贡诺夫SVD狙击步枪弹药</Text>
+	<Text type="0" align="1" value="DegtyarevRPDLMG" size="1">捷格加廖夫RPD轻机枪</Text>
+	<Text type="0" align="1" value="DegtyarevRPDLMGAmmo" size="1">捷格加廖夫RPD轻机枪弹药</Text>
+	<Text type="0" align="1" value="M60LMG" size="1">M60轻机枪</Text>
+	<Text type="0" align="1" value="M60LMGAmmo" size="1">M60轻机枪弹药</Text>
+	<Text type="0" align="1" value="M1911SilencedPistol" size="1">M1911消音手枪</Text>
+	<Text type="0" align="1" value="M1911Pistol" size="1">M1911手枪</Text>
+	<Text type="0" align="1" value="M1911PistolAmmo" size="1">M1911手枪弹药</Text>
+	<Text type="0" align="1" value="MakarovPistol" size="1">马卡洛夫手枪</Text>
+	<Text type="0" align="1" value="MakarovPistolAmmo" size="1">马卡洛夫手枪弹药</Text>
+	<Text type="0" align="1" value="S&WRevolver" size="1">左轮手枪</Text>
+	<Text type="0" align="1" value="S&WRevolverAmmo" size="1">左轮手枪弹药</Text>
+	<Text type="0" align="1" value="TokarevPistol" size="1">托卡列夫手枪</Text>
+	<Text type="0" align="1" value="TokarevPistolAmmo" size="1">托卡列夫手枪弹药</Text>
+	<Text type="0" align="1" value="Crossbow" size="1">弩</Text>
+	<Text type="0" align="1" value="CrossbowAmmo" size="1">弩箭</Text>
+	<Text type="0" align="1" value="Mk26FragGrenade" size="1">Mk26破片手雷</Text>
+	<Text type="0" align="1" value="Mk94&apos;WilliePete&apos;Grenade" size="1">Mk94白磷手雷</Text>
+	<Text type="0" align="1" value="Mk18RedSmokeGrenade" size="1">Mk18红色烟雾弹</Text>
+	<Text type="0" align="1" value="Mk18YellowSmokeGrenade" size="1">Mk18黄色烟雾弹</Text>
+	<Text type="0" align="1" value="Mk18GreenSmokeGrenade" size="1">Mk18绿色烟雾弹</Text>
+	<Text type="0" align="1" value="RussianSmokeGrenade" size="1">俄国烟雾弹</Text>
+	<Text type="0" align="1" value="M18ClaymoreDetonator" size="1">阔刀地雷遥控器</Text>
+	<Text type="0" align="1" value="M18ClaymoreMine" size="1">M18阔刀地雷</Text>
+	<Text type="0" align="1" value="StickGrenade" size="1">木柄手榴弹</Text>
+	<Text type="0" align="1" value="Anti-TankMine" size="1">反装甲地雷</Text>
+	<Text type="0" align="1" value="MedicalFieldDressing" size="1">战地医疗包</Text>
+	<Text type="0" align="1" value="M6BayonetKnife" size="1">M6刺刀</Text>
+	<Text type="0" align="1" value="Binoculars" size="1">望远镜</Text>
+	<Text type="0" align="1" value="Spanner" size="1">维修扳手</Text>
+	<Text type="0" align="1" value="Dogtag" size="1">狗牌</Text>
+	<Text type="0" align="1" value="VietCongIntel" size="1">越共情报文件</Text>
+	<Text type="0" align="1" value="NVAIntel" size="1">北越军情报文件</Text>
+	<Text type="0" align="1" value="SacredStatue" size="1">神圣雕像</Text>
+	<Text type="0" align="1" value="VCCageKey" size="1">牢房钥匙</Text>
+	<Text type="0" align="1" value="SecondVCCageKey" size="1">第二把牢房钥匙</Text>
+	<Text type="0" align="1" value="M118C4DemolitionCharge" size="1">M118 C4爆破炸药</Text>
+</Trans_1>
+
+<Trans_2>
+	<!--菜单-->
+	<Text type="0" align="0" value="CONFLICT:VIETNAM" size="2">冲突:越南</Text>
+	<Text type="0" align="0" value="NEWGAME" size="2">新游戏</Text>
+ 	<Text type="0" align="0" value="LOADGAME" size="2">载入游戏</Text>
+ 	<Text type="0" align="0" value="OPTIONS" size="2">选项</Text>
+ 	<Text type="0" align="0" value="MUSICVOLUME" size="2">音乐音量</Text>
+	<Text type="0" align="0" value="FXVOLUME" size="2">音效音量</Text>
+	<Text type="0" align="0" value="EAX" size="2">环境音效扩展</Text>
+ 	<Text type="0" align="0" value="AUDIO" size="2">声音</Text>
+	<Text type="0" align="0" value="EXITTOWINDOWS" size="2">退出到系统</Text>
+	<Text type="0" align="1" value="YES" size="1">是</Text>
+	<Text type="0" align="1" value="NO" size="1">否</Text>
+	<Text type="0" align="1" value="OK" size="1">确定</Text>
+	<Text type="0" align="1" value="ON" size="2">开</Text>
+	<Text type="0" align="1" value="OFF" size="2">关</Text>
+	<Text type="0" align="0" value="PROFILE" size="2">档案</Text>
+	<Text type="0" align="0" value="CHOOSEAPROFILE" size="2">选择一个档案</Text>
+	<Text type="0" align="0" value="CREATENEWPROFILE" size="2">创建新档案</Text>
+	<Text type="0" align="0" value="EDITPROFILE" size="2">编辑档案</Text>
+	<Text type="0" align="0" value="EDITPROFILE~" size="2">编辑档案~</Text>
+	<Text type="0" align="0" value="KEYASSIGNMENT" size="2">键位设置</Text>
+	<Text type="0" align="0" value="MOUSEOPTIONS" size="2">鼠标选项</Text>
+	<Text type="0" align="0" value="WEAPONSIGHT:ON" size="2">武器瞄准视角: 开</Text>
+	<Text type="0" align="0" value="WEAPONSIGHT:OFF" size="2">武器瞄准视角: 关</Text>
+	<Text type="0" align="0" value="RENAMEPROFILE" size="2">重命名档案</Text>
+	<Text type="0" align="0" value="HORIZONTALSENSITIVITY" size="2">水平灵敏度</Text>
+	<Text type="0" align="0" value="VERTICALSENSITIVITY" size="2">垂直灵敏度</Text>
+	<Text type="0" align="0" value="INVERTAXIS" size="2">垂直反转</Text>
+	<Text type="0" align="0" value="ACCELERATION" size="2">加速度</Text>
+	<Text type="0" align="0" value="SAVEPROFILE" size="2">保存档案</Text>
+	<Text type="0" align="1" value="Legend" size="2">图例</Text>
+
+	<Text type="0" align="0" value="Total" size="1">总计:</Text>
+	<Text type="0" align="0" value="DELETEAPROFILE" size="2">删除一个档案</Text>
+	<Text type="0" align="0" value="DIFFICULTY" size="2">难度</Text>
+	<Text type="0" align="0" value="EASY" size="2">容易</Text>
+	<Text type="0" align="0" value="NORMAL" size="2">一般</Text>
+	<Text type="0" align="0" value="HARD" size="2">困难</Text>
+	<Text type="0" align="0" value="EXTREME" size="2">终极</Text>
+	<Text type="0" align="0" value="PRIMARYOBJECTIVES" size="2">主要目标</Text>
+	<Text type="0" align="0" value="BONUSOBJECTIVES" size="2">次要目标</Text>
+	<Text type="0" align="1" value="MISSIONSUCCESSFUL" size="2">任务完成</Text>
+	<Text type="0" align="1" value="MISSIONFAILED" size="2">任务失败</Text>
+	<!--任务目标-->
+	<Text type="0" align="0" value="PX" size="2">军需处</Text>
+	<Text type="0" align="0" value="AidStation" size="2">救护站</Text>
+	<Text type="0" align="0" value="Liquor" size="2">威士忌</Text>
+	<Text type="0" align="0" value="Defend" size="2">防守</Text>
+	<Text type="0" align="0" value="FiringRange" size="2">靶场</Text>
+	<Text type="0" align="0" value="SquadTraining" size="2">班组训练</Text>
+	<Text type="0" align="0" value="Assault" size="2">袭击</Text>
+	<Text type="0" align="0" value="WestGate" size="2">西门</Text>
+	<Text type="0" align="0" value="Village" size="2">村子</Text>
+	<Text type="0" align="0" value="LZ" size="2">着陆点</Text>
+	<Text type="0" align="0" value="Survive" size="2">生存</Text>
+	<Text type="0" align="0" value="Hearts&Minds" size="2">内心与思想</Text>
+	<Text type="0" align="0" value="VCCaches" size="2">藏匿点</Text>
+	<Text type="0" align="0" value="OuterPerimeter" size="2">外围防线</Text>
+	<Text type="0" align="0" value="FallBack" size="2">撤退</Text>
+	<Text type="0" align="0" value="AirSupport" size="2">空中支援</Text>
+	<Text type="0" align="0" value="T-34Tank" size="2">T-34坦克</Text>
+	<Text type="0" align="0" value="Paratroopers" size="2">空降兵</Text>
+	<Text type="0" align="0" value="Escape" size="2">逃脱</Text>
+	<Text type="0" align="0" value="Search&Destroy" size="2">搜索与捣毁</Text>
+	<Text type="0" align="0" value="Reinforce" size="2">解围</Text>
+	<Text type="0" align="0" value="Huey" size="2">"休伊"</Text>
+	<Text type="0" align="0" value="DogTags" size="2">狗牌</Text>
+	<Text type="0" align="0" value="MeatGrinder" size="2">绞肉机</Text>
+	<Text type="0" align="0" value="BaseCamp" size="2">越共营地</Text>
+	<Text type="0" align="0" value="CrashSite" size="2">坠机现场</Text>
+	<Text type="0" align="0" value="AAGuns" size="2">防空机炮</Text>
+	<Text type="0" align="0" value="VCIntel" size="2">越共情报</Text>
+	<Text type="0" align="0" value="Scavenge" size="2">搜刮</Text>
+	<Text type="0" align="0" value="NapalmStrike" size="2">汽油弹袭击</Text>
+	<Text type="0" align="0" value="Mines" size="2">地雷</Text>
+	<Text type="0" align="0" value="PBR" size="2">巡逻艇</Text>
+	<Text type="0" align="0" value="EngineTrouble" size="2">引擎故障</Text>
+	<Text type="0" align="0" value="Civilians" size="2">平民</Text>
+	<Text type="0" align="0" value="Convoy" size="2">车队</Text>
+	<Text type="0" align="0" value="ArmsCaches" size="2">武器箱</Text>
+	<Text type="0" align="0" value="CanalGate" size="2">运河闸门</Text>
+	<Text type="0" align="0" value="Jungle" size="2">丛林</Text>
+	<Text type="0" align="0" value="Statue" size="2">雕像</Text>
+	<Text type="0" align="0" value="Protect" size="2">保护</Text>
+	<Text type="0" align="0" value="Return" size="2">返回</Text>
+	<Text type="0" align="0" value="AmmoDumps" size="2">弹药存放点</Text>
+	<Text type="0" align="0" value="Rescue" size="2">营救</Text>
+	<Text type="0" align="0" value="MajorWallace" size="2">华莱士上校</Text>
+	<Text type="0" align="0" value="SouthernPerimeter" size="2">南部防线</Text>
+	<Text type="0" align="0" value="NorthernPerimeter" size="2">北部防线</Text>
+	<Text type="0" align="0" value="NVAOfficers" size="2">北越军官</Text>
+	<Text type="0" align="0" value="Flee" size="2">逃离</Text>
+	<Text type="0" align="0" value="Villager" size="2">村民</Text>
+	<Text type="0" align="0" value="Logistics" size="2">后勤</Text>
+	<Text type="0" align="0" value="Armory" size="2">军械库</Text>
+	<Text type="0" align="0" value="C4" size="2">C4</Text>
+	<Text type="0" align="0" value="VietCongIntel" size="2">越共情报</Text>
+	<Text type="0" align="0" value="Stores" size="2">储藏室</Text>
+	<Text type="0" align="0" value="USMC" size="2">海军陆战队</Text>
+	<Text type="0" align="0" value="NVAIntel" size="2">北越军情报</Text>
+	<Text type="0" align="0" value="TankKiller" size="2">坦克杀手</Text>
+	<Text type="0" align="0" value="Breakthrough" size="2">突破</Text>
+	<Text type="0" align="0" value="SAMSites" size="2">萨姆发射台</Text>
+	<Text type="0" align="0" value="SAMRadar" size="2">萨姆雷达</Text>
+	<Text type="0" align="0" value="Breach" size="2">突击</Text>
+	<Text type="0" align="0" value="NVACommand" size="2">北越军指挥官</Text>
+	<Text type="0" align="0" value="Communications" size="2">通信中心</Text>
+	<Text type="0" align="0" value="NVAArmor" size="2">装甲力量</Text>
+
+	<Text type="0" align="0" value="GAMEPAUSED" size="2">游戏暂停</Text>
+	<Text type="0" align="0" value="RESUMEGAME" size="2">返回游戏</Text>
+	<Text type="0" align="0" value="CHARACTERSTATS" size="2">角色统计</Text>
+	<Text type="0" align="0" value="LOADGAME" size="2">载入游戏</Text>
+	<Text type="0" align="0" value="SAVEGAME" size="2">保存进度</Text>
+	<Text type="0" align="0" value="CONTINUE" size="2">继续</Text>
+	<Text type="0" align="0" value="RESTARTMISSION" size="2">重新开始任务</Text>
+	<Text type="0" align="0" value="HELPTEXT" size="2">帮助文本</Text>
+	<Text type="0" align="0" value="QUITTOMAINMENU" size="2">退出到主选单</Text>
+
+	<Text type="0" align="1" value="GameSaved" size="2">游戏已保存</Text>
+	<Text type="0" align="1" value="DOYOUWANTTORESTART?" size="2">确定要重新开始吗?</Text>
+	<Text type="0" align="1" value="EXITTOWINDOWS?" size="2">退出到系统吗?</Text>
+	<Text type="1" align="1" value="AreyousureyouwishtoquittotheMainMenu?Allprogressand/oroptionssinceyourlastsavepointwillbelost." size="2">当前未保存的进度和设置将会丢失\n确定要退出到主选单吗?</Text>
+	<Text type="1" align="1" value="Therearepointsleftunspent.Doyouwishtocontinue?" size="2">你还有一些技能点没有分配,确定继续吗?</Text>
+	<Text type="0" align="1" value="DeletethisProfile?" size="2">删除这个档案吗?</Text>
+	<Text type="0" align="1" value="OKtooverwritethisfile?" size="2">确认覆盖此存档吗?</Text>
+	<Text type="0" align="1" value="ThisProfilehaschanged.Doyouwishtosavenow?" size="2">此档案已更改.要保存吗?</Text>
+	<Text type="0" align="1" value="ProfileSaved" size="2">档案已保存</Text>
+	<Text type="0" align="1" value="EXTREMEDIFFICULTYISNOWUNLOCKEDSAVEPROFILE?" size="2">终极难度现在已经解锁\n你要保存档案吗?</Text>
+	<!--任务名称-->
+	<Text type="0" align="1" value="GHOSTTOWN" size="2">鬼镇</Text>
+	<Text type="0" align="1" value="GhostTown" size="2">鬼镇</Text>
+	<Text type="0" align="1" value="January26,1968" size="2">1968年1月26日</Text>
+	<Text type="0" align="1" value="GHOSTTOWNCOMPLETED" size="2">鬼镇 完成</Text>
+	<Text type="0" align="1" value="RUMBLEINTHEJUNGLE" size="2">丛林枪声</Text>
+	<Text type="0" align="1" value="RumbleintheJungle" size="2">丛林枪声</Text>
+	<Text type="0" align="1" value="RUMBLEINTHEJUNGLECOMPLETED" size="2">丛林枪声 完成</Text>
+	<Text type="0" align="1" value="TETOFFENSIVE" size="2">新年攻势</Text>
+	<Text type="0" align="1" value="TetOffensive" size="2">新年攻势</Text>
+	<Text type="0" align="1" value="January31,1968" size="2">1968年1月31日</Text>
+	<Text type="0" align="1" value="TETOFFENSIVECOMPLETED" size="2">新年攻势 完成</Text>
+	<Text type="0" align="1" value="BADMOON" size="2">残月</Text>
+	<Text type="0" align="1" value="BadMoon" size="2">残月</Text>
+	<Text type="0" align="1" value="February1,1968" size="2">1968年2月1日</Text>
+	<Text type="0" align="1" value="BADMOONCOMPLETED" size="2">残月 完成</Text>
+	<Text type="0" align="1" value="HILL-933" size="2">933高地</Text>
+	<Text type="0" align="1" value="Hill-933" size="2">933高地</Text>
+	<Text type="0" align="1" value="February2,1968" size="2">1968年2月2日</Text>
+	<Text type="0" align="1" value="HILL-933COMPLETED" size="2">933高地 完成</Text>
+	<Text type="0" align="1" value="INTOTHEFIRE" size="2">向着烈火</Text>
+	<Text type="0" align="1" value="IntotheFire" size="2">向着烈火</Text>
+	<Text type="0" align="1" value="INTOTHEFIRECOMPLETED" size="2">向着烈火 完成</Text>
+	<Text type="0" align="1" value="CHARLIE&apos;SPOINT" size="2">顺流而下</Text>
+	<Text type="0" align="1" value="Charlie&apos;sPoint" size="2">顺流而下</Text>
+	<Text type="0" align="1" value="February3,1968" size="2">1968年2月3日</Text>
+	<Text type="0" align="1" value="CHARLIE&apos;SPOINTCOMPLETED" size="2">顺流而下 完成</Text>
+	<Text type="0" align="1" value="THESACREDSTATUE" size="2">神圣雕像</Text>
+	<Text type="0" align="1" value="TheSacredStatue" size="2">神圣雕像</Text>
+	<Text type="0" align="1" value="February4,1968" size="2">1968年2月4日</Text>
+	<Text type="0" align="1" value="THESACREDSTATUECOMPLETED" size="2">神圣雕像 完成</Text>
+	<Text type="0" align="1" value="1stAIRCAV" size="2">空骑一师</Text>
+	<Text type="0" align="1" value="1stAir-Cav" size="2">空骑一师</Text>
+	<Text type="0" align="1" value="February5,1968" size="2">1968年2月5日</Text>
+	<Text type="0" align="1" value="1stAIRCAVCOMPLETED" size="2">空骑一师 完成</Text>
+	<Text type="0" align="1" value="RUSSIANROULETTE" size="2">俄罗斯轮盘</Text>
+	<Text type="0" align="1" value="RussianRoulette" size="2">俄罗斯轮盘</Text>
+	<Text type="0" align="1" value="February19,1968" size="2">1968年2月19日</Text>
+	<Text type="0" align="1" value="RUSSIANROULETTECOMPLETED" size="2">俄罗斯轮盘 完成</Text>
+	<Text type="0" align="1" value="TUNNELRATS" size="2">老鼠隧道</Text>
+	<Text type="0" align="1" value="TunnelRats" size="2">老鼠隧道</Text>
+	<Text type="0" align="1" value="February20,1968" size="2">1968年2月20日</Text>
+	<Text type="0" align="1" value="TUNNELRATSCOMPLETED" size="2">老鼠隧道 完成</Text>
+	<Text type="0" align="1" value="BLOODYHUE" size="2">血红顺化城</Text>
+	<Text type="0" align="1" value="BloodyHue" size="2">血红顺化城</Text>
+	<Text type="0" align="1" value="February25,1968" size="2">1968年2月25日</Text>
+	<Text type="0" align="1" value="BLOODYHUECOMPLETED" size="2">血红顺化城 完成</Text>
+	<Text type="0" align="1" value="AIRMOBILE" size="2">空中行动</Text>
+	<Text type="0" align="1" value="Air-Mobile" size="2">空中行动</Text>
+	<Text type="0" align="1" value="AIRMOBILECOMPLETED" size="2">空中行动 完成</Text>
+	<Text type="0" align="1" value="THECITADEL" size="2">红瓦古堡</Text>
+	<Text type="0" align="1" value="TheCitadel" size="2">红瓦古堡</Text>
+	<Text type="0" align="1" value="THECITADELCOMPLETED" size="2">红瓦古堡 完成</Text>
+	<!--角色名字-->
+	<Text type="0" align="0" value="RAGMAN" size="2">瑞格曼</Text>
+	<Text type="0" align="0" value="JUNIOR" size="2">朱尼尔</Text>
+	<Text type="0" align="0" value="HOSS" size="2">霍斯</Text>
+	<Text type="0" align="0" value="CHERRY" size="2">查瑞</Text>
+	<Text type="0" align="0" value="DOC" size="2">查瑞</Text>
+	<Text type="0" align="1" value="Ragman" size="2">瑞格曼</Text>
+	<Text type="0" align="1" value="Junior" size="2">朱尼尔</Text>
+	<Text type="0" align="1" value="Hoss" size="2">霍斯</Text>
+	<Text type="0" align="1" value="Cherry" size="2">查瑞</Text>
+	<Text type="0" align="1" value="Doc" size="2">查瑞</Text>
+
+	<Text type="0" align="1" value="VietnamServiceMedal" size="2">越南服役勋章</Text>
+	<Text type="0" align="1" value="ArmyCommendationMedal" size="2">陆军嘉奖勋章</Text>
+	<Text type="0" align="1" value="BronzeStar" size="2">铜星勋章</Text>
+	<Text type="0" align="1" value="POWMedal" size="2">战俘勋章</Text>
+	<Text type="0" align="1" value="PurpleHeart" size="2">紫心勋章</Text>
+	<Text type="0" align="1" value="MedalofHonor" size="2">陆军个人荣誉勋章</Text>
+	<Text type="0" align="1" value="DistinguishedServiceCross" size="2">杰出服役十字勋章</Text>
+	<Text type="0" align="1" value="DistinguishedServiceMedal" size="2">陆军杰出服役勋章</Text>
+	<Text type="0" align="1" value="SilverStar" size="2">银星勋章</Text>
+	
+	
+</Trans_2>
+
+<Values>
+	<Text type="0" align="0" value="Easy" size="0">容易</Text>
+	<Text type="0" align="0" value="Normal" size="0">一般</Text>
+	<Text type="0" align="0" value="Hard" size="0">困难</Text>
+	<Text type="0" align="0" value="Extreme" size="0">终极</Text>
+</Values>
