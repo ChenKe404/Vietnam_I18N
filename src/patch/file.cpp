@@ -43,6 +43,32 @@ struct HashMap : std::map<uint32_t,std::string>
 
 static HashMap g_hash_map;
 
+wchar_t* __cdecl new_CopyAnsiToWide(wchar_t* dst, const char* src) {
+	std::wstring wstr;
+	multi2wide(src, wstr, CP_ACP);
+	auto len = std::min(wstr.size(), 255u);
+	wcsncpy(dst, wstr.c_str(), len);
+	if (len == 255)
+		dst[254] = '\0';
+	else
+		dst[len] = '\0';
+	return dst;
+}
+//DEF_HOOK(0x0052DB6C, new_CopyAnsiToWide, true, H_CopyAnsiToWide)
+
+char* __cdecl new_CopyWideToAnsi(char* dst, const wchar_t* src) {
+	std::string str;
+	wide2multi(src, str, CP_ACP);
+	auto len = std::min(str.size(), 255u);
+	strncpy(dst, str.c_str(), len);
+	if (len == 255)
+		dst[254] = '\0';
+	else
+		dst[len] = '\0';
+	return dst;
+}
+//DEF_HOOK(0x0052DBA2, new_CopyWideToAnsi, true, H_CopyWideToAnsi)
+
 // 获取文件名和其对应的hash值
 uint32_t __stdcall handle_hash(uint32_t hash,const char* filename)
 {
@@ -122,9 +148,82 @@ struct Re_CFileCache2 : public CFileCache2
 	DEF_HOOKMEM(0x0052F8BB, &Re_CFileCache2::Open, false, H_Open)
 };
 
+// 存档时计算存档名称
+const wchar_t path_illegal[] = L"\\/|*\"<>|";
+wchar_t* __stdcall new_save_name_0(wchar_t* buffer) {
+	const auto len = wcslen(buffer);
+	for (int i = 0;i < len;++i)
+	{
+		auto& c = buffer[i];
+		for (auto& ci : path_illegal)
+		{
+			if (c == ci)
+			{
+				c = '_';
+				break;
+			}
+		}
+	}
+	if (FileExistsW((std::wstring(buffer) + L".sav").c_str()))
+	{
+		wchar_t tmp[260];
+		int n = 0;
+		do
+		{
+			swprintf(tmp, L"%s %d.sav", buffer, ++n);
+		} while (n < 55 && FileExistsW(tmp));
+		std::wstring_view sv(tmp);
+		auto len = std::min(sv.size(), 260u);
+		auto pos = sv.rfind('.');
+		if (pos != sv.npos && pos < len)
+			len = pos;
+		wcsncpy(buffer, sv.substr(0, pos).data(), len);	// 存档名称不需要后缀
+	}
+
+	return buffer;
+}
+
+// 保存游戏时创建文件句柄
+FILE* __stdcall new_save_name_1(wchar_t* filename) {
+	std::string ansi;
+	wide2multi(filename, ansi, CP_ACP);
+	ansi.append(".sav");
+	return fopen_h(ansi.c_str(), "wb");
+}
+
+NAKED_FUNC_NOINLINE
+void patch_save_name_0() {
+	__asm {
+		push ebx
+		call new_save_name_0
+		mov ecx, 0x00433FEF
+		jmp ecx
+	}
+}
+
+NAKED_FUNC_NOINLINE
+void patch_save_name_1() {
+	__asm {
+		call new_save_name_1
+		mov esi, eax
+		test esi, esi
+		mov ecx, 0x0041311E
+		jmp ecx
+	}
+}
+
 void patch_file()
 {
 	using namespace ck;
 	write_op(0x0052F95C, patch_StrHash, OP_JMP);
+	write_op(0x00433F1A, patch_save_name_0, OP_JMP);
+	write_op(0x004130E3, patch_save_name_1, OP_JMP);
+	// 读取存档文件名时转换为宽字符串
+	write_op(0x0046CA30, new_CopyAnsiToWide, OP_CALL);
+	write_op(0x0046CA58, new_CopyAnsiToWide, OP_CALL);
+	// 读取存档文件名时检查文件是否存在需要转换为多字节
+	write_op(0x00463E6D, new_CopyWideToAnsi, OP_CALL);
+	// 点击存档进行加载
+	write_op(0x004131A8, new_CopyWideToAnsi, OP_CALL);
 	Re_CFileCache2::H_Open.hook();
 }

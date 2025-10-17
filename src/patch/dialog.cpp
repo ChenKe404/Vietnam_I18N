@@ -2,6 +2,7 @@
 #include <hack/patch.h>
 #include <hack/hook.h>
 #include <game/Reg.h>
+#include <game/global.h>
 
 static std::vector <std::pair<int, int>> g_resolutions;
 static int g_sel_width = 0, g_sel_height = 0;
@@ -68,7 +69,7 @@ void __stdcall add_pair(int width, int height) {
 }
 
 // 下拉框添加分辨率时
-__declspec(noinline) __declspec(naked)
+NAKED_FUNC_NOINLINE
 void patch_on_add_resolution()
 {
 	static int w, h;
@@ -90,7 +91,7 @@ void patch_on_add_resolution()
 }
 
 // 初始分辨率
-__declspec(noinline) __declspec(naked)
+NAKED_FUNC_NOINLINE
 void patch_on_sel_resolution()
 {
 	// 当前分辨率索引
@@ -123,6 +124,124 @@ void patch_on_sel_resolution()
 	}
 }
 
+NAKED_FUNC_NOINLINE
+void patch_set_window_text_0() {
+	__asm {
+		push eax
+		push edi
+		call SetWindowTextW
+		mov eax, 0x0041971F
+		jmp eax
+	}
+}
+
+NAKED_FUNC_NOINLINE
+void patch_set_window_text_1() {
+	__asm {
+		mov esi, [esp + 0x264]
+		push eax
+		push esi
+		call SetWindowTextW
+		mov eax, 0x0041A181
+		jmp eax
+	}
+}
+
+NAKED_FUNC_NOINLINE
+void patch_set_window_text_2() {
+	__asm {
+		mov ebx, [ebp + 8]
+		push eax
+		push ebx
+		call SetWindowTextW
+		mov eax, 0x0041AA2F
+		jmp eax
+	}
+}
+
+NAKED_FUNC_NOINLINE
+void patch_set_window_text_3() {
+	__asm {
+		mov ebx, [ebp + 8]
+		push eax
+		push ebx
+		call SetWindowTextW
+		mov eax, 0x0041B00B
+		jmp eax
+	}
+}
+
+// 高彩色 16位
+NAKED_FUNC_NOINLINE
+void patch_send_message_0() {
+	__asm {
+		push eax
+		push 0
+		push 0x143
+		push ebx
+		call SendMessageW
+		add esp, 8
+		mov ecx, 0x0041A56A
+		jmp ecx
+	}
+}
+
+// 真彩色 24位
+NAKED_FUNC_NOINLINE
+void patch_send_message_1() {
+	__asm {
+		push eax
+		push 0
+		push 0x143
+		push ebx
+		call SendMessageW
+		add esp, 8
+		mov ecx, 0x0041A5B5
+		jmp ecx
+	}
+}
+
+// 真彩色 32位
+NAKED_FUNC_NOINLINE
+void patch_send_message_2() {
+	__asm {
+		push eax
+		push 0
+		push 0x143
+		push ebx
+		call SendMessageW
+		add esp, 8
+		mov ecx, 0x0041A600
+		jmp ecx
+	}
+}
+
+struct Re_StartWndClass
+{
+	int InitGameDialog(HWND hDlg)
+	{
+		auto ret = H_InitGameDialog(this, hDlg);
+		if (ret)
+		{
+			char tmp[256];
+			GetWindowTextA(hDlg, tmp, 256);
+			auto grp = g_text.get();
+			if (grp)
+			{
+				auto str = grp->u8("Conflict: Vietnam");
+				if (str)
+				{
+					std::wstring wstr;
+					u8_to_wide(str, wstr);
+					SetWindowTextW(hDlg, wstr.c_str());
+				}
+			}
+		}
+		return ret;
+	}
+	DEF_HOOKMEM(0x0041979E, &Re_StartWndClass::InitGameDialog, false, H_InitGameDialog);
+};
+
 void patch_dialog()
 {
 	using namespace ck;
@@ -139,9 +258,19 @@ void patch_dialog()
 		}
 	}
 
+	H_patch_proc_settings.hook();
+	Re_StartWndClass::H_InitGameDialog.hook();
+	StartWndClass::H_patch_on_resolution.hook();
+
 	write_op(0x00419E9A, patch_on_add_resolution, OP_JMP);
 	write_op(0x00419F2D, patch_on_sel_resolution, OP_JMP);
-
-	H_patch_proc_settings.hook();
-	StartWndClass::H_patch_on_resolution.hook();
+	// 窗口文本设置相关
+	write_op(0x00419702, patch_set_window_text_0, OP_JMP);
+	write_op(0x0041A15B, patch_set_window_text_1, OP_JMP);
+	write_op(0x0041AA0F, patch_set_window_text_2, OP_JMP);
+	write_op(0x0041AFEC, patch_set_window_text_3, OP_JMP);
+	// 颜色深度下拉框的三个选项
+	write_op(0x0041A551, patch_send_message_0, OP_JMP);
+	write_op(0x0041A59C, patch_send_message_1, OP_JMP);
+	write_op(0x0041A5E7, patch_send_message_2, OP_JMP);
 }

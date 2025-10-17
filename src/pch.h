@@ -46,7 +46,8 @@ inline bool equalnc(const char* a, const char* b) {
     return _stricmp(a, b) == 0;
 }
 
-inline void trim(std::string& s) {
+template<class C>
+inline void trim(std::basic_string<C>& s) {
     while (!s.empty() && s.back() == ' ')
         s.pop_back();
     while (!s.empty() && s.front() == ' ')
@@ -58,6 +59,10 @@ inline bool is_wide_screen() {
     auto v2 = int((4.0f / 3) * 10) / 10.f;
     return v1 > v2;
 }
+
+int multi2wide(const char* multi, std::wstring& wide, UINT CP);
+
+int wide2multi(const wchar_t* wide, std::string& multi, UINT CP);
 
 int u8_to_wide(const char* u8str, std::wstring& out);
 

@@ -35,7 +35,7 @@ void patch_text()
 	Fetch::H_patch_Fetch_Message.hook();
 }
 
-inline int multi2wide(const char* multi, std::wstring& wide, UINT CP)
+int multi2wide(const char* multi, std::wstring& wide, UINT CP)
 {
 	int sz = MultiByteToWideChar(CP, 0, multi, -1, nullptr, 0);
 	if (sz < 1) return 0;
@@ -45,7 +45,7 @@ inline int multi2wide(const char* multi, std::wstring& wide, UINT CP)
 	return ret;
 }
 
-inline int wide2multi(const wchar_t* wide, std::string& multi, UINT CP)
+int wide2multi(const wchar_t* wide, std::string& multi, UINT CP)
 {
 	auto sz = WideCharToMultiByte(CP, 0, wide, -1, nullptr, 0, 0, 0);
 	if (sz < 1) return 0;
