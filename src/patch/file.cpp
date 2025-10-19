@@ -43,7 +43,7 @@ struct HashMap : std::map<uint32_t,std::string>
 
 static HashMap g_hash_map;
 
-wchar_t* __cdecl new_CopyAnsiToWide(wchar_t* dst, const char* src) {
+inline wchar_t* __cdecl Re_CopyAnsiToWide(wchar_t* dst, const char* src) {
 	std::wstring wstr;
 	multi2wide(src, wstr, CP_ACP);
 	auto len = std::min(wstr.size(), 255u);
@@ -54,9 +54,9 @@ wchar_t* __cdecl new_CopyAnsiToWide(wchar_t* dst, const char* src) {
 		dst[len] = '\0';
 	return dst;
 }
-//DEF_HOOK(0x0052DB6C, new_CopyAnsiToWide, true, H_CopyAnsiToWide)
+//DEF_HOOK(0x0052DB6C, Re_CopyAnsiToWide, true, H_CopyAnsiToWide)
 
-char* __cdecl new_CopyWideToAnsi(char* dst, const wchar_t* src) {
+inline char* __cdecl Re_CopyWideToAnsi(char* dst, const wchar_t* src) {
 	std::string str;
 	wide2multi(src, str, CP_ACP);
 	auto len = std::min(str.size(), 255u);
@@ -67,7 +67,7 @@ char* __cdecl new_CopyWideToAnsi(char* dst, const wchar_t* src) {
 		dst[len] = '\0';
 	return dst;
 }
-//DEF_HOOK(0x0052DBA2, new_CopyWideToAnsi, true, H_CopyWideToAnsi)
+//DEF_HOOK(0x0052DBA2, Re_CopyWideToAnsi, true, H_CopyWideToAnsi)
 
 // 获取文件名和其对应的hash值
 uint32_t __stdcall handle_hash(uint32_t hash,const char* filename)
@@ -218,12 +218,14 @@ void patch_file()
 	write_op(0x0052F95C, patch_StrHash, OP_JMP);
 	write_op(0x00433F1A, patch_save_name_0, OP_JMP);
 	write_op(0x004130E3, patch_save_name_1, OP_JMP);
+	// 读取存档文件列表排序时需要
+	write_op(0x0046C9B3, Re_CopyWideToAnsi, OP_CALL);
 	// 读取存档文件名时转换为宽字符串
-	write_op(0x0046CA30, new_CopyAnsiToWide, OP_CALL);
-	write_op(0x0046CA58, new_CopyAnsiToWide, OP_CALL);
+	write_op(0x0046CA30, Re_CopyAnsiToWide, OP_CALL);
+	write_op(0x0046CA58, Re_CopyAnsiToWide, OP_CALL);
 	// 读取存档文件名时检查文件是否存在需要转换为多字节
-	write_op(0x00463E6D, new_CopyWideToAnsi, OP_CALL);
+	write_op(0x00463E6D, Re_CopyWideToAnsi, OP_CALL);
 	// 点击存档进行加载
-	write_op(0x004131A8, new_CopyWideToAnsi, OP_CALL);
+	write_op(0x004131A8, Re_CopyWideToAnsi, OP_CALL);
 	Re_CFileCache2::H_Open.hook();
 }

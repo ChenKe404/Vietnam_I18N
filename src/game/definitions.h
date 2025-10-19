@@ -30,7 +30,7 @@ T* RequestAllocate(int count, int a1) {
 	return (T*)DoRequestAllocate(sizeof(T) * count, a1);
 }
 
-static inline bool FileExistsW(const wchar_t* filename) {
+inline bool FileExistsW(const wchar_t* filename) {
 	_WIN32_FIND_DATAW data;
 	auto hf = FindFirstFileW(filename, &data);
 	if (hf == (HANDLE)-1)

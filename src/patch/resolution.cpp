@@ -27,7 +27,8 @@ New_CreateDevice(LPDIRECT3D9 pDx9,
 {
 	if(is_wide_screen())
 		H_ScreenWidth.hook();
-
+	pPresentsentationParameters->MultiSampleType = D3DMULTISAMPLE_8_SAMPLES;
+	pPresentsentationParameters->MultiSampleQuality = 1;
 	pPresentsentationParameters->Windowed = g_windowed;
 	H_CreateDevice->unhook();
 	return pDx9->CreateDevice(Adapter, DeviceType, hFocusWindow, BehaviorFlags, pPresentsentationParameters, pPresentturnedDeviceInterface);

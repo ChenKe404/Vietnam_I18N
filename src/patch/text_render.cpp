@@ -120,7 +120,10 @@ void patch_text_render()
 	Re_TextRender::H_Bind.hook();
 	Re_TextRender::H_GetCharWidthA.hook();
 	Re_TextRender::H_GetCharWidthW.hook();
-	Re_TextRender::H_DrawTextW_2.hook();
+	//Re_TextRender::H_DrawTextW_2.hook();
+
+	char cmd[2] = { OP_JZ,0x49 };	// 跳转目标地址0x004CA933
+	write_cmd(0x004CA8E8, cmd, 2);	// 使DrawTextW_2能按字符换行, 防止中文没有空格分隔单词时换行布局异常
 
 	write_op(0x00429658, patch_RequestAllocate01, OP_CALL);
 

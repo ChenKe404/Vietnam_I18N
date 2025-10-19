@@ -66,6 +66,9 @@ struct CTextRender
 
 	int16_t sub_4C95B2();
 
+	double DrawTitleA(char* a2, RECT* rc, int a4, int a5, BOOL a5a);
+	double DrawTitleW(const wchar_t* a2, RECT* rc, int a4, int a5, BOOL a5a);
+
 	double DrawTextW(
 		wchar_t* lpWstr,
 		RECT* rc, int nAlign,

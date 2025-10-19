@@ -106,8 +106,8 @@ BOOL Re_CSpriteRender::Read(
 		it.nY = c.y;
 		it.nWidth = c.width;
 		it.nHeight = c.height;
-		it.nXofs = 0;//c.xoffset;
-		it.nYofs = (-hdr.lineHeight) + c.yoffset;
+		it.nXofs = 0;
+		it.nYofs = -(hdr.lineHeight - hdr.padding[1] - hdr.padding[3]) + c.yoffset;
 		it.field_16 = 0;
 		//it.nOX = 0;
 		//it.nOY = 0;

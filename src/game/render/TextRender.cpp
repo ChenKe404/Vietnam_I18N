@@ -59,6 +59,16 @@ DEF_IMP(int16_t CTextRender::sub_4C95B2(
 ), 0x004C95B2)
 
 
+DEF_IMP(double CTextRender::DrawTitleA(
+	char* a2, RECT* rc, 
+	int a4, int a5, BOOL a5a
+), 0x004CBD88 );
+
+DEF_IMP(double CTextRender::DrawTitleW(
+	const wchar_t* a2, RECT* rc,
+	int a4, int a5, BOOL a5a
+), 0x004CB9D9);
+
 DEF_IMP(double CTextRender::DrawTextW(
 	wchar_t* lpWstr,
 	RECT* rc, int nAlign,
