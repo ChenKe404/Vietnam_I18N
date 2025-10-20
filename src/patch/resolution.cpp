@@ -21,17 +21,33 @@ New_CreateDevice(LPDIRECT3D9 pDx9,
 	D3DDEVTYPE				DeviceType,
 	HWND					hFocusWindow,
 	DWORD					BehaviorFlags,
-	D3DPRESENT_PARAMETERS* pPresentsentationParameters,
-	IDirect3DDevice9** pPresentturnedDeviceInterface
+	D3DPRESENT_PARAMETERS* pp,
+	IDirect3DDevice9** pdi
 )
 {
 	if(is_wide_screen())
 		H_ScreenWidth.hook();
-	pPresentsentationParameters->MultiSampleType = D3DMULTISAMPLE_8_SAMPLES;
-	pPresentsentationParameters->MultiSampleQuality = 1;
-	pPresentsentationParameters->Windowed = g_windowed;
+
+	D3DMULTISAMPLE_TYPE desiredMultiSample = D3DMULTISAMPLE_4_SAMPLES;
+	DWORD multiSampleQuality = 0;
+
+	// 检查适配器是否支持该多重采样类型
+	if (SUCCEEDED(pDx9->CheckDeviceMultiSampleType(
+		Adapter, DeviceType,
+		pp->BackBufferFormat,
+		pp->Windowed,
+		desiredMultiSample, &multiSampleQuality)))
+	{
+		//pp->SwapEffect = D3DSWAPEFFECT_DISCARD;
+		//pp->BackBufferFormat = D3DFMT_A8R8G8B8;
+		//pp->AutoDepthStencilFormat = D3DFMT_D24S8;  // 24位深度+8位模板
+		//pp->MultiSampleType = desiredMultiSample;
+		//pp->MultiSampleQuality = multiSampleQuality > 0 ? multiSampleQuality - 1 : 0;
+	}
+
+	pp->Windowed = g_windowed;
 	H_CreateDevice->unhook();
-	return pDx9->CreateDevice(Adapter, DeviceType, hFocusWindow, BehaviorFlags, pPresentsentationParameters, pPresentturnedDeviceInterface);
+	return pDx9->CreateDevice(Adapter, DeviceType, hFocusWindow, BehaviorFlags, pp, pdi);
 }
 
 IDirect3D9*

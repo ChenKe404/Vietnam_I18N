@@ -111,6 +111,43 @@ void* __cdecl patch_RequestAllocate01(int size, int a1)
 	return Fx(0x0052BB5A)(sizeof(Re_TextRender), a1);
 }
 
+NAKED_FUNC_NOINLINE
+void patch_DrawTitleW_0() {
+	__asm {
+		fnstsw  ax
+		test ah, 5
+		jnp short LOC_LOOP
+
+		mov eax, 0x004CBBC7	// 跳出循环
+		jmp eax
+	LOC_LOOP:
+		mov eax, 0x004CBB9C	// 继续循环
+		jmp eax
+	}
+}
+
+NAKED_FUNC_NOINLINE
+void patch_DrawTitleW_1() {
+	__asm {
+		jz LOC_CONTINUE		// bx==0时跳转
+
+		fld dword ptr[ebp + 0x8]
+		fcomp dword ptr[ebp - 0x24]
+		fnstsw ax
+		test ah, 5
+		jp LOC_CONTINUE		// fTextWidth >= fMaxWidth时跳转
+
+		cmp bx, 10		// bx==\n时跳转
+		jz LOC_CONTINUE
+
+		mov eax, 0x004CBBF0
+		jmp eax
+	LOC_CONTINUE:
+		mov eax, 0x004CBBFF
+		jmp eax
+	}
+}
+
 void patch_text_render()
 {
 	using namespace ck;
@@ -120,13 +157,18 @@ void patch_text_render()
 	Re_TextRender::H_Bind.hook();
 	Re_TextRender::H_GetCharWidthA.hook();
 	Re_TextRender::H_GetCharWidthW.hook();
-	//Re_TextRender::H_DrawTextW_2.hook();
+	Re_TextRender::H_DrawTextW_2.hook();
 
+	// 使DrawTextW_2能按字符换行, 防止中文没有空格分隔单词时换行布局异常
 	char cmd[2] = { OP_JZ,0x49 };	// 跳转目标地址0x004CA933
-	write_cmd(0x004CA8E8, cmd, 2);	// 使DrawTextW_2能按字符换行, 防止中文没有空格分隔单词时换行布局异常
+	write_cmd(0x004CA8E8, cmd, 2);
 
+	// 使DrawTitleW能按字符换行, 防止中文没有空格分隔单词时换行布局异常
+	write_op(0x004CBBF8, patch_DrawTitleW_0, OP_JMP);
+	write_op(0x004CBBE8, patch_DrawTitleW_1, OP_JMP);
+
+	// 是游戏创建Re_TextRender对象
 	write_op(0x00429658, patch_RequestAllocate01, OP_CALL);
-
 	write_op(0x004309EB, patch_RequestAllocate01, OP_CALL);
 	write_op(0x00430AE3, patch_RequestAllocate01, OP_CALL);
 	write_op(0x00430BDC, patch_RequestAllocate01, OP_CALL);
