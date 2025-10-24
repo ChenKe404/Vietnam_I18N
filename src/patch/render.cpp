@@ -57,16 +57,50 @@ static void custom_draw() {
 				secondary.push_back(&st);
 		}
 
+		RECT rc{ 150 * rh, 0, 0 };
+		rc.right = g_width - rc.left;
+		rc.bottom = g_height - 10 * rv;
+		g_sub_dwr.setRect(rc);
+		g_sub_dwr.setAlign(ck::FontDrawer::AL_HCENTER | ck::FontDrawer::AL_BOTTOM);
+
+		// 次要声音字幕
+		g_sub_dwr.begin();
+		{
+			static std::map<std::wstring, DWORD> map;
+			const DWORD now = GetTickCount();
+			for (auto& st : secondary)
+			{
+				if (!st->sub.fetch(st->progress, g_str))
+					continue;
+				for (auto& it : g_str)
+					map[*it] = now;	// 刷新时间
+			}
+			constexpr auto timeout = 2500;
+			// 按开始时间排序的
+			std::vector<std::pair<DWORD, const std::wstring*>> sorted;
+			auto iter = map.begin();
+			while (iter != map.end())
+			{
+				if ((now - iter->second) > timeout)	// 超时删除
+					iter = map.erase(iter);
+				else
+				{
+					sorted.push_back({ iter->second,&iter->first });
+					++iter;
+				}
+			}
+			// 按时间顺序排序
+			std::sort(sorted.begin(), sorted.end(), [](auto& a, auto& b) { return a.first < b.first; });
+			for (auto& it : sorted)
+			{
+				auto opacoity = 1 - float(now - it.first) / timeout;	// 在超时的时间内添加半透明过渡效果
+				g_sub_dwr.add(it.second, opacoity);
+			}
+		}
+
 		// 主要声音字幕
 		if (!primary.empty())
 		{
-			RECT rc{ 150 * rh, 0, 0 };
-			rc.right = g_width - rc.left;
-			rc.bottom = g_height - 10 * rv;
-
-			g_sub_dwr.setRect(rc);
-			g_sub_dwr.setAlign(ck::FontDrawer::AL_HCENTER | ck::FontDrawer::AL_BOTTOM);
-			g_sub_dwr.begin();
 			for (auto& st : primary)
 			{
 				if (!st->sub.fetch(st->progress, g_str))
@@ -74,11 +108,12 @@ static void custom_draw() {
 				for (auto& it : g_str)
 					g_sub_dwr.add(it, st->volume);
 			}
-			g_sub_dwr.end(FL::FL_BKG);
 		}
+		g_sub_dwr.end(FL::FL_BKG);
 
 
 		// 次要声音字幕
+		/*
 		{
 			static std::map<std::wstring, DWORD> map;
 			g_font_dwr.setFont(&g_font_12r);
@@ -119,6 +154,7 @@ static void custom_draw() {
 			}
 			g_sub_dwr.end(FL::FL_BKG | FL::FL_BKG_TOTAL);
 		}
+		*/
 	}
 	g_mtx_audio.unlock();
 

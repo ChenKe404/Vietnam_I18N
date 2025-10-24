@@ -5,14 +5,16 @@
 
 struct CWaveDataSourcePsfStream : public CWaveDataSource
 {
+	int field_10;
+	int nDataSize;
 	char* lpName;
 	int field_1C;
-	uint8_t field_20;
-	uint8_t field_21;
-	uint16_t field_22;
-	int field_24;
+	char nFlagChannel;
+	char field_21;
+	__int16 field_22;
+	BOOL bFlag;
 
-	virtual ~CWaveDataSourcePsfStream();
+	virtual ~CWaveDataSourcePsfStream() = 0;
 };
 
 #endif //!GAME_SOUND_DATASOURCE_PSFSTREAM_H

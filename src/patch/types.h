@@ -16,7 +16,7 @@ struct AudioState
 	bool primary = true;		// 是否是主要声音, 主要声音用大字幕, 次要声音用小字幕
 	bool looping = 0;
 	bool stop = false;
-	uint16_t volume = 100;		// 音量 0~100
+	float volume = 1;		// 音量 0~1
 
 	CSubtitle sub;
 

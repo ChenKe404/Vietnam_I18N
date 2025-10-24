@@ -5,7 +5,7 @@
 
 struct CWaveDecodeContext
 {
-	int nOriginRemain;
+	int nOriginSingleRemain;
 	FILE* file;
 	char* pOriginData;
 	float field_C;

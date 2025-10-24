@@ -7,8 +7,8 @@ struct CWaveDataDecoder
 	int* vft;
 	float field_4;
 	float field_8;
-	int field_C;
-	int field_10;
+	float field_C;
+	float field_10;
 	int field_14;
 	int field_18;
 

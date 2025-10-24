@@ -7,6 +7,7 @@
 #include <fstream>
 #include <game/audio/datasource/WaveDataSourcePsf.h>
 #include <game/audio/datasource/WaveDataSourceIMus.h>
+#include <game/global.h>
 #include "types.h"
 #include "global.h"
 
@@ -15,13 +16,13 @@ std::map<uint32_t, AudioState> g_audio_states;
 
 struct Re_CSoundPlayer : public CSoundPlayer
 {
-	int Bind(int a1, CAudioListener* a2, int a4)
-	{
+	int Bind(int a1, CAudioListener* a2, int a4) {
 		const auto pDS = this->sub2.pDS;
+
 		auto ret = H_Bind(this, a1, a2, a4);
 		if (!ret || nState != 2)
 			return ret;
-		
+
 		std::lock_guard<std::mutex> lck(g_mtx_audio);
 		static char name[256];
 		snprintf(name, 256, "%d", pDS->nID);
@@ -39,9 +40,18 @@ struct Re_CSoundPlayer : public CSoundPlayer
 			st.primary = false;
 
 		if (nEndCur > 0)	// PSF小文件
+		{
+			auto it = (CWaveDataSourcePsf*)pDS;
 			st.cur_end = nEndCur;
+		}
 		else  // PSF流文件: 获取估算的PSF流解码后的字节数
-			st.cur_end = pDS->GetOriginRemain(&ctx);
+		{
+			CWaveDecodeContext ctx = this->ctx;
+			ctx.nOriginSingleRemain = pDS->GetSize();
+			st.cur_end = pDS->GetPcmRemain(&ctx);
+			auto c = g_wave_decoder.ComputeOriginSize(&ctx, st.cur_end);
+			auto d = 0;
+		}
 
 		DSBCAPS caps;
 		memset(&caps, 9, sizeof(caps));
@@ -67,8 +77,16 @@ struct Re_CSoundPlayer : public CSoundPlayer
 		if (it != g_audio_states.end())
 		{
 			auto& st = it->second;
-			if (nEndCur > 0)	// 单文件可以直接全部放入缓冲区
-				st.cur += nLastCur - nLastCurOld;
+			// 音频数据可以直接全部放入缓冲区的;
+			// 音频数据最后一段可以全部放入缓冲区的;
+			if (nEndCur > 0)
+			{
+				if (nLastCur < nLastCurOld)	// 最后一块
+					st.cur += st.buffer_bytes - nLastCurOld + nLastCur;
+				else
+					st.cur += nLastCur - nLastCurOld;
+			}
+			// 流式播放, 缓冲区放不下所有数据
 			else
 			{
 				DWORD playCur = 0;

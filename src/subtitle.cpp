@@ -222,49 +222,35 @@ void CSubtitleDrawer::end(int flags)
 	{
 		const auto opacity = _strs[i].first;
 		const auto str = _strs[i].second;
-		//if(h > _line_height * 4)	// 最多显示4行, 粗略的, _line_height 比实际上的行高可能要大
-			//break;
 		max_opacity = std::max(max_opacity, opacity);
 		auto chrs = _dwr->cs(str->c_str());
 		auto box = _dwr->draw(chrs, true, _box.x, y, _box.w, _box.h, _opt);
 		list.emplace_back(std::make_pair(opacity, std::move(chrs)));
-
 		if(_opt.align & AL::AL_BOTTOM)
-			y -= box.h;
+			y -= box.h + 6;
 		else
-			y += box.h;
+			y += box.h + 6;
+
 		h += box.h;
 		if (flags & FL_BKG)
 		{
 			box.x -= 5;
 			box.w += 10;
+			box.y -= 2;
+			box.h += 4;
 			if (_opt.align & AL::AL_BOTTOM)
 			{
-				if (i == count - 1/* || h + box.h > _line_height * 4*/)	// 顶部行
-				{
-					box.y -= 5;
-					box.h += 5;
+				if (i == count - 1)	// 顶部行
 					box_total.y = box.y;
-				}
 				if (i == 0)	// 底部行
-				{
-					box.h += 5;
 					box_total.h = box.y + box.h;
-				}
 			}
 			else
 			{
-				if (i == 0/* || h + box.h > _line_height * 4*/)	// 顶部行
-				{
-					box.y -= 5;
-					box.h += 5;
+				if (i == 0)	// 顶部行
 					box_total.y = box.y;
-				}
 				if (i == count - 1)	// 底部行
-				{
-					box.h += 5;
 					box_total.h = box.y + box.h;
-				}
 			}
 
 			if (!(flags & FL_BKG_TOTAL))
@@ -289,9 +275,9 @@ void CSubtitleDrawer::end(int flags)
 		_dwr->setColor(ck::argb(round(it.first * 0xff), 0xff, 0xff, 0xff));
 		auto box = _dwr->draw(it.second, false, _box.x, y, _box.w, _box.h, _opt);
 		if (_opt.align & AL::AL_BOTTOM)
-			y -= box.h;
+			y -= box.h + 6;
 		else
-			y += box.h;
+			y += box.h + 6;
 	}
 
 	_dwr->endDraw();
