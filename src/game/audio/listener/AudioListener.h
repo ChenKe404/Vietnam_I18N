@@ -13,7 +13,7 @@
 
 struct CAudioListener
 {
-	IDirectSound3DBuffer* pDSB;
+	IDirectSoundBuffer* pDSB;
 	IDirectSound3DListener* pDS3DL;
 	int field_8;
 	int field_C;

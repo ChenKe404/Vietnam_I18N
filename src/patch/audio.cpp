@@ -4,7 +4,6 @@
 #include <game/audio/datasource/WaveDataSourcePsfStream.h>
 #include <hack/patch.h>
 #include <hack/hook.h>
-#include <fstream>
 #include <game/audio/datasource/WaveDataSourcePsf.h>
 #include <game/audio/datasource/WaveDataSourceIMus.h>
 #include <game/global.h>
@@ -24,8 +23,8 @@ struct Re_CSoundPlayer : public CSoundPlayer
 			return ret;
 
 		std::lock_guard<std::mutex> lck(g_mtx_audio);
-		static char name[256];
-		snprintf(name, 256, "%d", pDS->nID);
+		static char name[64];
+		snprintf(name, 64, "%d", pDS->nID);
 		auto it = g_subs_audio.find(name);
 		if (it == g_subs_audio.end())
 			return ret;
@@ -40,17 +39,12 @@ struct Re_CSoundPlayer : public CSoundPlayer
 			st.primary = false;
 
 		if (nEndCur > 0)	// PSF小文件
-		{
-			auto it = (CWaveDataSourcePsf*)pDS;
 			st.cur_end = nEndCur;
-		}
 		else  // PSF流文件: 获取估算的PSF流解码后的字节数
 		{
 			CWaveDecodeContext ctx = this->ctx;
 			ctx.nOriginSingleRemain = pDS->GetSize();
-			st.cur_end = pDS->GetPcmRemain(&ctx);
-			auto c = g_wave_decoder.ComputeOriginSize(&ctx, st.cur_end);
-			auto d = 0;
+			st.cur_end = pDS->GetPcmRemain(&ctx);	// 获取psf大文件或psf流的PCM数据大小
 		}
 
 		DSBCAPS caps;
@@ -138,13 +132,43 @@ struct Re_CSoundPlayer : public CSoundPlayer
 	DEF_HOOKMEM(0x00521AC5, &Re_CSoundPlayer::Sotp, false, H_Sotp)
 };
 
-
-void SetVolume(CSoundPlayer*that, double vol,double max_vol) 
-{
+void SetVolume(CSoundPlayer*that, double vol,double max_vol) {
 	g_mtx_audio.lock();
 	auto it = g_audio_states.find(that->sub2.pDS->nID);
 	if (it != g_audio_states.end())
-		it->second.volume = 1 / max_vol * vol;
+	{
+		auto attenuation = that->sub4.fVolume;	// 音量衰减
+		attenuation = attenuation * 1.9 - 0.9;	// 声音可识别距离缩短为原来的10%
+		if (attenuation < 0)
+			attenuation = 0;
+		
+		/*
+		float attenuation = 1;
+		auto b3d = that->pDSB3D;
+		auto lis = that->pListener;
+		auto l3d = lis ? lis->pDS3DL : nullptr;
+		if (b3d && l3d)
+		{
+			D3DVECTOR sp, lp;
+			if (SUCCEEDED(b3d->GetPosition(&sp)) && SUCCEEDED(l3d->GetPosition(&lp)))
+			{
+				float dx = sp.x - lp.x, dy = sp.y - lp.y, dz = sp.z - lp.z;
+				const auto dis = sqrt(dx * dx + dy * dy + dz * dz);
+				DS3DBUFFER ds3d;
+				ds3d.dwSize = sizeof(DS3DBUFFER);
+				b3d->GetAllParameters(&ds3d);
+				const auto minDis = ds3d.flMinDistance, maxDis = ds3d.flMaxDistance;
+
+				if (dis >= maxDis)
+					attenuation = 0;
+				else if (dis > minDis)
+					attenuation = 1.0f - ((dis - minDis) / (maxDis - minDis));	// 线性衰减
+			}
+		}
+		*/
+
+		it->second.volume = 1 / max_vol * vol * attenuation;
+	}
 	g_mtx_audio.unlock();
 }
 
