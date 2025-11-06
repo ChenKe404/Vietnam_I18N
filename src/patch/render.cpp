@@ -43,18 +43,18 @@ static void custom_draw() {
 		g_font_dwr.setFont(&g_font_12r);
 
 		static std::vector<AudioState*> primary;
-		static std::vector<AudioState*> secondary;
+		static std::vector<AudioState*> gradually;
 		primary.clear();
-		secondary.clear();
+		gradually.clear();
 		for (auto& it : g_audio_states)
 		{
 			auto& st = it.second;
 			if (st.stop || st.volume < 0.05)
 				continue;
-			if (st.primary)
-				primary.push_back(&st);
+			if (st.gradually)
+				gradually.push_back(&st);
 			else
-				secondary.push_back(&st);
+				primary.push_back(&st);
 		}
 
 		RECT rc{ 150 * rh, 0, 0 };
@@ -63,12 +63,12 @@ static void custom_draw() {
 		g_sub_dwr.setRect(rc);
 		g_sub_dwr.setAlign(ck::FontDrawer::AL_HCENTER | ck::FontDrawer::AL_BOTTOM);
 
-		// ´ÎÒªÉùÒô×ÖÄ»
+		// ½¥±äÉùÒô×ÖÄ»
 		g_sub_dwr.begin();
 		{
 			static std::map<std::wstring, DWORD> map;
 			const DWORD now = GetTickCount();
-			for (auto& st : secondary)
+			for (auto& st : gradually)
 			{
 				if (!st->sub.fetch(st->progress, g_str))
 					continue;

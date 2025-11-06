@@ -1,6 +1,8 @@
 #ifndef MY_SUBTITLE_H
 #define MY_SUBTITLE_H
 
+#include <set>
+
 namespace ck
 {
 namespace bio
@@ -30,9 +32,12 @@ public:
 	bool load(const uint8_t* buf, size_t size);
 	void clear();
 	bool fetch(double progress, std::vector<std::wstring*>& out);
+	// 判断是否存在指定标签
+	bool tag(const std::string& tag) const;
 	// 获取字幕属性
 	std::string prop(const std::string& key) const;
 private:
+	std::set<std::string> tags;
 	std::map<std::string, std::string> props;
 	std::vector<std::pair<range, std::wstring>> d;
 	template<class Rd>

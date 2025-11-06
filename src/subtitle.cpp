@@ -116,6 +116,15 @@ static inline void load(CSubtitle& that, Rd& _rd)
 		else if (lead == '@')	//  Ù–‘
 		{
 			line.erase(0, 1);
+			trim(line);
+			if (line.empty())
+				continue;
+			that.tags.insert(std::move(line));
+		}
+		/*
+		else if (lead == '@')	//  Ù–‘
+		{
+			line.erase(0, 1);
 			auto s = split(line, ":");
 			if (s.size() != 2)
 				continue;
@@ -125,6 +134,7 @@ static inline void load(CSubtitle& that, Rd& _rd)
 				continue;
 			that.props[k] = v;
 		}
+		*/
 	}
 	fesetround(old_mode);
 }
@@ -162,6 +172,10 @@ bool CSubtitle::fetch(double progress, std::vector<std::wstring*>& out)
 			out.push_back(&it.second);
 	}
 	return !out.empty();
+}
+
+bool CSubtitle::tag(const std::string& tag) const {
+	return tags.find(tag) != tags.end();
 }
 
 std::string CSubtitle::prop(const std::string& key) const

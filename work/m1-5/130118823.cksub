@@ -1,0 +1,19 @@
+# Good.
+% 0.000000 : 3.466736
+> 很好
+
+# When ordering a soldier to move, you can also specify which direction he should face.
+% 3.851351 : 29.688150
+> 当命令一个士兵移动时, 你也可以指定他应该面对的方向
+
+# Also notice that the soldier will advance in whatever stance he is currently in.
+% 31.361746 : 55.395010
+> 同时可以注意到士兵会以他当前的姿态前进
+
+# An example would be that if you order a soldier to join on you and he is lying prone,
+% 58.352391 : 83.544699
+> 举个例子, 如果你命令一个趴着的士兵加入你
+
+# he will crawl to the position you ordered him to advance to.
+% 84.059252 : 100.000000
+> 他就会匍匐前进来到你的位置

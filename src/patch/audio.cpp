@@ -35,8 +35,7 @@ struct Re_CSoundPlayer : public CSoundPlayer
 		st.id = pDS->nID;
 		st.looping = sub2.nFlag & 1;
 		st.sub.load(dat.get(), dat.size());
-		if (equalnc(st.sub.prop("secondary").c_str(), "true"))
-			st.primary = false;
+		st.gradually = st.sub.tag("gradually");
 
 		if (nEndCur > 0)	// PSFĞ¡ÎÄ¼ş
 			st.cur_end = nEndCur;

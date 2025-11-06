@@ -13,7 +13,7 @@ struct AudioState
 	uint32_t buffer_bytes = 1;	// 缓冲区字节数
 
 	float progress = 0;
-	bool primary = true;		// 是否是主要声音, 主要声音用大字幕, 次要声音用小字幕
+	bool gradually = false;		// 是否渐变消失
 	bool looping = 0;
 	bool stop = false;
 	float volume = 1;		// 音量 0~1
