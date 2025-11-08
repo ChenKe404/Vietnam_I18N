@@ -40,6 +40,9 @@
 # debug information files
 *.dwo
 
+# video
+*.mp4
+
 .vs
 build
 out

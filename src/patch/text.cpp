@@ -57,6 +57,36 @@ int patch_wsprintf(wchar_t* buffer, const wchar_t* fmt, const wchar_t* a, const 
 	return swprintf(buffer, L"%s %s", a, b);
 }
 
+int patch_wsprintf_1(wchar_t* buffer, const wchar_t* fmt, const char* a, const wchar_t* b) {
+	auto name = g_text.u8(a, a);
+	std::wstring wstr;
+	u8_to_wide(name, wstr);
+	return swprintf(buffer, L"%s : %s", wstr.c_str(), b);
+}
+
+int patch_wsprintf_2(wchar_t* buffer, const wchar_t* fmt, const char* a) {
+	auto name = g_text.u8(a);
+	if(!name) return swprintf(buffer, fmt, a);
+
+	std::wstring _fmt(fmt),wstr;
+	u8_to_wide(name, wstr);
+	const auto len = _fmt.size();
+	for (auto i = 0u;i < len;++i)
+	{
+		if (i > 0 && _fmt[i] == 'S' && _fmt[i - 1] == '%')	// %S -> %s
+			_fmt[i] = 's';
+	}
+	return swprintf(buffer, _fmt.c_str(), wstr.c_str());
+}
+
+wchar_t* patch_CopyAnsiToWide(wchar_t* dst, const char* src) {
+	auto name = g_text.u8(src, src);
+	std::wstring wstr;
+	u8_to_wide(name, wstr);
+	wcscpy(dst, wstr.c_str());
+	return dst;
+}
+
 void patch_text()
 {
 	using namespace ck;
@@ -81,6 +111,14 @@ void patch_text()
 	// 7
 	write_op(0x0046D5C4, fp, OP_CALL);
 	write_op(0x0046D5CB, wcscpy, OP_CALL);
+	// 8
+	write_op(0x0048AE64, patch_wsprintf_1, OP_CALL);	// 暗杀奖励角色名
+	// 9
+	write_op(0x00465DA0, patch_CopyAnsiToWide, OP_CALL);
+	// 10
+	write_op(0x0044E32C, patch_wsprintf_2, OP_CALL);
+	// 11
+	write_op(0x0043CEFC, patch_wsprintf_2, OP_CALL);
 }
 
 int multi2wide(const char* multi, std::wstring& wide, UINT CP)
