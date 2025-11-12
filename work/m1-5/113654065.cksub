@@ -1,7 +1,7 @@
-# Alert, alert, the base is under attack!
+# Notice: Alert, alert, the base is under attack!
 % 0.000000 : 48.323471
-> 警报, 警报, 基地遭到攻击!
+> 通知: 警报, 警报, 基地遭到攻击!
 
-# I say again, the base is under attack!
+# Notice: I say again, the base is under attack!
 % 48.825533 : 100.000000
-> 重复一遍, 基地遭到攻击!
+> 通知: 重复一遍, 基地遭到攻击!

@@ -12,7 +12,7 @@ extern std::map<uint32_t, AudioState> g_audio_states;
 extern std::map<uint32_t, BinkState> g_bink_states;
 CFontDrawer g_font_dwr;
 CSubtitleDrawer g_sub_dwr;
-CFont g_font_12r;
+CFont g_font_sub;
 
 struct Re_CRenderDevice : public CRenderDevice
 {
@@ -21,9 +21,10 @@ struct Re_CRenderDevice : public CRenderDevice
 		if (ret)
 		{
 			g_sub_dwr.attach(&g_font_dwr);
+			const bool small_size = g_width <= 1024;
 
-			auto dat = g_zip_loc.read("font12r.ckf");
-			if (dat) g_font_12r.load(dat.get(), dat.size(), this->dev);
+			auto dat = g_zip_loc.read(small_size ? "font_sub_s.ckf" : "font_sub_l.ckf");
+			if (dat) g_font_sub.load(dat.get(), dat.size(), this->dev);
 		}
 		return ret;
 	}
@@ -40,7 +41,7 @@ static void custom_draw() {
 	// audio
 	g_mtx_audio.lock();
 	{
-		g_font_dwr.setFont(&g_font_12r);
+		g_font_dwr.setFont(&g_font_sub);
 
 		static std::vector<AudioState*> primary;
 		static std::vector<AudioState*> gradually;

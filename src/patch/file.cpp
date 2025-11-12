@@ -3,6 +3,7 @@
 #include "game/definitions.h"
 #include "game/FileCache2.h"
 
+/*
 struct HashMap : std::map<uint32_t,std::string>
 {
 	HashMap()
@@ -20,7 +21,7 @@ struct HashMap : std::map<uint32_t,std::string>
 			auto v = line.substr(pos + 1);
 			trim(k);
 			trim(v);
-			auto hash = (uint32_t)std::strtol(k.c_str(), &end, 16);
+			auto hash = std::strtoul(k.c_str(), &end, 16);
 			(*this)[hash] = v;
 		}
 	}
@@ -42,6 +43,7 @@ struct HashMap : std::map<uint32_t,std::string>
 };
 
 static HashMap g_hash_map;
+*/
 
 inline wchar_t* __cdecl Re_CopyAnsiToWide(wchar_t* dst, const char* src) {
 	std::wstring wstr;
@@ -69,6 +71,7 @@ inline char* __cdecl Re_CopyWideToAnsi(char* dst, const wchar_t* src) {
 }
 //DEF_HOOK(0x0052DBA2, Re_CopyWideToAnsi, true, H_CopyWideToAnsi)
 
+/*
 // 获取文件名和其对应的hash值
 uint32_t __stdcall handle_hash(uint32_t hash,const char* filename)
 {
@@ -102,6 +105,7 @@ int patch_StrHash()
 		jmp ecx
 	}
 }
+*/
 
 inline FILE* load_file(const std::string& filename) {
 	auto path = g_loc_dir + filename;
@@ -215,7 +219,7 @@ void patch_save_name_1() {
 void patch_file()
 {
 	using namespace ck;
-	write_op(0x0052F95C, patch_StrHash, OP_JMP);
+	//write_op(0x0052F95C, patch_StrHash, OP_JMP);
 	write_op(0x00433F1A, patch_save_name_0, OP_JMP);
 	write_op(0x004130E3, patch_save_name_1, OP_JMP);
 	// 读取存档文件列表排序时需要

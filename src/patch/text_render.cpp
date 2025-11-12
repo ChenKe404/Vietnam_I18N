@@ -100,7 +100,10 @@ struct Re_TextRender : public CTextRender
 		char* a9, int bDraw, int a11
 	)
 	{
-		return H_DrawTextW_2(this, lpWstr, rc, nAlign, a5, a6, a7, rcText, a9, bDraw, a11);
+		auto ret = H_DrawTextW_2(this, lpWstr, rc, nAlign, a5, a6, a7, rcText, a9, bDraw, a11);
+		if (rcText)
+			rcText->right += 2;	// 有些许宽度误差, 防止最后一个字在不该换行时换行
+		return ret;
 	}
 	DEF_HOOKMEM(0x004CA6E6, &Re_TextRender::DrawTextW_2, false, H_DrawTextW_2);
 };

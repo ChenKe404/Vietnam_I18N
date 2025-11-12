@@ -25,7 +25,7 @@ extern int g_height;
 extern CFont g_font_s;
 extern CFont g_font_m;
 extern CFont g_font_l;
-extern CFont g_font_12r;
+extern CFont g_font_sub;
 extern CFontDrawer g_font_dwr;
 extern ck::Text g_text;
 extern ck::zipo g_zip_loc;

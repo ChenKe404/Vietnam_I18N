@@ -194,9 +194,11 @@ bool CFont::load(IDirect3DDevice9* dev)
 	if (size < 128)
 		size = 128;
 	else if (size < 256)
-		size = 256;
+		size = 128;
 	else
 		size = FTC::estimate(_fnt, 2, 128, 2048);
+	if (size == 256)	// 不能用256, 如果用256尺寸的字体纹理, 游戏不知道会做什么, 导致字体绘制会出现问题
+		size = 512;
 	_pageSize = size;
 
 	ck::FontTexture ft;
@@ -206,10 +208,12 @@ bool CFont::load(IDirect3DDevice9* dev)
 
 	clear();
 
+	int num = 0;
 	_pages.reserve(ft.pages().size());
 	for (auto& it : ft.pages())
 	{
 		_pages.push_back((IDirect3DTexture9*)it);
+		++num;
 	}
 
 	const double fsize = (double)size;

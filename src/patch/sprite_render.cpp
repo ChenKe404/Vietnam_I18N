@@ -1,6 +1,7 @@
 #include "sprite_render.h"
 #include <game/global.h>
 #include <game/definitions.h>
+#include <hack/patch.h>
 #include "font.h"
 
 CFont g_font_s;
@@ -35,46 +36,43 @@ BOOL Re_CSpriteRender::Read(
 		return true;
 	};
 
+	LPCSTR oldName = nullptr;
+	// 当大分辨率时, 游戏原始代码该使用font_l_hi的地方使用的却是font_m_hi, 
+	// 这里做个判断, 让它使用font_l_hi, 方便我后续逻辑
+	if (g_srdr_font_m && equal(lpName, "font_m_hi.img")) {
+		oldName = lpName;
+		lpName = "font_l_hi.img";
+	}
+
+	const bool small_size = g_width < 1024 || g_height < 768;
+	const bool large_size = g_width >= 1920 && g_height >= 960;
+
 	_fnt = nullptr;
 	const char* name = nullptr;
-	if (equal(lpName, "font_s.img"))
+	if (equal(lpName, "font_s.img") || equal(lpName, "font_s_hi.img"))
 	{
-		name = "font_s";
+		name = small_size ? "font_s_lo" : "font_s";
+		name = large_size ? "font_m" : name;
 		_fnt = &g_font_s;
 		g_srdr_font_s = this;
 	}
-	else if (equal(lpName, "font_s_hi.img"))
+	else if (equal(lpName, "font_m.img") || equal(lpName, "font_m_hi.img"))
 	{
-		name = "font_s_hi";
-		_fnt = &g_font_s;
-		g_srdr_font_s = this;
-	}
-
-	else if (equal(lpName, "font_m.img"))
-	{
-		name = "font_m";
+		name = small_size ? "font_s" : "font_m";
+		name = large_size ? "font_l" : name;
 		_fnt = &g_font_m;
 		g_srdr_font_m = this;
 	}
-	else if (equal(lpName, "font_m_hi.img"))
+	else if (equal(lpName, "font_l.img") || equal(lpName, "font_l_hi.img"))
 	{
-		name = "font_m_hi";
-		_fnt = &g_font_m;
-		g_srdr_font_m = this;
+		name = small_size ? "font_m" : "font_l";
+		name = large_size ? "font_l_hi" : name;
+		_fnt = &g_font_l;
+		g_srdr_font_l = this;
 	}
 
-	else if (equal(lpName, "font_l.img"))
-	{
-		name = "font_l";
-		_fnt = &g_font_l;
-		g_srdr_font_l = this;
-	}
-	else if (equal(lpName, "font_l_hi.img"))
-	{
-		name = "font_l_hi";
-		_fnt = &g_font_l;
-		g_srdr_font_l = this;
-	}
+	if (oldName)
+		lpName = oldName;
 
 	if (!_fnt || !name)
 		return H_Read(this, lpName, nFalg, a4, a5, a6);
@@ -113,10 +111,15 @@ BOOL Re_CSpriteRender::Read(
 		//it.nOY = 0;
 
 		// 纹理坐标
-		pRects[i].left = XtoU(it.nX);
-		pRects[i].top = YtoV(it.nY);
-		pRects[i].right = XtoU(it.nWidth + it.nX);
-		pRects[i].bottom = YtoV(it.nHeight + it.nY);
+		//pRects[i].left = XtoU(it.nX);
+		//pRects[i].top = YtoV(it.nY);
+		//pRects[i].right = XtoU(it.nWidth + it.nX);
+		//pRects[i].bottom = YtoV(it.nHeight + it.nY);
+
+		pRects[i].left = (double)it.nX / pageSize;
+		pRects[i].top = (double)it.nY / pageSize;
+		pRects[i].right = (double)(it.nWidth + it.nX) / pageSize;
+		pRects[i].bottom = (double)(it.nHeight + it.nY) / pageSize;
 	}
 
 	pPages = RequestAllocate<CTexturePage*>(count_page, 40);
@@ -132,6 +135,7 @@ BOOL Re_CSpriteRender::Read(
 
 void patch_sprite_render()
 {
+	using namespace ck;
 	//Re_CTexturePage::H_CreateTexture.rehook();
 	Re_CSpriteRender::H_Read.hook();
 }
