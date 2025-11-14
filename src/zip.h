@@ -39,6 +39,7 @@ namespace ck
 		zipo(zipo&&) noexcept;
 		~zipo();
 		bool is_open() const;
+		bool exists(const char* path) const;
 		data read(const char* path);
 		bool read(const char* path, std::ofstream& ofs);
 		bool read(const char* path, const char* filename);

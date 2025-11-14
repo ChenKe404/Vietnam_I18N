@@ -15,11 +15,11 @@
 #include <cktext/text.h>
 #include "font.h"
 #include "zip.h"
+#include "common.hpp"
 
 extern std::string g_module_dir;    // 麦模块目录
 extern std::string g_res_dir;       // 资源目录
 extern std::string g_loc_dir;       // 本地语言资源目录
-extern bool g_windowed;
 extern int g_width;
 extern int g_height;
 extern CFont g_font_s;
@@ -29,30 +29,18 @@ extern CFont g_font_sub;
 extern CFontDrawer g_font_dwr;
 extern ck::Text g_text;
 extern ck::zipo g_zip_loc;
+extern HINSTANCE g_hInstance;
+extern bool g_english;
+extern struct {
+    bool windowed = false;
+    bool sub_movie = true; // 过场动画字幕
+    bool sub_audio = true; // 语音字幕
+    bool dxvk = false;
+    int msaa = 0;
+    std::string loc = "en-ue";
+} g_cfg;
 
 using Box = ck::FontDrawer::Box;
-
-constexpr auto REG_SETTINGS = "SOFTWARE\\Sci Games\\Conflict Vietnam\\Device Settings";
-
-inline bool equal(const char* a, const char* b) {
-    return strcmp(a, b) == 0;
-}
-
-inline bool equal(const wchar_t* a, const wchar_t* b) {
-    return lstrcmpW(a, b) == 0;
-}
-
-inline bool equalnc(const char* a, const char* b) {
-    return _stricmp(a, b) == 0;
-}
-
-template<class C>
-inline void trim(std::basic_string<C>& s) {
-    while (!s.empty() && s.back() == ' ')
-        s.pop_back();
-    while (!s.empty() && s.front() == ' ')
-        s.erase(0, 1);
-}
 
 inline bool is_wide_screen() {
     auto v1 = int(((float)g_width / g_height) * 10) / 10.f;
@@ -60,12 +48,6 @@ inline bool is_wide_screen() {
     return v1 > v2;
 }
 
-int multi2wide(const char* multi, std::wstring& wide, UINT CP);
-
-int wide2multi(const wchar_t* wide, std::string& multi, UINT CP);
-
-int u8_to_wide(const char* u8str, std::wstring& out);
-
-int wide_to_u8(const wchar_t* wide, std::string& out);
+extern void load_config();
 
 #endif //!PCH_H

@@ -47,7 +47,7 @@ static HashMap g_hash_map;
 
 inline wchar_t* __cdecl Re_CopyAnsiToWide(wchar_t* dst, const char* src) {
 	std::wstring wstr;
-	multi2wide(src, wstr, CP_ACP);
+	multi_to_wide(src, wstr, CP_ACP);
 	auto len = std::min(wstr.size(), 255u);
 	wcsncpy(dst, wstr.c_str(), len);
 	if (len == 255)
@@ -60,7 +60,7 @@ inline wchar_t* __cdecl Re_CopyAnsiToWide(wchar_t* dst, const char* src) {
 
 inline char* __cdecl Re_CopyWideToAnsi(char* dst, const wchar_t* src) {
 	std::string str;
-	wide2multi(src, str, CP_ACP);
+	wide_to_multi(src, str, CP_ACP);
 	auto len = std::min(str.size(), 255u);
 	strncpy(dst, str.c_str(), len);
 	if (len == 255)
@@ -190,7 +190,7 @@ wchar_t* __stdcall new_save_name_0(wchar_t* buffer) {
 // 保存游戏时创建文件句柄
 FILE* __stdcall new_save_name_1(wchar_t* filename) {
 	std::string ansi;
-	wide2multi(filename, ansi, CP_ACP);
+	wide_to_multi(filename, ansi, CP_ACP);
 	ansi.append(".sav");
 	return fopen_h(ansi.c_str(), "wb");
 }

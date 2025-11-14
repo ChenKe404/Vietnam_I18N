@@ -109,6 +109,10 @@ bool CFont::load(const uint8_t* buf, size_t size, IDirect3DDevice9* dev)
 	return load(dev);
 }
 
+bool CFont::valid() const {
+	return _fnt.valid();
+}
+
 const ck::Font::Header& CFont::header() const
 {
 	return _fnt.header();

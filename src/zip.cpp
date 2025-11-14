@@ -66,6 +66,15 @@ namespace ck
 		return d != nullptr;
 	}
 
+	bool zipo::exists(const char* path) const
+	{
+		if (!d) {
+			std::cerr << "Zip not open!" << std::endl;
+			return false;
+		}
+		return unzLocateFile(unzFile(d), path, true) == UNZ_OK;
+	}
+
 	static bool open_target(unzFile uf, const char* path, const char* password, unz_file_info& out_info)
 	{
 		if (unzLocateFile(uf, path, true) != UNZ_OK) {

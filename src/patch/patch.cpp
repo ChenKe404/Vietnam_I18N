@@ -23,32 +23,46 @@ extern void patch_render();
 
 void patch()
 {
-	std::vector<std::string> ls;
-	g_zip_loc.enumerate("subs_audio", ls);
-	for (auto& it : ls)
-	{
-		auto name = it.substr(0, it.rfind('.'));
-		g_subs_audio[name] = "subs_audio/" + it;
-	}
-
-	g_zip_loc.enumerate("subs_bink", ls);
-	for (auto& it : ls)
-	{
-		auto name = it.substr(0, it.rfind('.'));
-		std::transform(name.begin(), name.end(), name.begin(), ::tolower);
-		g_subs_bink[name] = "subs_bink/" + it;
-	}
-
 	H_available_resolution.hook();
 
-	patch_file();
 	patch_resolution();
 	patch_dialog();
-	patch_test();
-	patch_text_render();
-	patch_sprite_render();
-	patch_text();
-	patch_bink();
-	patch_audio();
-	patch_render();
+	//patch_test();
+	if (!g_english)
+	{
+		patch_file();
+		patch_text();
+		patch_text_render();
+		patch_sprite_render();
+		patch_render();
+		patch_bink();
+		patch_audio();
+	}
+}
+
+void OnStart() {
+	if (g_english)
+		return;
+
+	std::vector<std::string> ls;
+	if (g_cfg.sub_audio)
+	{
+		g_zip_loc.enumerate("subs_audio", ls);
+		for (auto& it : ls)
+		{
+			auto name = it.substr(0, it.rfind('.'));
+			g_subs_audio[name] = "subs_audio/" + it;
+		}
+	}
+
+	if (g_cfg.sub_movie)
+	{
+		g_zip_loc.enumerate("subs_bink", ls);
+		for (auto& it : ls)
+		{
+			auto name = it.substr(0, it.rfind('.'));
+			std::transform(name.begin(), name.end(), name.begin(), ::tolower);
+			g_subs_bink[name] = "subs_bink/" + it;
+		}
+	}
 }

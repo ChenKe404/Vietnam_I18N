@@ -18,6 +18,7 @@ public:
 
 	bool open(const char* filename,IDirect3DDevice9*dev);
 	bool load(const uint8_t* buf,size_t size,IDirect3DDevice9*dev);
+	bool valid() const;
 	const ck::Font::Header& header() const;
 	void clear();
 	uint32_t pageSize() const;

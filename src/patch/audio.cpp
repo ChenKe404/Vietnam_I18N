@@ -19,7 +19,7 @@ struct Re_CSoundPlayer : public CSoundPlayer
 		const auto pDS = this->sub2.pDS;
 
 		auto ret = H_Bind(this, a1, a2, a4);
-		if (!ret || nState != 2)
+		if (!g_cfg.sub_audio || !ret || nState != 2)
 			return ret;
 
 		std::lock_guard<std::mutex> lck(g_mtx_audio);
@@ -63,7 +63,8 @@ struct Re_CSoundPlayer : public CSoundPlayer
 		const auto iBlockOld = iBlock;
 		const auto nLastCurOld = nLastCur;
 		const auto ret = H_Frame(this, a2, a3);
-		if (!pDS) return ret;
+		if (!pDS)
+			return ret;
 
 		g_mtx_audio.lock();
 		auto it = g_audio_states.find(pDS->nID);

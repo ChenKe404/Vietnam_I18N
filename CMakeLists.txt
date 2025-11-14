@@ -39,6 +39,11 @@ add_subdirectory(3rd/hack)
 
 include(cmake/minizip.cmake)
 
+add_definitions(
+    -DAUTHOR_URL="https://space.bilibili.com/269891505?spm_id_from=333.1007.0.0"
+    -DCODE_URL="https://github.com/ChenKe404/Vietnam_I18N"
+)
+
 file(GLOB_RECURSE SOURCE
     src/*.h src/*.hpp src/*.cpp
 )
@@ -73,5 +78,5 @@ target_compile_definitions(DLL PRIVATE
 file(GLOB_RECURSE SOURCE
     exe/*.h exe/*.cpp
 )
-add_executable(EXE ${SOURCE})
+add_executable(EXE ${SOURCE} "src/resource.cpp")
 set_target_properties(EXE PROPERTIES OUTPUT_NAME "Vietnam++")

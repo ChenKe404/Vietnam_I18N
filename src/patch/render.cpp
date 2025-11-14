@@ -38,9 +38,13 @@ static void custom_draw() {
 	const auto rv = g_height / 480.0f;
 	using FL = CSubtitleDrawer::Flag;
 
+	if (!g_font_sub.valid())
+		return;
+
 	// audio
-	g_mtx_audio.lock();
+	if (g_cfg.sub_audio)
 	{
+		std::lock_guard<std::mutex> lock(g_mtx_audio);
 		g_font_dwr.setFont(&g_font_sub);
 
 		static std::vector<AudioState*> primary;
@@ -157,12 +161,12 @@ static void custom_draw() {
 		}
 		*/
 	}
-	g_mtx_audio.unlock();
 
 
 	// bink
-	g_mtx_bink.lock();
+	if(g_cfg.sub_movie)
 	{
+		std::lock_guard<std::mutex> lock(g_mtx_bink);
 		g_font_dwr.setFont(&g_font_m);
 
 		RECT rc = {
@@ -184,7 +188,6 @@ static void custom_draw() {
 		}
 		g_sub_dwr.end(FL::FL_BKG);
 	}
-	g_mtx_bink.unlock();
 }
 
 HRESULT __stdcall Re_EndScene(IDirect3DDevice9* dev) {

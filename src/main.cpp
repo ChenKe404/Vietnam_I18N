@@ -1,6 +1,7 @@
 #include <time.h>
 #include <algorithm>
 #include <minidumpapiset.h>
+#include <game/Reg.h>
 #pragma comment(lib, "dbghelp.lib")
 
 extern "C" {
@@ -10,11 +11,14 @@ extern "C" {
 std::string g_module_dir;
 std::string g_res_dir;
 std::string g_loc_dir;
-bool g_windowed = true;
 int g_width = 800;
 int g_height = 600;
 ck::zipo g_zip;
 ck::zipo g_zip_loc;
+bool g_english = true;
+HINSTANCE g_hInstance;
+
+decltype(g_cfg) g_cfg;
 
 static LONG WINAPI _UnhandledExceptionFilter_(PEXCEPTION_POINTERS pExceptionInfo)
 {
@@ -56,8 +60,34 @@ static LONG WINAPI _UnhandledExceptionFilter_(PEXCEPTION_POINTERS pExceptionInfo
     return EXCEPTION_EXECUTE_HANDLER;
 }
 
-
 extern void patch();
+extern bool init_resource();
+
+void load_config() {
+    CReg reg;
+    if (!OpenGameReg(reg))
+        return;
+    int value = 0;
+    reg.read_value("Windowed", value);
+    g_cfg.windowed = value;
+    reg.read_value("DXVK", value);
+    g_cfg.dxvk = value;
+    reg.read_value("MovieSubtitle", value);
+    g_cfg.sub_movie = value;
+    reg.read_value("AudioSubtitle", value);
+    g_cfg.sub_audio = value;
+    char tmp[12];
+    auto ret = reg.read_data("Language", tmp, 12);
+    tmp[11] = 0;
+    if(ret && strlen(tmp) > 0)
+        g_cfg.loc = tmp;
+    else  // 读取系统语言
+    {
+        auto loc = system_local();
+        std::transform(loc.begin(), loc.end(), loc.begin(), ::tolower);
+        g_cfg.loc = std::move(loc);
+    }
+}
 
 void get_module_dir()
 {
@@ -73,10 +103,8 @@ void get_module_dir()
         g_module_dir.push_back('/');
 
     g_res_dir = g_module_dir + "i18n/";
-    g_loc_dir = g_module_dir + "i18n/zh-cn/";
 }
 
-HINSTANCE hInstance;
 extern "C" BOOL WINAPI DllMain(
     HINSTANCE hinstDLL,
     DWORD fdwReason,
@@ -85,18 +113,21 @@ extern "C" BOOL WINAPI DllMain(
     switch (fdwReason) {
     case DLL_PROCESS_ATTACH:
     {
-        hInstance = hinstDLL;
+        g_hInstance = hinstDLL;
+        load_config();
         get_module_dir();
 
-        auto path = g_loc_dir + "loc.zip";
-        g_zip_loc = ck::zip_open(path.c_str());
-        if (!g_zip_loc.is_open())
-            return FALSE;
-
-        auto dat = g_zip_loc.read("text.ckt");
-        if (!dat) return FALSE;
-        g_text.load(dat.get(), dat.size());
-
+        g_english = equalnc(g_cfg.loc.c_str(), "en-us");
+        g_loc_dir = g_res_dir + g_cfg.loc + "/";
+        // 非英语时加载资源, 资源加载失败则可选从英语启动
+        if (!g_english && !init_resource())
+        {
+            if (!confirm("Some resources cannot be loaded, do you want continue play this game in english?"))
+                exit(1);
+            g_cfg.loc = "en-us";
+            g_english = true;
+            g_loc_dir = g_res_dir + g_cfg.loc + "/";
+        }
         SetUnhandledExceptionFilter(_UnhandledExceptionFilter_);
         patch();
     }

@@ -19,5 +19,11 @@ struct CReg
 	int field_C;
 	int field_10;
 };
+
+constexpr auto GAME_REG_SETTINGS = "SOFTWARE\\Sci Games\\Conflict Vietnam\\Device Settings";
+inline bool OpenGameReg(CReg& reg) {
+	return reg.open(HKEY_LOCAL_MACHINE, GAME_REG_SETTINGS);
+}
+
 #endif //! GAME_REG_H
 

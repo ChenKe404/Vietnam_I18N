@@ -45,7 +45,7 @@ New_CreateDevice(LPDIRECT3D9 pDx9,
 		//pp->MultiSampleQuality = multiSampleQuality > 0 ? multiSampleQuality - 1 : 0;
 	}
 
-	pp->Windowed = g_windowed;
+	pp->Windowed = g_cfg.windowed;
 	H_CreateDevice->unhook();
 	return pDx9->CreateDevice(Adapter, DeviceType, hFocusWindow, BehaviorFlags, pp, pdi);
 }
