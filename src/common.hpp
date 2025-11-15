@@ -2,7 +2,14 @@
 #define CK_COMMON_HPP
 
 #include <string>
+#define NOMINMAX
 #include <windows.h>
+
+template<typename T>
+inline void fix_in_range(T& v, T min, T max) {
+    if (v < min) v = min;
+    if (v > max) v = max;
+}
 
 inline bool equal(const char* a, const char* b) {
     return strcmp(a, b) == 0;
@@ -89,6 +96,18 @@ inline int u8_to_wide(const char* u8str, std::wstring& out) {
 
 inline int wide_to_u8(const wchar_t* wide, std::string& out) {
 	return wide_to_multi(wide, out, CP_UTF8);
+}
+
+inline int u8_to_ansi(const char* u8, std::string& out) {
+    std::wstring wstr;
+    u8_to_wide(u8, wstr);
+    return wide_to_multi(wstr.c_str(), out, GetACP());
+}
+
+inline int ansi_to_u8(const char* ansi, std::string& out) {
+    std::wstring wstr;
+    u8_to_wide(ansi, wstr);
+    return wide_to_multi(wstr.c_str(), out, CP_UTF8);
 }
 
 // 枚举目录子项

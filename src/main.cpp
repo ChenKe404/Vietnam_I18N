@@ -70,12 +70,21 @@ void load_config() {
     int value = 0;
     reg.read_value("Windowed", value);
     g_cfg.windowed = value;
-    reg.read_value("DXVK", value);
-    g_cfg.dxvk = value;
     reg.read_value("MovieSubtitle", value);
     g_cfg.sub_movie = value;
     reg.read_value("AudioSubtitle", value);
     g_cfg.sub_audio = value;
+    reg.read_value("DXVK", value);
+    g_cfg.dxvk = value;
+    reg.read_value("LockFPS", value);
+    g_cfg.lock_fps = value;
+    reg.read_value("SMAALevel", value);
+    g_cfg.smaa_level = value;
+    fix_in_range(g_cfg.smaa_level, 0, 4);
+    reg.read_value("SMAAType", value);
+    g_cfg.smaa_type = value;
+    fix_in_range(g_cfg.smaa_type, 0, 2);
+
     char tmp[12];
     auto ret = reg.read_data("Language", tmp, 12);
     tmp[11] = 0;
@@ -122,7 +131,7 @@ extern "C" BOOL WINAPI DllMain(
         // 非英语时加载资源, 资源加载失败则可选从英语启动
         if (!g_english && !init_resource())
         {
-            if (!confirm("Some resources cannot be loaded, do you want continue play this game in english?"))
+            if (!confirm_tr("Some resources cannot be loaded, do you want continue play this game in english?"))
                 exit(1);
             g_cfg.loc = "en-us";
             g_english = true;

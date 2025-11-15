@@ -12,10 +12,26 @@ void on_init_dlg_setting(HWND hDlg);
 void on_dlg_setting_ok(HWND hDlg);
 void on_restore_default(HWND hDlg);
 
+WPARAM __stdcall patch_proc_start(HWND, UINT, WPARAM, LPARAM);
+DEF_HOOK(0x0041B918, patch_proc_start, false, H_patch_proc_start)
+WPARAM __stdcall patch_proc_start(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
+	auto ret = H_patch_proc_start(hDlg, msg, wParam, lParam);
+	if (msg == WM_INITDIALOG) 
+	{
+		auto item = GetDlgItem(hDlg, 1042);
+		if (item)
+		{
+			auto path = g_loc_dir + "startup.bmp";
+			auto bmp = (HBITMAP)LoadImageA(NULL, path.c_str(), IMAGE_BITMAP, 0, 0, LR_LOADFROMFILE);
+			if (bmp) SendMessage(item, STM_SETIMAGE, (WPARAM)IMAGE_BITMAP, (LPARAM)bmp);
+		}
+	}
+	return ret;
+}
+
 WPARAM __stdcall patch_proc_settings(HWND, UINT, WPARAM, HWND);
 DEF_HOOK(0x0041B858, patch_proc_settings, false, H_patch_proc_settings)
-WPARAM __stdcall patch_proc_settings(HWND hDlg, UINT msg, WPARAM wParam, HWND hCtrl)
-{
+WPARAM __stdcall patch_proc_settings(HWND hDlg, UINT msg, WPARAM wParam, HWND hCtrl) {
 	const auto id = GetDlgCtrlID(hCtrl);
 	const auto ret = H_patch_proc_settings(hDlg, msg, wParam, hCtrl);
 	if (msg == WM_INITDIALOG && hDlg)
@@ -43,7 +59,6 @@ WPARAM __stdcall patch_proc_settings(HWND hDlg, UINT msg, WPARAM wParam, HWND hC
 		g_width = g_sel_width;
 		g_height = g_sel_height;
 		on_dlg_setting_ok(hDlg);
-		return S_FALSE;
 	}
 	break;
 	}
@@ -272,6 +287,7 @@ void patch_dialog()
 		}
 	}
 
+	H_patch_proc_start.hook();
 	H_patch_proc_settings.hook();
 	Re_StartWndClass::H_InitGameDialog.hook();
 	StartWndClass::H_patch_on_resolution.hook();
@@ -290,19 +306,21 @@ void patch_dialog()
 	write_op(0x0041A5E7, patch_send_message_2, OP_JMP);
 }
 
+#define RID constexpr int
 // 原有控件ID
-constexpr int IDC_OK = 1;
-constexpr int IDC_CANCEL = 2;
-constexpr int IDC_WINDOWED = 1025;
-constexpr int IDC_LANGUAGE = 1074;
+RID IDC_BTN_OK = 1;
+RID IDC_BTN_CANCEL = 2;
+RID IDC_CHK_WINDOWED = 1025;
+RID IDC_COB_LANGUAGE = 1074;
 // 新控件ID
-constexpr int IDC_SUB_MOVIE = 1075;	// 过场动画字幕	
-constexpr int IDC_SUB_AUDIO = 1076;	// 音频字幕
-constexpr int IDC_DXVK = 1077;	// 是否启用DXVK
-constexpr int IDC_MSAA = 1078;	// 抗锯齿
-constexpr int IDC_COB_MSAA = 1079;	// 抗锯齿下拉框
-constexpr int IDC_AUTHOR = 1080;	// "作者"超链接
-constexpr int IDC_CODE = 1081;	// "代码"超链接
+RID IDC_CHK_MOVIE_SUB = 1075;	// 过场动画字幕	
+RID IDC_CHK_AUDIO_SUB = 1076;	// 音频字幕
+RID IDC_CHK_DXVK = 1077;	// 是否启用DXVK
+RID IDC_CHK_FPS = 1078;		// 锁60帧
+RID IDC_COB_SMAA_TYPE = 1079;
+RID IDC_COB_SMAA_LEVEL = 1080;
+RID IDC_STC_AUTHOR = 1081;	// "作者"超链接
+RID IDC_STC_CODE = 1082;	// "代码"超链接
 
 inline void MapDialogBox(HWND hwnd, Box& box) {
 	RECT rc{ box.x,box.y,box.x + box.w,box.y + box.h };
@@ -325,29 +343,22 @@ inline bool IsChecked(HWND hwnd) {
 
 INT_PTR CALLBACK proc_item(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam);
 inline void SetProc(HWND hwnd, WNDPROC proc) {
-	auto oldProc = (WNDPROC)SetWindowLongPtr(hwnd, GWLP_WNDPROC, (LONG_PTR)proc);
-	SetWindowLongPtr(hwnd, GWLP_USERDATA, (LONG_PTR)oldProc);
+	auto oldProc = (WNDPROC)GetWindowLongPtr(hwnd, GWLP_WNDPROC);
+	if (oldProc != proc) {
+		SetWindowLongPtr(hwnd, GWLP_WNDPROC, (LONG_PTR)proc);
+		SetWindowLongPtr(hwnd, GWLP_USERDATA, (LONG_PTR)oldProc);
+	}
 }
 
 inline HWND CreateControl(
 	HWND hDlg, 
-	const wchar_t* classname, const wchar_t* text,
+	const char* classname, const char* text,
 	int id, int style, 
 	Box box
 ) {
 	MapDialogBox(hDlg, box);
 	auto hf = SendMessageA(hDlg, WM_GETFONT, 0, 0);
-	std::wstring wide;
-	std::string ansi;
-	wide_to_multi(text, ansi, GetACP());
-	auto trs = g_text.u8(ansi.c_str());
-	if (trs)
-	{
-		u8_to_wide(trs, wide);
-		text = wide.c_str();
-	}
-
-	auto item = CreateWindowExW(
+	auto item = CreateWindowExA(
 		0, classname, text,
 		WS_VISIBLE | WS_CHILD | style,
 		box.x, box.y,
@@ -359,7 +370,37 @@ inline HWND CreateControl(
 	);
 	if (item) {
 		SendMessageA(item, WM_SETFONT, hf, 0);
+		auto trs = tr_ui(text);
+		if (trs) {
+			std::wstring wide;
+			u8_to_wide(trs, wide);
+			SetWindowTextW(item, wide.c_str());
+		}
 		SetProc(item, (WNDPROC)proc_item);
+	}
+	return item;
+}
+inline HWND CreateStatic(HWND hDlg, const char* text, const Box& box) {
+	return CreateControl(hDlg, "STATIC", text, 0, 0, box);
+}
+inline HWND CreateCheckBox(HWND hDlg, int id, const char* text, const Box& box) {
+	return CreateControl(hDlg, "BUTTON", text, id, BS_CHECKBOX | BS_AUTOCHECKBOX, box);
+}
+inline HWND CreateComboBox(HWND hDlg, int id, const std::vector<const char*>& arr, const Box& box) {
+	auto item = CreateControl(hDlg, "COMBOBOX", "", id, CBN_DROPDOWN, box);
+	if (item) {
+		std::wstring wstr;
+		for (auto it : arr) {
+			auto trs = tr_ui(it);
+			if(!trs)
+				SendMessageA(item, CB_ADDSTRING, 0, (LPARAM)it);
+			else
+			{
+				u8_to_wide(trs, wstr);
+				SendMessageW(item, CB_ADDSTRING, 0, (LPARAM)wstr.c_str());
+			}
+		}
+		SendMessageA(item, CB_SETCURSEL, 0, 0);
 	}
 	return item;
 }
@@ -388,20 +429,21 @@ void on_init_dlg_setting(HWND hDlg) {
 		auto hb = rc.right - rc.left - crc.right + crc.left;	// 左右水平边框宽度
 		auto vb = rc.bottom - rc.top - crc.bottom + crc.top;	// 上下垂直边框宽度
 
-		RECT rc1{ 0,0,252,215 };
+		RECT rc1{ 0,0,252,251 };
 		MapDialogRect(hDlg, &rc1);
 		rc.right = rc.left + rc1.right - rc1.left + hb;
 		rc.bottom = rc.top + rc1.bottom - rc1.top + vb;
 	}
 	MoveWindow(hDlg, rc.left, rc.top, rc.right - rc.left, rc.bottom - rc.top, true);
 
-	item = GetDlgItem(hDlg, IDC_OK);
-	if (item) MoveDlgItem(hDlg, item, { 132,192,50,14 });
-
-	item = GetDlgItem(hDlg, IDC_CANCEL);
-	if (item) MoveDlgItem(hDlg, item, { 192,192,50,14 });
-
-	item = GetDlgItem(hDlg, IDC_WINDOWED);
+	// 确定
+	item = GetDlgItem(hDlg, IDC_BTN_OK);
+	if (item) MoveDlgItem(hDlg, item, { 135,229,50,14 });
+	// 取消
+	item = GetDlgItem(hDlg, IDC_BTN_CANCEL);
+	if (item) MoveDlgItem(hDlg, item, { 195,229,50,14 });
+	// 窗口化
+	item = GetDlgItem(hDlg, IDC_CHK_WINDOWED);
 	if (item)
 	{
 		char tmp[256];
@@ -409,20 +451,22 @@ void on_init_dlg_setting(HWND hDlg) {
 		GetWindowTextA(item, tmp, 256);
 		if (tmp)
 		{
-			auto trs = g_text.u8(tmp, tmp);
+			auto trs = tr_ui(tmp);
+			if (!trs) trs = tmp;
 			std::wstring wstr;
 			u8_to_wide(trs, wstr);
 			SetWindowTextW(item, wstr.c_str());
 		}
 
-		MoveDlgItem(hDlg, item, { 132,134,110,10 });
+		MoveDlgItem(hDlg, item, { 145,134,96,10 });
 		ShowWindow(item, SW_SHOW);
 	}
 
-	item = GetDlgItem(hDlg, IDC_LANGUAGE);
+	// 语言
+	item = GetDlgItem(hDlg, IDC_COB_LANGUAGE);
 	if (item) {
 		SetProc(item, (WNDPROC)proc_item);
-		MoveDlgItem(hDlg, item, { 7,132,110,60 });
+		MoveDlgItem(hDlg, item, { 7,132,119,60 });
 		ShowWindow(item, SW_SHOW);
 
 		auto desc = local_desc(L"en-us");
@@ -458,61 +502,64 @@ void on_init_dlg_setting(HWND hDlg) {
 		}
 	}
 
-	item = CreateControl(hDlg, L"BUTTON", L"DXVK", IDC_DXVK, BS_CHECKBOX | BS_AUTOCHECKBOX, { 132,152,69,8 });
-	SetCheck(item, g_cfg.dxvk);
-	item = CreateControl(hDlg, L"BUTTON", L"Movie Subtitle", IDC_SUB_MOVIE, BS_CHECKBOX | BS_AUTOCHECKBOX, { 7,152,115,8 });
+	// 过场动画字幕
+	item = CreateCheckBox(hDlg, IDC_CHK_MOVIE_SUB, "Movie Subtitle", { 117,155,81,10 });
 	SetCheck(item, g_cfg.sub_movie);
-	item = CreateControl(hDlg, L"BUTTON", L"Audio Subtitle", IDC_SUB_AUDIO, BS_CHECKBOX | BS_AUTOCHECKBOX, { 7,167,115,8 });
+	// 语音字幕
+	item = CreateCheckBox(hDlg, IDC_CHK_AUDIO_SUB, "Audio Subtitle", { 117,172,81,10 });
 	SetCheck(item, g_cfg.sub_audio);
+	// DXVK
+	item = CreateCheckBox(hDlg, IDC_CHK_DXVK, "DXVK", { 117,190,81,10 });
+	SetCheck(item, g_cfg.dxvk);
+	// 锁帧
+	item = CreateCheckBox(hDlg, IDC_CHK_FPS, "Lock FPS 60", { 117,207,81,10 });
+	SetCheck(item, g_cfg.lock_fps);
 
+	// 作者
 	wchar_t tmp[256];
-	item = CreateControl(hDlg, L"STATIC", L"Author", IDC_AUTHOR, SS_NOTIFY, { 12,195,28,9 });
+	item = CreateControl(hDlg, "STATIC", "Author", IDC_STC_AUTHOR, SS_NOTIFY, { 11,232,43,10 });
 	if (item) {
 		GetWindowTextW(item, tmp, 256);
 		stc_author.text = tmp;
 	}
-	item = CreateControl(hDlg, L"STATIC", L"Code", IDC_CODE, SS_NOTIFY, { 67,195,28,9 });
+	// 代码
+	item = CreateControl(hDlg, "STATIC", "Code", IDC_STC_CODE, SS_NOTIFY, { 61,232,43,10 });
 	if (item) {
 		GetWindowTextW(item, tmp, 256);
 		stc_code.text = tmp;
 	}
-
-	item = CreateControl(hDlg, L"STATIC", L"MSAA", IDC_MSAA, 0, { 132,167,28,9 });
-	if(item) EnableWindow(item, g_cfg.dxvk);
-	item = CreateControl(hDlg, L"COMBOBOX", L"", IDC_COB_MSAA, CBN_DROPDOWN, { 167,164,75,60 });
+	// SMAA 组
+	CreateControl(hDlg, "BUTTON", "SMAA", 0, BS_GROUPBOX, { 8,153,89,72 });
+	CreateStatic(hDlg, "Level:", { 13,165,78,10 });
+	CreateStatic(hDlg, "Type:", { 13,195,78,10 });
+	// SMAA 等级
+	std::vector<const char*> arr{ "Close", "Low", "Medium", "High", "Ultra" };
+	item = CreateComboBox(hDlg, IDC_COB_SMAA_LEVEL, arr, { 13,176,78,60 });
 	if (item) {
-		EnableWindow(item, g_cfg.dxvk);
-		SendMessageA(item, CB_ADDSTRING, 0, (LPARAM)"--");
-		SendMessageA(item, CB_ADDSTRING, 0, (LPARAM)"2x");
-		SendMessageA(item, CB_ADDSTRING, 0, (LPARAM)"4x");
-		SendMessageA(item, CB_ADDSTRING, 0, (LPARAM)"8x");
-		g_cfg.msaa = std::max(0, g_cfg.msaa);
-		g_cfg.msaa = std::min(3, g_cfg.msaa);
-		SendMessageA(item, CB_SETCURSEL, g_cfg.msaa, 0);
+		fix_in_range(g_cfg.smaa_level, 0, 4);
+		SendMessageA(item, CB_SETCURSEL, g_cfg.smaa_level, 0);
+	}
+	// SMAA 类型
+	arr = { "Color", "Depth", "Luma" };
+	item = CreateComboBox(hDlg, IDC_COB_SMAA_TYPE, arr, { 13,207,78,60 });
+	if (item) {
+		fix_in_range(g_cfg.smaa_type, 0, 2);
+		SendMessageA(item, CB_SETCURSEL, g_cfg.smaa_type, 0);
+		EnableWindow(item, g_cfg.smaa_level != 0);
 	}
 }
 
 INT_PTR CALLBACK proc_item(HWND item, UINT msg, WPARAM wParam, LPARAM lParam) {
 	const int id = GetDlgCtrlID(item);
-	const auto parent = GetParent(item);
+	const auto hDlg = GetParent(item);
 	const auto oldProc = (WNDPROC)GetWindowLongPtr(item, GWLP_USERDATA);
 
 	switch (msg)
 	{
-	case WM_LBUTTONUP:
-		if (id == IDC_DXVK)
-		{
-			auto ret = CallWindowProc(oldProc, item, msg, wParam, lParam);
-			const auto checked = IsChecked(item);
-			EnableWindow(GetDlgItem(parent, IDC_MSAA), checked);
-			EnableWindow(GetDlgItem(parent, IDC_COB_MSAA), checked);
-			return ret;
-		}
-		break;
 	case WM_LBUTTONDOWN:
-		if (id == IDC_AUTHOR)
+		if (id == IDC_STC_AUTHOR)
 			ShellExecute(NULL, "open", AUTHOR_URL, NULL, NULL, SW_SHOWNORMAL);
-		else if (id == IDC_CODE)
+		else if (id == IDC_STC_CODE)
 			ShellExecute(NULL, "open", CODE_URL, NULL, NULL, SW_SHOWNORMAL);
 		break;
 	case WM_MOUSELEAVE:
@@ -521,9 +568,9 @@ INT_PTR CALLBACK proc_item(HWND item, UINT msg, WPARAM wParam, LPARAM lParam) {
 			it.hover = false;
 			SetWindowTextW(item, it.text.c_str());
 		};
-		if (id == IDC_AUTHOR)
+		if (id == IDC_STC_AUTHOR)
 			handle(stc_author);
-		else if (id == IDC_CODE)
+		else if (id == IDC_STC_CODE)
 			handle(stc_code);
 	}
 	break;
@@ -547,10 +594,26 @@ INT_PTR CALLBACK proc_item(HWND item, UINT msg, WPARAM wParam, LPARAM lParam) {
 			}
 		};
 
-		if (id == IDC_AUTHOR)
+		if (id == IDC_STC_AUTHOR)
 			handle(stc_author);
-		else if (id == IDC_CODE)
+		else if (id == IDC_STC_CODE)
 			handle(stc_code);
+	}
+	break;
+	case WM_COMMAND:
+	{
+		switch (HIWORD(wParam))
+		{
+		case CBN_SELCHANGE:
+		{
+			if (id == IDC_COB_SMAA_LEVEL) {
+				auto idx = SendMessageA(item, CB_GETCURSEL, 0, 0);
+				if (idx < 0) idx = 0;
+				EnableWindow(GetDlgItem(hDlg, IDC_COB_SMAA_TYPE), idx > 0);
+			}
+		}
+		break;
+		}
 	}
 	break;
 	}
@@ -558,9 +621,9 @@ INT_PTR CALLBACK proc_item(HWND item, UINT msg, WPARAM wParam, LPARAM lParam) {
 }
 
 void on_restore_default(HWND hDlg) {
-	auto item = GetDlgItem(hDlg, IDC_WINDOWED);
+	auto item = GetDlgItem(hDlg, IDC_CHK_WINDOWED);
 	if (item) ShowWindow(item, SW_SHOW);
-	item = GetDlgItem(hDlg, IDC_LANGUAGE);
+	item = GetDlgItem(hDlg, IDC_COB_LANGUAGE);
 	if (item) ShowWindow(item, SW_SHOW);
 }
 
@@ -571,35 +634,47 @@ void on_dlg_setting_ok(HWND hDlg) {
 	reg.set_value("ResWidth", g_width);
 	reg.set_value("ResHeight", g_height);
 
-	auto item = GetDlgItem(hDlg, IDC_WINDOWED);
+	auto item = GetDlgItem(hDlg, IDC_CHK_WINDOWED);
 	if (item) reg.set_value("Windowed", IsChecked(item));
-	item = GetDlgItem(hDlg, IDC_DXVK);
-	if (item) reg.set_value("DXVK", IsChecked(item));
-	item = GetDlgItem(hDlg, IDC_SUB_MOVIE);
+	item = GetDlgItem(hDlg, IDC_CHK_MOVIE_SUB);
 	if (item) reg.set_value("MovieSubtitle", IsChecked(item));
-	item = GetDlgItem(hDlg, IDC_SUB_AUDIO);
+	item = GetDlgItem(hDlg, IDC_CHK_AUDIO_SUB);
 	if (item) reg.set_value("AudioSubtitle", IsChecked(item));
-	item = GetDlgItem(hDlg, IDC_LANGUAGE);
-	if (item)
-	{
+	item = GetDlgItem(hDlg, IDC_CHK_FPS);
+	if (item) reg.set_value("LockFPS", IsChecked(item));
+
+	item = GetDlgItem(hDlg, IDC_COB_SMAA_LEVEL);
+	if (item) {
+		auto idx = SendMessageA(item, CB_GETCURSEL, 0, 0);
+		if (idx < 0) idx = 0;
+		reg.set_value("SMAALevel", idx);
+	}
+
+	item = GetDlgItem(hDlg, IDC_COB_SMAA_TYPE);
+	if (item) {
+		auto idx = SendMessageA(item, CB_GETCURSEL, 0, 0);
+		if (idx < 0) idx = 0;
+		reg.set_value("SMAAType", idx);
+	}
+	
+	item = GetDlgItem(hDlg, IDC_CHK_DXVK);
+	if (item) {
+		bool dxvk = IsChecked(item);
+		reg.set_value("DXVK", dxvk);
+		if (g_cfg.dxvk != dxvk)
+			info_tr("The \"DXVK\" option has been changed, please restart game to activate it.", hDlg);
+	}
+
+	item = GetDlgItem(hDlg, IDC_COB_LANGUAGE);
+	if (item) {
 		auto idx = SendMessage(item, CB_GETCURSEL, 0, 0);
 		if (idx < 0) idx = 0;
 		auto loc = (const char*)SendMessageA(item, CB_GETITEMDATA, idx, 0);
 		if (loc)
 		{
 			reg.set_data("Language", (void*)loc, strlen(loc));
-			const char* tip = "Current language has been changed, please restart game to activate the language.";
-			auto trs = g_text.u8(tip);
-			if (!trs)
-				info(tip, hDlg);
-			else
-			{
-				std::wstring wstr;
-				u8_to_wide(trs,wstr);
-				std::string str;
-				wide_to_multi(wstr.c_str(), str);
-				info(str, hDlg);
-			}
+			if (!equalnc(loc, g_cfg.loc.c_str()))
+				info_tr("The language has been changed, please restart game to activate it.", hDlg);
 		}
 	}
 

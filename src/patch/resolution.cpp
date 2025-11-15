@@ -1,6 +1,7 @@
 #include <d3d9.h>
 #include <hack/patch.h>
 #include <hack/hook.h>
+#include "../smaa/SMAA.h"
 
 ck::HookItPtr H_Direct3DCreate9;
 ck::HookItPtr H_CreateDevice;
@@ -28,23 +29,6 @@ New_CreateDevice(LPDIRECT3D9 pDx9,
 	if(is_wide_screen())
 		H_ScreenWidth.hook();
 
-	D3DMULTISAMPLE_TYPE desiredMultiSample = D3DMULTISAMPLE_4_SAMPLES;
-	DWORD multiSampleQuality = 0;
-
-	// 检查适配器是否支持该多重采样类型
-	if (SUCCEEDED(pDx9->CheckDeviceMultiSampleType(
-		Adapter, DeviceType,
-		pp->BackBufferFormat,
-		pp->Windowed,
-		desiredMultiSample, &multiSampleQuality)))
-	{
-		//pp->SwapEffect = D3DSWAPEFFECT_DISCARD;
-		//pp->BackBufferFormat = D3DFMT_A8R8G8B8;
-		//pp->AutoDepthStencilFormat = D3DFMT_D24S8;  // 24位深度+8位模板
-		//pp->MultiSampleType = desiredMultiSample;
-		//pp->MultiSampleQuality = multiSampleQuality > 0 ? multiSampleQuality - 1 : 0;
-	}
-
 	pp->Windowed = g_cfg.windowed;
 	H_CreateDevice->unhook();
 	return pDx9->CreateDevice(Adapter, DeviceType, hFocusWindow, BehaviorFlags, pp, pdi);
@@ -54,8 +38,24 @@ IDirect3D9*
 WINAPI
 New_Direct3DCreate9(UINT SDKVersion)
 {
+	using func_t = IDirect3D9 * (WINAPI*)(UINT);
 	H_Direct3DCreate9->unhook();
-	IDirect3D9* pD3D = Direct3DCreate9(SDKVersion);
+
+	IDirect3D9* pD3D = nullptr;
+	if (g_cfg.dxvk)
+	{
+		auto hDll = LoadLibraryA("d3d9_dxvk.dll");
+		if (!hDll)
+			warning_tr("The \"d3d9_dxvk.dll\" cannot be found, using \"d3d9.dll\" now.");
+		else {
+			auto func = (func_t)GetProcAddress(hDll, "Direct3DCreate9");
+			pD3D = func ? func(SDKVersion) : nullptr;
+		}
+	}
+
+	if (!pD3D)
+		pD3D = Direct3DCreate9(SDKVersion);
+
 	if (!pD3D) H_Direct3DCreate9->hook();
 	else
 	{

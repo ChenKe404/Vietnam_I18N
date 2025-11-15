@@ -36,8 +36,10 @@ extern struct {
     bool sub_movie = true; // 过场动画字幕
     bool sub_audio = true; // 语音字幕
     bool dxvk = false;
-    int msaa = 0;
-    std::string loc = "en-ue";
+    bool lock_fps = true;
+    int smaa_level = 0;
+    int smaa_type = 2;
+    std::string loc = "en-us";
 } g_cfg;
 
 using Box = ck::FontDrawer::Box;
@@ -49,5 +51,43 @@ inline bool is_wide_screen() {
 }
 
 extern void load_config();
+
+inline const char* tr_ui(const char* src) {
+    auto grp = g_text.get("ui");
+    return grp ? grp->u8(src) : nullptr;
+}
+
+inline bool message_tr(decltype(info) fx, const std::string& text, HWND parent = 0, const std::string& title = "Info") {
+    const char* _title = title.c_str(), * _text = text.c_str();
+    std::string s_title, s_text;
+    auto trs = tr_ui(_title);
+    if (trs) {
+        u8_to_ansi(trs, s_title);
+        _title = s_title.c_str();
+    }
+    trs = tr_ui(_text);
+    if (trs) {
+        u8_to_ansi(trs, s_text);
+        _text = s_text.c_str();
+    }
+    return fx(_text, parent, _title);
+}
+
+inline bool info_tr(const std::string& text, HWND parent = 0, const std::string& title = "Info") {
+    return message_tr(info, text, parent, title);
+}
+
+inline bool warning_tr(const std::string& text, HWND parent = 0, const std::string& title = "Warning") {
+    return message_tr(warning, text, parent, title);
+}
+
+inline bool error_tr(const std::string& text, HWND parent = 0, const std::string& title = "Error") {
+    return message_tr(error, text, parent, title);
+}
+
+inline bool confirm_tr(const std::string& text, HWND parent = 0, const std::string& title = "Confirm") {
+    return message_tr(confirm, text, parent, title);
+}
+
 
 #endif //!PCH_H

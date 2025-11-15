@@ -5,6 +5,7 @@
 #include "game/render/TextRender.h"
 #include "game/render/RenderDevice.h"
 #include "subtitle.h"
+#include "../smaa/SMAA.h"
 
 extern std::mutex g_mtx_audio;
 extern std::mutex g_mtx_bink;
@@ -13,6 +14,7 @@ extern std::map<uint32_t, BinkState> g_bink_states;
 CFontDrawer g_font_dwr;
 CSubtitleDrawer g_sub_dwr;
 CFont g_font_sub;
+SMAA* smaa = nullptr;
 
 struct Re_CRenderDevice : public CRenderDevice
 {
@@ -30,6 +32,75 @@ struct Re_CRenderDevice : public CRenderDevice
 	}
 	DEF_HOOKMEM(0x004D0B45, &Re_CRenderDevice::CreateDevice, false, H_CreateDevice);
 };
+
+static inline HRESULT StretchSurface(IDirect3DDevice9* dev, IDirect3DSurface9* src, IDirect3DSurface9* dst) {
+	D3DSURFACE_DESC desc;
+	src->GetDesc(&desc);
+	RECT rc{ 0, 0,desc.Width, desc.Height };
+	dst->GetDesc(&desc);
+	rc.right = std::min((UINT)rc.right, desc.Width);
+	rc.bottom = std::min((UINT)rc.bottom, desc.Height);
+	return dev->StretchRect(src, &rc, dst, &rc, D3DTEXF_POINT);
+}
+
+IDirect3DTexture9* tex_color = nullptr;
+IDirect3DTexture9* tex_depth = nullptr;
+IDirect3DSurface9* sur_color = nullptr;
+IDirect3DSurface9* sur_depth = nullptr;
+static void smaa_draw(IDirect3DDevice9* dev) {
+	if (g_cfg.smaa_level < 1)
+		return;
+	IDirect3DSurface9* final_sur_color = nullptr, *final_sur_depth = nullptr;
+	dev->GetBackBuffer(0, 0, D3DBACKBUFFER_TYPE_MONO, &final_sur_color);
+	dev->GetDepthStencilSurface(&final_sur_depth);
+	if (!smaa && final_sur_color) {
+		D3DSURFACE_DESC desc;
+
+		// 深度/模版缓冲, 只有depth类型smaa需要
+		if (g_cfg.smaa_type == 1)
+		{
+			final_sur_depth->GetDesc(&desc);
+			if (!tex_depth && FAILED(dev->CreateTexture(desc.Width, desc.Height, 1, D3DUSAGE_RENDERTARGET, D3DFMT_R32F, D3DPOOL_DEFAULT, &tex_depth, nullptr))) {
+				g_cfg.smaa_level = 0;
+				DXTRACE_MSG("Failed to create depth buffer texture!");
+				return;
+			}
+			if (!sur_depth && FAILED(tex_depth->GetSurfaceLevel(0, &sur_depth))) {
+				g_cfg.smaa_level = 0;
+				DXTRACE_MSG("Failed to get surface from depth buffer texture!");
+				return;
+			}
+		}
+
+		final_sur_color->GetDesc(&desc);
+		// 颜色缓冲, 每种smaa类型都需要
+		if (!tex_color && FAILED(dev->CreateTexture(desc.Width, desc.Height, 1, D3DUSAGE_RENDERTARGET, D3DFMT_A8R8G8B8, D3DPOOL_DEFAULT, &tex_color, nullptr))) {
+			g_cfg.smaa_level = 0;
+			DXTRACE_MSG("Failed to create color buffer texture!");
+			return;
+		}
+		if (!sur_color && FAILED(tex_color->GetSurfaceLevel(0, &sur_color))) {
+			g_cfg.smaa_level = 0;
+			DXTRACE_MSG("Failed to get surface from color buffer texture!");
+			return;
+		}
+
+		smaa = new SMAA(dev, desc.Width, desc.Height, SMAA::PRESET_HIGH);
+	}
+	if (g_cfg.smaa_level < 1)
+		return;
+	// 将当前帧拷贝到颜色纹理
+	StretchSurface(dev, final_sur_depth, sur_depth);
+	if (g_cfg.smaa_type == 1) {
+		// 将当前深度拷贝到深度纹理
+		StretchSurface(dev, final_sur_depth, sur_depth);
+		smaa->go(tex_depth, tex_color, final_sur_color, SMAA::INPUT_DEPTH);	// 深度检测模式
+	} else {
+		auto input = SMAA::INPUT_COLOR;	// 颜色检测模式
+		if (g_cfg.smaa_level == 2) input = SMAA::INPUT_LUMA;	// 光照检测模式
+		smaa->go(tex_color, tex_color, final_sur_color, input);
+	}
+}
 
 static void custom_draw() {
 	static std::vector<std::wstring*> g_str;
@@ -192,6 +263,7 @@ static void custom_draw() {
 
 HRESULT __stdcall Re_EndScene(IDirect3DDevice9* dev) {
 	custom_draw();
+	smaa_draw(dev);
 	return dev->EndScene();
 }
 

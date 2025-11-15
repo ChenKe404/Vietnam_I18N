@@ -13,7 +13,7 @@ bool init_resource() {
     auto path = g_loc_dir + "loc.zip";
     g_zip_loc = ck::zip_open(path.c_str());
     if (!g_zip_loc.is_open()) {
-        error("File cannot be found: " + path);
+        error_tr("File cannot be found: " + path);
         return false;
     }
 

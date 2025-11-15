@@ -50,8 +50,7 @@ file(GLOB_RECURSE SOURCE
 add_definitions(-DOUTPUT_MANGLED_NAMES -DNOMINMAX)
 add_definitions(-DPROJECT_VERSION="${PROJECT_VERSION}")
 add_library(DLL SHARED ${SOURCE} 
-    #src/res/resource.h
-    #src/res/res.rc
+    src/resource.rc
 )
 target_include_directories(DLL PRIVATE src 3rd
     ${BINK_DIR}
@@ -60,7 +59,7 @@ target_include_directories(DLL PRIVATE src 3rd
 )
 target_link_directories(DLL PUBLIC ${DX9_DIR}/lib/x86)
 target_link_libraries(DLL PRIVATE 
-    d3d9 d3dx9
+    d3d9 d3dx9 dxguid
     ckfont cktext hack
     zlibstatic
     minizip
