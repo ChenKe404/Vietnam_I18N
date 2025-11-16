@@ -37,6 +37,7 @@ extern struct {
     bool sub_audio = true; // 语音字幕
     bool dxvk = false;
     bool lock_fps = true;
+    bool vsync = false;
     int smaa_level = 0;
     int smaa_type = 2;
     std::string loc = "en-us";

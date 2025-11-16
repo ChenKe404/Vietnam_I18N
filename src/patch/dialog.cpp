@@ -317,10 +317,11 @@ RID IDC_CHK_MOVIE_SUB = 1075;	// 过场动画字幕
 RID IDC_CHK_AUDIO_SUB = 1076;	// 音频字幕
 RID IDC_CHK_DXVK = 1077;	// 是否启用DXVK
 RID IDC_CHK_FPS = 1078;		// 锁60帧
-RID IDC_COB_SMAA_TYPE = 1079;
-RID IDC_COB_SMAA_LEVEL = 1080;
-RID IDC_STC_AUTHOR = 1081;	// "作者"超链接
-RID IDC_STC_CODE = 1082;	// "代码"超链接
+RID IDC_CHK_VSYNC = 1079;		// 垂直同步
+RID IDC_COB_SMAA_TYPE = 1080;
+RID IDC_COB_SMAA_LEVEL = 1081;
+RID IDC_STC_AUTHOR = 1082;	// "作者"超链接
+RID IDC_STC_CODE = 1083;	// "代码"超链接
 
 inline void MapDialogBox(HWND hwnd, Box& box) {
 	RECT rc{ box.x,box.y,box.x + box.w,box.y + box.h };
@@ -458,7 +459,7 @@ void on_init_dlg_setting(HWND hDlg) {
 			SetWindowTextW(item, wstr.c_str());
 		}
 
-		MoveDlgItem(hDlg, item, { 145,134,96,10 });
+		MoveDlgItem(hDlg, item, { 140,134,96,10 });
 		ShowWindow(item, SW_SHOW);
 	}
 
@@ -503,18 +504,21 @@ void on_init_dlg_setting(HWND hDlg) {
 	}
 
 	// 过场动画字幕
-	item = CreateCheckBox(hDlg, IDC_CHK_MOVIE_SUB, "Movie Subtitle", { 117,155,81,10 });
+	item = CreateCheckBox(hDlg, IDC_CHK_MOVIE_SUB, "Movie Subtitle", { 112,155,81,10 });
 	SetCheck(item, g_cfg.sub_movie);
 	// 语音字幕
-	item = CreateCheckBox(hDlg, IDC_CHK_AUDIO_SUB, "Audio Subtitle", { 117,172,81,10 });
+	item = CreateCheckBox(hDlg, IDC_CHK_AUDIO_SUB, "Audio Subtitle", { 112,172,81,10 });
 	SetCheck(item, g_cfg.sub_audio);
 	// DXVK
-	item = CreateCheckBox(hDlg, IDC_CHK_DXVK, "DXVK", { 117,190,81,10 });
+	item = CreateCheckBox(hDlg, IDC_CHK_DXVK, "DXVK", { 112,190,81,10 });
 	SetCheck(item, g_cfg.dxvk);
 	// 锁帧
-	item = CreateCheckBox(hDlg, IDC_CHK_FPS, "Lock FPS 60", { 117,207,81,10 });
+	item = CreateCheckBox(hDlg, IDC_CHK_FPS, "Lock FPS 60", { 112,207,65,10 });
 	SetCheck(item, g_cfg.lock_fps);
-
+	// 垂直同步
+	item = CreateCheckBox(hDlg, IDC_CHK_VSYNC, "VSync", { 184,207,62,10 });
+	SetCheck(item, g_cfg.vsync);
+	
 	// 作者
 	wchar_t tmp[256];
 	item = CreateControl(hDlg, "STATIC", "Author", IDC_STC_AUTHOR, SS_NOTIFY, { 11,232,43,10 });
@@ -642,6 +646,8 @@ void on_dlg_setting_ok(HWND hDlg) {
 	if (item) reg.set_value("AudioSubtitle", IsChecked(item));
 	item = GetDlgItem(hDlg, IDC_CHK_FPS);
 	if (item) reg.set_value("LockFPS", IsChecked(item));
+	item = GetDlgItem(hDlg, IDC_CHK_VSYNC);
+	if (item) reg.set_value("VSync", IsChecked(item));
 
 	item = GetDlgItem(hDlg, IDC_COB_SMAA_LEVEL);
 	if (item) {

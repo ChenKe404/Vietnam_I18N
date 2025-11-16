@@ -68,22 +68,26 @@ void load_config() {
     if (!OpenGameReg(reg))
         return;
     int value = 0;
-    reg.read_value("Windowed", value);
-    g_cfg.windowed = value;
-    reg.read_value("MovieSubtitle", value);
-    g_cfg.sub_movie = value;
-    reg.read_value("AudioSubtitle", value);
-    g_cfg.sub_audio = value;
-    reg.read_value("DXVK", value);
-    g_cfg.dxvk = value;
-    reg.read_value("LockFPS", value);
-    g_cfg.lock_fps = value;
-    reg.read_value("SMAALevel", value);
-    g_cfg.smaa_level = value;
-    fix_in_range(g_cfg.smaa_level, 0, 4);
-    reg.read_value("SMAAType", value);
-    g_cfg.smaa_type = value;
-    fix_in_range(g_cfg.smaa_type, 0, 2);
+    if(reg.read_value("Windowed", value))
+        g_cfg.windowed = value;
+    if(reg.read_value("MovieSubtitle", value))
+        g_cfg.sub_movie = value;
+    if(reg.read_value("AudioSubtitle", value))
+        g_cfg.sub_audio = value;
+    if(reg.read_value("DXVK", value))
+        g_cfg.dxvk = value;
+    if(reg.read_value("LockFPS", value))
+        g_cfg.lock_fps = value;
+    if(reg.read_value("VSync", value))
+        g_cfg.vsync = value;
+    if (reg.read_value("SMAALevel", value)) {
+        g_cfg.smaa_level = value;
+        fix_in_range(g_cfg.smaa_level, 0, 4);
+    }
+    if (reg.read_value("SMAAType", value)) {
+        g_cfg.smaa_type = value;
+        fix_in_range(g_cfg.smaa_type, 0, 2);
+    }
 
     char tmp[12];
     auto ret = reg.read_data("Language", tmp, 12);

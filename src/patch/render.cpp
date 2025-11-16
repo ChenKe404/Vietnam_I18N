@@ -6,6 +6,7 @@
 #include "game/render/RenderDevice.h"
 #include "subtitle.h"
 #include "../smaa/SMAA.h"
+#include "fps_limiter.hpp"
 
 extern std::mutex g_mtx_audio;
 extern std::mutex g_mtx_bink;
@@ -15,6 +16,7 @@ CFontDrawer g_font_dwr;
 CSubtitleDrawer g_sub_dwr;
 CFont g_font_sub;
 SMAA* smaa = nullptr;
+FPSLimiter limiter(60);
 
 struct Re_CRenderDevice : public CRenderDevice
 {
@@ -34,6 +36,8 @@ struct Re_CRenderDevice : public CRenderDevice
 };
 
 static inline HRESULT StretchSurface(IDirect3DDevice9* dev, IDirect3DSurface9* src, IDirect3DSurface9* dst) {
+	if (!src || !dst)
+		return S_FALSE;
 	D3DSURFACE_DESC desc;
 	src->GetDesc(&desc);
 	RECT rc{ 0, 0,desc.Width, desc.Height };
@@ -74,7 +78,7 @@ static void smaa_draw(IDirect3DDevice9* dev) {
 
 		final_sur_color->GetDesc(&desc);
 		// 颜色缓冲, 每种smaa类型都需要
-		if (!tex_color && FAILED(dev->CreateTexture(desc.Width, desc.Height, 1, D3DUSAGE_RENDERTARGET, D3DFMT_A8R8G8B8, D3DPOOL_DEFAULT, &tex_color, nullptr))) {
+		if (!tex_color && FAILED(dev->CreateTexture(desc.Width, desc.Height, 1, D3DUSAGE_RENDERTARGET, desc.Format, D3DPOOL_DEFAULT, &tex_color, nullptr))) {
 			g_cfg.smaa_level = 0;
 			DXTRACE_MSG("Failed to create color buffer texture!");
 			return;
@@ -90,14 +94,16 @@ static void smaa_draw(IDirect3DDevice9* dev) {
 	if (g_cfg.smaa_level < 1)
 		return;
 	// 将当前帧拷贝到颜色纹理
-	StretchSurface(dev, final_sur_depth, sur_depth);
+	if (StretchSurface(dev, final_sur_color, sur_color) != S_OK)
+		return;
 	if (g_cfg.smaa_type == 1) {
 		// 将当前深度拷贝到深度纹理
-		StretchSurface(dev, final_sur_depth, sur_depth);
+		if (StretchSurface(dev, final_sur_depth, sur_depth) != S_OK)
+			return;
 		smaa->go(tex_depth, tex_color, final_sur_color, SMAA::INPUT_DEPTH);	// 深度检测模式
 	} else {
 		auto input = SMAA::INPUT_COLOR;	// 颜色检测模式
-		if (g_cfg.smaa_level == 2) input = SMAA::INPUT_LUMA;	// 光照检测模式
+		if (g_cfg.smaa_type == 2) input = SMAA::INPUT_LUMA;	// 光照检测模式
 		smaa->go(tex_color, tex_color, final_sur_color, input);
 	}
 }
@@ -264,6 +270,8 @@ static void custom_draw() {
 HRESULT __stdcall Re_EndScene(IDirect3DDevice9* dev) {
 	custom_draw();
 	smaa_draw(dev);
+	//if (g_cfg.lock_fps)
+		limiter.delay();
 	return dev->EndScene();
 }
 

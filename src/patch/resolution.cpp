@@ -30,6 +30,9 @@ New_CreateDevice(LPDIRECT3D9 pDx9,
 		H_ScreenWidth.hook();
 
 	pp->Windowed = g_cfg.windowed;
+	if (g_cfg.vsync)
+		pp->PresentationInterval = D3DPRESENT_INTERVAL_ONE;
+
 	H_CreateDevice->unhook();
 	return pDx9->CreateDevice(Adapter, DeviceType, hFocusWindow, BehaviorFlags, pp, pdi);
 }
