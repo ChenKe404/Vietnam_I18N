@@ -1,6 +1,11 @@
 #include "inject.h"
+#include <windows.h>
+#pragma comment(linker, "/SUBSYSTEM:WINDOWS /ENTRY:mainCRTStartup")
 
 int main()
 {
-	return doInject("Vietnam.dll", "Vietnam.bin") ? 0 : 1;
+	if (doInject("Vietnam.dll", "Vietnam.bin"))
+		return 0;
+	MessageBoxA(NULL, "Failed to start game!", "Error", MB_OK | MB_ICONERROR);
+	return 1;
 }

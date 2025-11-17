@@ -17,11 +17,11 @@ bool doInject(const std::string& dll_path, const std::string& exe_path)
     size_t sepIndex = exe_path.find_last_of("/\\");
     std::string workDir = exe_path.substr(0, sepIndex + 1);
     if (sepIndex == MAXSIZE_T)
-        workDir = "./";
+        workDir = ".";
 
-    Out << "å·¥ä½œç›®å½•: " << workDir << End;
+    Out << "¹¤×÷Ä¿Â¼: " << workDir << End;
 
-    //å¯åŠ¨ç›®æ ‡è¿›ç¨‹
+    //Æô¶¯Ä¿±ê½ø³Ì
     STARTUPINFOA si = { 0 };
     si.cb = sizeof(si);
     si.dwFlags = STARTF_USESHOWWINDOW;
@@ -29,33 +29,33 @@ bool doInject(const std::string& dll_path, const std::string& exe_path)
 
     PROCESS_INFORMATION pi;
     BOOL ret = ::CreateProcessA(NULL, exePath, NULL, NULL, FALSE, CREATE_SUSPENDED, NULL, workDir.c_str(), &si, &pi);
-    //èŽ·å¾—å½“å‰è¿›ç¨‹çš„å¥æŸ„
+    //»ñµÃµ±Ç°½ø³ÌµÄ¾ä±ú
     HANDLE processHandle = pi.hProcess;
     if (!ret || processHandle == NULL) {
-        Err << "åˆ›å»ºè¿›ç¨‹å¤±è´¥!" << End;
+        Err << "´´½¨½ø³ÌÊ§°Ü!" << End;
         return false;
     }
 
-    //åˆ›å»ºè™šæ‹Ÿå†…å­˜åœ°å€,æ”¾ç½®dllè·¯å¾„
+    //´´½¨ÐéÄâÄÚ´æµØÖ·,·ÅÖÃdllÂ·¾¶
     LPVOID injectAddress = VirtualAllocEx(processHandle, NULL, dllPathLen + 1, MEM_COMMIT, PAGE_READWRITE);
     if (injectAddress == NULL){
-        Err << "å¼€è¾Ÿè™šæ‹Ÿå†…å­˜ç©ºé—´å¤±è´¥,å†…å­˜ç©ºé—´ä¸è¶³æˆ–æƒé™ä¸å¤Ÿ!" << End;
+        Err << "¿ª±ÙÐéÄâÄÚ´æ¿Õ¼äÊ§°Ü,ÄÚ´æ¿Õ¼ä²»×ã»òÈ¨ÏÞ²»¹»!" << End;
         CloseHandle(processHandle);
         ResumeThread(pi.hThread);
         return false;
     }
     ret = WriteProcessMemory(processHandle, injectAddress, dllPath, dllPathLen + 1, NULL);
     if (!ret) {
-        Err << "å†™å…¥æ•°æ®åˆ°è¿›ç¨‹å†…å­˜å¤±è´¥!" << End;
+        Err << "Ð´ÈëÊý¾Ýµ½½ø³ÌÄÚ´æÊ§°Ü!" << End;
         VirtualFreeEx(processHandle, dllPath, 0, MEM_RELEASE);
         CloseHandle(processHandle);
         ResumeThread(pi.hThread);
         return false;
     }
-    // èŽ·å–LoadLibraryAæ¨¡å—:ç”¨äºŽåŠ è½½dll;
+    // »ñÈ¡LoadLibraryAÄ£¿é:ÓÃÓÚ¼ÓÔØdll;
     HMODULE module = GetModuleHandleA("kernel32");
     if (module == NULL) {
-        Err << "kernel32æ¨¡å—åŠ è½½å¤±è´¥!" << End;
+        Err << "kernel32Ä£¿é¼ÓÔØÊ§°Ü!" << End;
         VirtualFreeEx(processHandle, dllPath, 0, MEM_RELEASE);
         CloseHandle(processHandle);
         ResumeThread(pi.hThread);
@@ -63,10 +63,10 @@ bool doInject(const std::string& dll_path, const std::string& exe_path)
     }
 
     PTHREAD_START_ROUTINE pfnLoadLib = (PTHREAD_START_ROUTINE)GetProcAddress(module, "LoadLibraryA");
-    //åœ¨çº¿ç¨‹ä¸­æ‰§è¡Œdllä¸­çš„å…¥å£å‡½æ•°ï¼šå³å¯¼å…¥dll
+    //ÔÚÏß³ÌÖÐÖ´ÐÐdllÖÐµÄÈë¿Úº¯Êý£º¼´µ¼Èëdll
     HANDLE remoteThread = CreateRemoteThread(processHandle, NULL, 0, pfnLoadLib, injectAddress, 0, NULL);
     if (remoteThread == NULL) {
-        Err << "åˆ›å»ºè¿œç¨‹çº¿ç¨‹å¤±è´¥!" << End;
+        Err << "´´½¨Ô¶³ÌÏß³ÌÊ§°Ü!" << End;
         VirtualFreeEx(processHandle, dllPath, 0, MEM_RELEASE);
         CloseHandle(processHandle);
         ResumeThread(pi.hThread);
@@ -77,7 +77,7 @@ bool doInject(const std::string& dll_path, const std::string& exe_path)
     VirtualFreeEx(processHandle, dllPath, 0, MEM_RELEASE);
     CloseHandle(remoteThread);
     CloseHandle(processHandle);
-    //æ¢å¤è¿›ç¨‹è¿è¡Œ
+    //»Ö¸´½ø³ÌÔËÐÐ
     ResumeThread(pi.hThread);
     return true;
 }

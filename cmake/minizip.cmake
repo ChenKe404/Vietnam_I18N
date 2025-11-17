@@ -9,4 +9,4 @@ file(GLOB_RECURSE SOURCE
 add_library(minizip STATIC
     ${SOURCE}
 )
-target_link_libraries(minizip PUBLIC zlib)
+target_link_libraries(minizip PUBLIC zlibstatic)

@@ -58,7 +58,7 @@ inline const char* tr_ui(const char* src) {
     return grp ? grp->u8(src) : nullptr;
 }
 
-inline bool message_tr(decltype(info) fx, const std::string& text, HWND parent = 0, const std::string& title = "Info") {
+inline bool message_tr(decltype(info) fx, const std::string& text, HWND parent = 0, const std::string& title) {
     const char* _title = title.c_str(), * _text = text.c_str();
     std::string s_title, s_text;
     auto trs = tr_ui(_title);

@@ -68,14 +68,12 @@ target_precompile_headers(DLL PRIVATE src/pch.h)
 set_target_properties(DLL PROPERTIES OUTPUT_NAME "Vietnam")
 target_compile_definitions(DLL PRIVATE
     -DWIN32
-    # -D_DEBUG
     -D_WINDOWS
-    #-D_UNICODE
-    #-DUNICODE
 )
 
 file(GLOB_RECURSE SOURCE
     exe/*.h exe/*.cpp
+    exe/resource.rc
 )
-add_executable(EXE ${SOURCE} "src/resource.cpp")
-set_target_properties(EXE PROPERTIES OUTPUT_NAME "Vietnam++")
+add_executable(EXE ${SOURCE})
+set_target_properties(EXE PROPERTIES OUTPUT_NAME "Vietnam_I18N")

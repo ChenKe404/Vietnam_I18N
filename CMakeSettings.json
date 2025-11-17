@@ -30,13 +30,23 @@
                     "name": "ZLIB_BUILD_EXAMPLES",
                     "value": "OFF",
                     "type": "BOOL"
+                },
+                {
+                    "name": "ZLIB_BUILD_TESTING",
+                    "value": "OFF",
+                    "type": "BOOL"
+                },
+                {
+                    "name": "ZLIB_BUILD_SHARED",
+                    "value": "OFF",
+                    "type": "BOOL"
                 }
             ]
         },
         {
             "name": "x86-Release",
             "generator": "Ninja",
-            "configurationType": "RelWithDebInfo",
+            "configurationType": "Release",
             "buildRoot": "${projectDir}\\out\\build\\${name}",
             "installRoot": "${projectDir}\\out\\install\\${name}",
             "cmakeCommandArgs": "",
@@ -61,6 +71,16 @@
                 },
                 {
                     "name": "ZLIB_BUILD_EXAMPLES",
+                    "value": "OFF",
+                    "type": "BOOL"
+                },
+                {
+                    "name": "ZLIB_BUILD_TESTING",
+                    "value": "OFF",
+                    "type": "BOOL"
+                },
+                {
+                    "name": "ZLIB_BUILD_SHARED",
                     "value": "OFF",
                     "type": "BOOL"
                 }

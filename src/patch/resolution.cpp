@@ -59,7 +59,8 @@ New_Direct3DCreate9(UINT SDKVersion)
 	if (!pD3D)
 		pD3D = Direct3DCreate9(SDKVersion);
 
-	if (!pD3D) H_Direct3DCreate9->hook();
+	if (!pD3D)
+		H_Direct3DCreate9->hook();
 	else
 	{
 		H_CreateDevice = ck::make_hook(pD3D, 17, New_CreateDevice);
