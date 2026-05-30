@@ -1,7 +1,7 @@
 #ifndef MY_FONT_H
 #define MY_FONT_H
 
-#include <ckfont/font_texture.h>
+#include <ckfont/texture.h>
 #include <ckfont/drawer.h>
 #include <d3d9.h>
 
@@ -10,16 +10,16 @@ struct ID3DXSprite;
 class CFont
 {
 public:
-	using Char = ck::FontTexture::Char;
+	using Char = ck::font::Texture::Char;
 	using CharList = std::vector<Char>;
 	using CharPtrList = std::vector<const Char*>;
 public:
-	ck::Font& get();
+	ck::font::File& get();
 
 	bool open(const char* filename,IDirect3DDevice9*dev);
 	bool load(const uint8_t* buf,size_t size,IDirect3DDevice9*dev);
 	bool valid() const;
-	const ck::Font::Header& header() const;
+	const ck::font::Header& header() const;
 	void clear();
 	uint32_t pageSize() const;
 	const CharList& chrs() const;
@@ -35,7 +35,7 @@ public:
 private:
 	bool load(IDirect3DDevice9* dev);
 private:
-	ck::Font _fnt;
+	ck::font::File _fnt;
 
 	CharList _chrs;
 	uint32_t _pageSize;	// 纹理尺寸, 正方形宽度
@@ -44,30 +44,41 @@ private:
 	friend class CFontDrawer;
 };
 
-class CFontDrawer : ck::FontDrawer
+class CFontDrawer : ck::font::Drawer
 {
-	using super = ck::FontDrawer;
+	using super = ck::font::Drawer;
+	using CharPtrArray = ck::font::CharPtrArray;
 public:
 	bool ready() const;
+
 	bool initialize(IDirect3DDevice9* device);
+
 	void setFont(CFont* fnt);
+
 	CFont* font() const;
-	void setColor(ck::color color);
+
+	void setColor(ck::font::color color);
+
 	bool beginDraw();
+
 	void endDraw();
-	CharPtrList cs(const wchar_t* text);
-	Box draw(
-		const CharPtrList& chrs, bool measure,
+
+	CharPtrArray cs(const wchar_t* text);
+
+	ck::font::Box draw(
+		const CharPtrArray& chrs, 
+		bool measure,
 		int x, int y, int w = -1, int h = -1,
 		const Options& opts = {}
 	) const;
+
 	void drawBackground(
-		const Box& box,
-		ck::color color = ck::argb(0xFF, 0, 0, 0)
+		const ck::font::Box& box,
+		ck::font::color color = ck::font::argb(0xFF, 0, 0, 0)
 	);
 private:
 	void perchar(int x, int y, const CFont::Char* chr, IDirect3DTexture9* tex) const;
-	inline void perchar(int x, int y, const ck::Font::Char* chr, const ck::Font::DataPtr& d) const override {
+	inline void perchar(int x, int y, const ck::font::Char* chr, const ck::font::DataPtr& d) const override {
 		auto c = (CFont::Char*)chr;
 		perchar(x, y, c, _fnt->_pages[c->page]);
 	}

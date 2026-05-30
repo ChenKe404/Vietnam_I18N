@@ -43,7 +43,7 @@ extern struct {
     std::string loc = "en-us";
 } g_cfg;
 
-using Box = ck::FontDrawer::Box;
+using Box = ck::font::Box;
 
 inline bool is_wide_screen() {
     auto v1 = int(((float)g_width / g_height) * 10) / 10.f;

@@ -170,7 +170,7 @@ void patch_text_render()
 	write_op(0x004CBBF8, patch_DrawTitleW_0, OP_JMP);
 	write_op(0x004CBBE8, patch_DrawTitleW_1, OP_JMP);
 
-	// 是游戏创建Re_TextRender对象
+	// 使游戏创建Re_TextRender对象
 	write_op(0x00429658, patch_RequestAllocate01, OP_CALL);
 	write_op(0x004309EB, patch_RequestAllocate01, OP_CALL);
 	write_op(0x00430AE3, patch_RequestAllocate01, OP_CALL);

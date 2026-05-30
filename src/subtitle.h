@@ -68,7 +68,7 @@ public:
 private:
 	CFontDrawer* _dwr = nullptr;
 	std::vector<std::pair<float,const std::wstring*>> _strs;
-	ck::FontDrawer::Options _opt;
+	ck::font::Drawer::Options _opt;
 	Box _box;
 	int _line_height = 0;
 };

@@ -21,3 +21,4 @@ struct Re_CSpriteRender : public CSpriteRender
 };
 
 #endif // !PATCH_SPRITE_RENDER_H
+ 

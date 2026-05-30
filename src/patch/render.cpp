@@ -143,7 +143,7 @@ static void custom_draw() {
 		rc.right = g_width - rc.left;
 		rc.bottom = g_height - 10 * rv;
 		g_sub_dwr.setRect(rc);
-		g_sub_dwr.setAlign(ck::FontDrawer::AL_HCENTER | ck::FontDrawer::AL_BOTTOM);
+		g_sub_dwr.setAlign(ck::font::AL_HCENTER | ck::font::AL_BOTTOM);
 
 		// ½¥±äÉùÒô×ÖÄ»
 		g_sub_dwr.begin();
@@ -253,7 +253,7 @@ static void custom_draw() {
 		rc.right = g_width - rc.left;
 		rc.bottom = g_height - 10 * rv;
 		g_sub_dwr.setRect(rc);
-		g_sub_dwr.setAlign(ck::FontDrawer::AL_HCENTER | ck::FontDrawer::AL_BOTTOM);
+		g_sub_dwr.setAlign(ck::font::AL_HCENTER | ck::font::AL_BOTTOM);
 		g_sub_dwr.begin();
 		for (auto& it : g_bink_states)
 		{
