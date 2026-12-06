@@ -239,7 +239,6 @@ static void custom_draw() {
 		*/
 	}
 
-
 	// bink
 	if(g_cfg.sub_movie)
 	{
@@ -260,7 +259,7 @@ static void custom_draw() {
 			auto& st = it.second;
 			if (st.stop || !st.sub.fetch(st.progress, g_str))
 				continue;
-			for (auto& it : g_str)
+			for (const auto& it : g_str)
 				g_sub_dwr.add(it);
 		}
 		g_sub_dwr.end(FL::FL_BKG);
@@ -270,7 +269,7 @@ static void custom_draw() {
 HRESULT __stdcall Re_EndScene(IDirect3DDevice9* dev) {
 	custom_draw();
 	smaa_draw(dev);
-	//if (g_cfg.lock_fps)
+	if (g_cfg.lock_fps)
 		limiter.delay();
 	return dev->EndScene();
 }

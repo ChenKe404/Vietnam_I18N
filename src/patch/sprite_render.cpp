@@ -12,9 +12,12 @@ Re_CSpriteRender* g_srdr_font_s = nullptr;
 Re_CSpriteRender* g_srdr_font_m = nullptr;
 Re_CSpriteRender* g_srdr_font_l = nullptr;
 
-inline double normalize(int x,int width)
-{
-	return(double)x / (1.0 / width + width) + 1.0 / (width + width);
+Re_CSpriteRender* Re_CSpriteRender::constructor(void* a2, void* a3, void* a4) {
+	H_constructor(this, a2, a3, a4);
+	_fnt = nullptr;
+	_loaded = false;
+	_origin_size = 0;
+	return this;
 }
 
 BOOL Re_CSpriteRender::Read(
@@ -89,6 +92,9 @@ BOOL Re_CSpriteRender::Read(
 	pInfo = RequestAllocate<CSpriteInfo>(1, 40);
 	pInfo->nCountPage = count_page;
 	pInfo->nCountSprite = count_sprite;
+	auto len = std::min(255, (int)strlen(lpName));
+	strncpy(pInfo->lpName, lpName, len);
+	pInfo->lpName[len] = '\0';
 	pSprites = RequestAllocate<CSprite>(count_sprite, 40);
 	pRects = RequestAllocate<RectF>(count_sprite, 40);
 	for (int i = 0;i < count_sprite;++i)
@@ -133,9 +139,99 @@ BOOL Re_CSpriteRender::Read(
 	return true;
 }
 
+void Re_CSpriteRender::UpdateUV_Begin() {
+	if (_origin_size == 0) {
+		metadata_img d;
+		if (!g_metadata.get(d, pInfo->lpName) || d.origin_w < 1 || d.origin_h < 1)
+			_origin_size = 1;
+		else
+			_origin_size = (d.origin_w << 16) | d.origin_h;
+	}
+	else if(_origin_size > 1) {
+		const double w = uint16_t(_origin_size >> 16), h = uint16_t(_origin_size);
+		for (int i = 0; i < pInfo->nCountSprite;++i) {
+			auto& spr = pSprites[i];
+			if (spr.iPage >= pInfo->nCountPage)
+				continue;
+			const auto pg = pPages[spr.iPage];
+			if (!pg) continue;
+			// 还原为相对当前纹理大小
+			spr.nWidth = round(spr.nWidth * (pg->nWidth / w));
+			spr.nHeight = round(spr.nHeight * (pg->nHeight / h));
+		}
+	}
+}
+
+void Re_CSpriteRender::UpdateUV_End() {
+	if (_origin_size > 1) {
+		const double w = uint16_t(_origin_size >> 16), h = uint16_t(_origin_size);
+		for (int i = 0; i < pInfo->nCountSprite;++i) {
+			auto& spr = pSprites[i];
+			if (spr.iPage >= pInfo->nCountPage)
+				continue;
+			const auto pg = pPages[spr.iPage];
+			if (!pg) continue;
+			// 设置为相对原始纹理大小
+			spr.nWidth = round(spr.nWidth * (w / pg->nWidth));
+			spr.nHeight = round(spr.nHeight * (h / pg->nHeight));
+		}
+	}
+}
+
+NAKED_FUNC_NOINLINE
+void patch_UpdateUV_Begin() {
+	__asm {
+		mov ecx, esi
+		push ebx
+		call Re_CSpriteRender::UpdateUV_Begin
+		xor ecx, ecx
+		xor eax, eax
+		// 循环开始
+		mov edx, 0x004D73A8
+		jmp edx
+	}
+}
+
+NAKED_FUNC_NOINLINE
+void patch_UpdateUV_End() {
+	__asm {
+		jb LOC_CONTINUE
+		// 循环结束
+		mov ecx, esi
+		call Re_CSpriteRender::UpdateUV_End
+		pop ebx
+		mov ecx, 0x004D7422
+		jmp ecx
+		// 继续循环
+	LOC_CONTINUE:
+		mov edx, 0x004D73A8
+		jmp edx
+	}
+}
+
+static void* __cdecl patch_RequestAllocate01(int size, int a1) {
+	using Fx = void* (*)(int, int);
+	return Fx(0x0052BB5A)(sizeof(Re_CSpriteRender), a1);
+}
+
 void patch_sprite_render()
 {
 	using namespace ck;
-	//Re_CTexturePage::H_CreateTexture.rehook();
+	Re_CSpriteRender::H_constructor.hook();
 	Re_CSpriteRender::H_Read.hook();
+
+	write_op(0x004D73A3, patch_UpdateUV_Begin, OP_JMP);
+	write_op(0x004D741B, patch_UpdateUV_End, OP_JMP);
+
+	// 使游戏创建Re_CSpriteRender对象
+	write_op(0x00428431, patch_RequestAllocate01, OP_CALL);
+	write_op(0x00428B39, patch_RequestAllocate01, OP_CALL);
+	write_op(0x0042961D, patch_RequestAllocate01, OP_CALL);
+	write_op(0x004309A9, patch_RequestAllocate01, OP_CALL);
+	write_op(0x00430AA1, patch_RequestAllocate01, OP_CALL);
+	write_op(0x00430B9A, patch_RequestAllocate01, OP_CALL);
+	write_op(0x00430C95, patch_RequestAllocate01, OP_CALL);
+	write_op(0x00430CFC, patch_RequestAllocate01, OP_CALL);
+	write_op(0x00430D78, patch_RequestAllocate01, OP_CALL);
+	write_op(0x00430DB9, patch_RequestAllocate01, OP_CALL);
 }

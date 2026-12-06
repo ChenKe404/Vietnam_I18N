@@ -19,6 +19,7 @@ bool g_english = true;
 HINSTANCE g_hInstance;
 
 decltype(g_cfg) g_cfg;
+metadata g_metadata;
 
 static LONG WINAPI _UnhandledExceptionFilter_(PEXCEPTION_POINTERS pExceptionInfo)
 {
@@ -132,6 +133,7 @@ extern "C" BOOL WINAPI DllMain(
 
         g_english = equalnc(g_cfg.loc.c_str(), "en-us");
         g_loc_dir = g_res_dir + g_cfg.loc + "/";
+        g_metadata.load(g_res_dir+"/metadata.ini");
         // 非英语时加载资源, 资源加载失败则可选从英语启动
         if (!g_english && !init_resource())
         {

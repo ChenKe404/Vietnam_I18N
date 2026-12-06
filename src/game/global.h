@@ -16,5 +16,7 @@ extern CWaveDataDecoder& g_wave_decoder;
 extern CTextRender*& g_trdr_s;
 extern CTextRender*& g_trdr_m;
 extern CTextRender*& g_trdr_l;
+extern float& g_fTexWidth;
+extern float& g_fTexHeight;
 
 #endif // !GAME_GLOBAL_H

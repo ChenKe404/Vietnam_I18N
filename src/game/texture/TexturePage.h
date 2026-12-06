@@ -21,6 +21,8 @@ struct CTexturePage
 	int field_2C;
 	int field_30;
 	int field_34;
+
+	void ReadTextureSize();
 };
 
 

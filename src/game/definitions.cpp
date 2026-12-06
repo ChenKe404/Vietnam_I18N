@@ -14,6 +14,8 @@ CWaveDataDecoder& g_wave_decoder = make_global<CWaveDataDecoder>(0x006F6338);
 CTextRender*& g_trdr_s = make_global<CTextRender*>(0x0070C630);
 CTextRender*& g_trdr_m = make_global<CTextRender*>(0x0070C634);
 CTextRender*& g_trdr_l = make_global<CTextRender*>(0x0070C638);
+float& g_fTexWidth = make_global<float>(0x006F14F4);
+float& g_fTexHeight = make_global<float>(0x006F14F8);
 
 
 DEF_IMP(char* __cdecl DoRequestAllocate(

@@ -15,6 +15,7 @@
 #include <cktext/text.h>
 #include "font.h"
 #include "zip.h"
+#include "metadata.h"
 #include "common.hpp"
 
 extern std::string g_module_dir;    // 麦模块目录
@@ -42,6 +43,7 @@ extern struct {
     int smaa_type = 2;
     std::string loc = "en-us";
 } g_cfg;
+extern metadata g_metadata;
 
 using Box = ck::font::Box;
 
