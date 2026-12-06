@@ -1,0 +1,11 @@
+# You can order soldiers to do a variety of tasks and actions.
+% 0.000000 : 26.810644
+> 你可以命令士兵完成各种任务
+
+# Soldier at the red flag, I want you to look injured as you are going to be healed.
+% 26.941766 : 60.231392
+> 红旗前的士兵, 因为要进行治疗示范, 我希望你看起来受伤了
+
+# To illustrate this, I want you to order a soldier to pick up the field dressing by the blue flag.
+% 60.362514 : 100.000000
+> 具体点就是, 你现在命令你手下的一名士兵, 去捡起蓝旗处的医疗包

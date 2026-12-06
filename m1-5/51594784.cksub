@@ -1,0 +1,7 @@
+# Firing from a crouch-prone position will increase the accuracy of your shots.
+% 0.000000 : 61.047934
+> 蹲下射击可以提高你的精准度
+
+# It will also make you a smaller target for the enemy.
+% 61.566144 : 100.000000
+> 也会让你在敌人眼里看起来更小
