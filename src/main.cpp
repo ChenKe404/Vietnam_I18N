@@ -77,6 +77,8 @@ void load_config() {
         g_cfg.sub_audio = value;
     if(reg.read_value("DXVK", value))
         g_cfg.dxvk = value;
+    if (reg.read_value("DXVK_CODE", value))
+        g_cfg.dxvk_code = value;
     if(reg.read_value("LockFPS", value))
         g_cfg.lock_fps = value;
     if(reg.read_value("VSync", value))

@@ -41,6 +41,7 @@ extern struct {
     bool vsync = false;
     int smaa_level = 0;
     int smaa_type = 2;
+    int dxvk_code = 0;  // dxvk状态
     std::string loc = "en-us";
 } g_cfg;
 extern metadata g_metadata;

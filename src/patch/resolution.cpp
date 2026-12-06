@@ -1,6 +1,7 @@
 #include <d3d9.h>
 #include <hack/patch.h>
 #include <hack/hook.h>
+#include <game/Reg.h>
 #include "../smaa/SMAA.h"
 
 ck::HookItPtr H_Direct3DCreate9;
@@ -47,20 +48,37 @@ New_Direct3DCreate9(UINT SDKVersion)
 	IDirect3D9* pD3D = nullptr;
 	if (g_cfg.dxvk)
 	{
-		auto hDll = LoadLibraryA("d3d9_dxvk.dll");
-		if (!hDll)
-			warning_tr("The \"d3d9_dxvk.dll\" cannot be found, using \"d3d9.dll\" now.");
-		else {
-			auto func = (func_t)GetProcAddress(hDll, "Direct3DCreate9");
-			pD3D = func ? func(SDKVersion) : nullptr;
+		CReg reg;
+		OpenGameReg(reg);
+		reg.set_value("DXVK_CODE", 1);	// 首先写入DXVK错误码到注册表, DXVK初始化错误会直接终止程序
+		if (g_cfg.dxvk_code != 0) 
+		{
+			warning_tr("The dxvk maybe cannot be run in this system environment!\nNow, dxvk will be disabled.");
+			g_cfg.dxvk = false;
+			g_cfg.dxvk_code = 0;
+			reg.set_value("DXVK", 0);
+			reg.set_value("DXVK_CODE", 0);
+		}
+		else 
+		{
+			auto hDll = LoadLibraryA("d3d9_dxvk.dll");
+			if (!hDll)
+				warning_tr("The \"d3d9_dxvk.dll\" cannot be found, using \"d3d9.dll\" now.");
+			else {
+				auto func = (func_t)GetProcAddress(hDll, "Direct3DCreate9");
+				pD3D = func ? func(SDKVersion) : nullptr;
+				reg.set_value("DXVK_CODE", pD3D ? 0 : -1);
+			}
 		}
 	}
 
-	if (!pD3D)
+	if(!pD3D)
 		pD3D = Direct3DCreate9(SDKVersion);
 
-	if (!pD3D)
+	if (!pD3D) {
+		warning_tr("Cannot create DX9 instance! this is an unknown error.");
 		H_Direct3DCreate9->hook();
+	}
 	else
 	{
 		H_CreateDevice = ck::make_hook(pD3D, 17, New_CreateDevice);
