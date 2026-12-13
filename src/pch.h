@@ -13,10 +13,12 @@
 #include <mutex>
 #include <algorithm>
 #include <cktext/text.h>
+#include <filesystem>
 #include "font.h"
 #include "zip.h"
 #include "metadata.h"
 #include "common.hpp"
+namespace fs = std::filesystem;
 
 extern std::string g_module_dir;    // 麦模块目录
 extern std::string g_res_dir;       // 资源目录
@@ -55,6 +57,8 @@ inline bool is_wide_screen() {
 }
 
 extern void load_config();
+
+bool query_file(std::string& out, const char* name);
 
 inline const char* tr_ui(const char* src) {
     auto grp = g_text.get("ui");

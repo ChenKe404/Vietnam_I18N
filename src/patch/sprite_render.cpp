@@ -3,6 +3,7 @@
 #include <game/definitions.h>
 #include <hack/patch.h>
 #include "font.h"
+#include "imgr.h"
 
 CFont g_font_s;
 CFont g_font_m;
@@ -15,8 +16,6 @@ Re_CSpriteRender* g_srdr_font_l = nullptr;
 Re_CSpriteRender* Re_CSpriteRender::constructor(void* a2, void* a3, void* a4) {
 	H_constructor(this, a2, a3, a4);
 	_fnt = nullptr;
-	_loaded = false;
-	_origin_size = 0;
 	return this;
 }
 
@@ -78,7 +77,7 @@ BOOL Re_CSpriteRender::Read(
 		lpName = oldName;
 
 	if (!_fnt || !name)
-		return H_Read(this, lpName, nFalg, a4, a5, a6);
+		return Read1(lpName, nFalg, a4, a5, a6);
 	if (_fnt)
 		load(name);
 
@@ -139,42 +138,75 @@ BOOL Re_CSpriteRender::Read(
 	return true;
 }
 
-void Re_CSpriteRender::UpdateUV_Begin() {
-	if (_origin_size == 0) {
-		metadata_img d;
-		if (!g_metadata.get(d, pInfo->lpName) || d.origin_w < 1 || d.origin_h < 1)
-			_origin_size = 1;
-		else
-			_origin_size = (d.origin_w << 16) | d.origin_h;
+struct Re_CSpriteRenderProps {
+	struct Size {
+		uint16_t rw, rh;
+		uint16_t w, h;
+	};
+	std::vector<Size> sizes;
+};
+static std::map<void*, Re_CSpriteRenderProps> g_map;
+BOOL Re_CSpriteRender::Read1(LPCSTR lpName, int nFalg, float a4, void* a5, int a6) {
+	const auto ret = H_Read(this, lpName, nFalg, a4, a5, a6);
+	if (!ret) return ret;
+	using Size = Re_CSpriteRenderProps::Size;
+
+	const auto len = strlen(lpName);
+	if (len < 4 || strcmp(lpName + len - 4, ".img") != 0)
+		return ret;
+	std::string name(pInfo->lpName);
+	name.append(".imgr");
+	std::string path;
+	if (!query_file(path, name.c_str()))
+		return ret;
+
+	// 读取自定义精灵文件
+	imgr::file fi;
+	if (!fi.load(path) || fi.size() != pInfo->nCountSprite)
+		return ret;
+
+	auto& sizes = g_map[this].sizes;
+	sizes.clear();
+	sizes.reserve(fi.size());
+	auto spr = pSprites;
+	for (auto& it : fi) {
+		sizes.emplace_back(Size{ it.show.w, it.show.h, it.rc.w, it.rc.h });
+		spr->nX = it.rc.x;
+		spr->nY = it.rc.y;
+		spr->nWidth = it.rc.w;
+		spr->nHash = it.rc.h;
+		++spr;
 	}
-	else if(_origin_size > 1) {
-		const double w = uint16_t(_origin_size >> 16), h = uint16_t(_origin_size);
-		for (int i = 0; i < pInfo->nCountSprite;++i) {
-			auto& spr = pSprites[i];
-			if (spr.iPage >= pInfo->nCountPage)
-				continue;
-			const auto pg = pPages[spr.iPage];
-			if (!pg) continue;
-			// 还原为相对当前纹理大小
-			spr.nWidth = round(spr.nWidth * (pg->nWidth / w));
-			spr.nHeight = round(spr.nHeight * (pg->nHeight / h));
-		}
+	return ret;
+}
+
+void Re_CSpriteRender::UpdateUV_Begin() {
+	auto it = g_map.find(this);
+	if (it == g_map.end())
+		return;
+	const auto& sizes = it->second.sizes;
+	if (sizes.size() != pInfo->nCountSprite)
+		return;
+	for (int i = 0; i < pInfo->nCountSprite; ++i) {
+		auto& spr = pSprites[i];
+		// 还原为纹理大小
+		spr.nWidth = sizes[i].w;
+		spr.nHeight = sizes[i].h;
 	}
 }
 
 void Re_CSpriteRender::UpdateUV_End() {
-	if (_origin_size > 1) {
-		const double w = uint16_t(_origin_size >> 16), h = uint16_t(_origin_size);
-		for (int i = 0; i < pInfo->nCountSprite;++i) {
-			auto& spr = pSprites[i];
-			if (spr.iPage >= pInfo->nCountPage)
-				continue;
-			const auto pg = pPages[spr.iPage];
-			if (!pg) continue;
-			// 设置为相对原始纹理大小
-			spr.nWidth = round(spr.nWidth * (w / pg->nWidth));
-			spr.nHeight = round(spr.nHeight * (h / pg->nHeight));
-		}
+	auto it = g_map.find(this);
+	if (it == g_map.end())
+		return;
+	const auto& sizes = it->second.sizes;
+	if (sizes.size() != pInfo->nCountSprite)
+		return;
+	for (int i = 0; i < pInfo->nCountSprite;++i) {
+		auto& spr = pSprites[i];
+		// 设置为渲染大小
+		spr.nWidth = sizes[i].rw;
+		spr.nHeight = sizes[i].rh;
 	}
 }
 

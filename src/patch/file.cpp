@@ -108,16 +108,14 @@ int patch_StrHash()
 */
 
 inline FILE* load_file(const std::string& filename) {
-	auto path = g_loc_dir + filename;
+	std::string path;
+	if (!query_file(path, filename.c_str()))
+		return fopen_h(filename.c_str(), "rb");
 	// 优先从本地化目录打开
 	// 因为编译器版本差异, 必须使用游戏内标准库实现
 	auto hf = fopen_h(path.c_str(), "rb");
-	if (!hf)
-	{
-		path = g_res_dir + filename;
-		hf = fopen_h(path.c_str(), "rb");
-	}
-	return hf;
+	if (hf) return hf;
+	return fopen_h(filename.c_str(), "rb");
 }
 
 struct Re_CFileCache2 : public CFileCache2

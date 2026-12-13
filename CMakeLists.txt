@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.19 FATAL_ERROR)
 
-project(Vietnam VERSION 1.00 LANGUAGES C CXX)
+project(Vietnam VERSION 1.01 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR})
@@ -56,6 +56,7 @@ add_library(DLL SHARED ${SOURCE}
 target_include_directories(DLL PRIVATE src 3rd
     ${BINK_DIR}
     ${DX9_DIR}/include
+    3rd/ckfont/3rd/bio
     3rd/zlib/contrib
 )
 target_link_directories(DLL PUBLIC ${DX9_DIR}/lib/x86)

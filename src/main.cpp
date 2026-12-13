@@ -2,6 +2,7 @@
 #include <algorithm>
 #include <minidumpapiset.h>
 #include <game/Reg.h>
+#include "pch.h"
 #pragma comment(lib, "dbghelp.lib")
 
 extern "C" {
@@ -103,6 +104,25 @@ void load_config() {
         std::transform(loc.begin(), loc.end(), loc.begin(), ::tolower);
         g_cfg.loc = std::move(loc);
     }
+}
+
+bool query_file(std::string& out, const char* name) {
+    auto is_file = [](const std::string& path) { return fs::exists(path) && !fs::is_directory(path); };
+    if (is_wide_screen()) {
+        out = g_loc_dir + "wide_" + name;
+        if (is_file(out))
+            return true;
+    }
+    out = g_loc_dir + name;
+    if (is_file(out))
+        return true;
+    if (is_wide_screen()) {
+        out = g_res_dir + "wide_" + name;
+        if (is_file(out))
+            return true;
+    }
+    out = g_res_dir + name;
+    return is_file(out);
 }
 
 void get_module_dir()
